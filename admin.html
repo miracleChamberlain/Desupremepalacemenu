@@ -1,0 +1,1479 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Supreme Palace Dashboard</title><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5f7;
+    color: #222;
+}
+
+.topbar {
+    background: #171717;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar h2 { font-size: 23px; }
+
+.topbar p {
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 5px;
+}
+
+.status {
+    background: #444;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status.connected { background: #176b38; }
+.status.error { background: #a52b2b; }
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.welcome { margin-bottom: 25px; }
+.welcome h1 { font-size: 28px; margin-bottom: 8px; }
+.welcome p { color: #777; }
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #b88942;
+    color: white;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.card h3 { margin-bottom: 20px; }
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #b88942;
+}
+
+button { cursor: pointer; }
+
+form button {
+    background: #b88942;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+form button:hover { background: #987039; }
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.cancel-button { background: #555; }
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.category-item {
+    background: #f1eee8;
+    padding: 9px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.category-item img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.category-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.category-actions button {
+    border: none;
+    padding: 7px;
+    border-radius: 4px;
+    color: white;
+    font-size: 11px;
+}
+
+.edit-small { background: #2875b9; }
+.delete-small { background: #c0392b; }
+
+.image-preview { margin-top: 5px; }
+
+.image-preview img {
+    display: none;
+    width: 130px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.menu-section { margin-top: 30px; }
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading span {
+    color: #777;
+    font-size: 13px;
+}
+
+.menu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.menu-card-content { padding: 16px; }
+
+.menu-card h3 { margin-bottom: 8px; }
+
+.menu-card p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.menu-price {
+    color: #b88942;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.available {
+    color: green !important;
+    font-weight: bold;
+}
+
+.unavailable {
+    color: red !important;
+    font-weight: bold;
+}
+
+.menu-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.menu-actions button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+}
+
+.edit-button { background: #2875b9; }
+.delete-button { background: #c0392b; }
+
+#formMessage, #categoryMessage {
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .topbar { padding: 18px; }
+    .topbar h2 { font-size: 19px; }
+    .container { width: 94%; margin: 20px auto; }
+    .welcome h1 { font-size: 23px; }
+    .card { padding: 17px; }
+    .menu-list { grid-template-columns: 1fr; }
+}
+</style></head><body><header class="topbar">
+    <div>
+        
+        <p>De Supreme Palace Food/Drink Management Dashboard</p>
+    </div>
+    <span id="connectionStatus" class="status">Connecting...</span>
+</header><main class="container"><section class="welcome">
+    <h1>Menu Management</h1>
+    <p>Manage your restaurant food and drinks.</p>
+</section><div class="tabs">
+    <button class="tab active" data-type="food">Food</button>
+    <button class="tab" data-type="drinks">Drinks</button>
+</div><section class="card"><h3>Manage Categories</h3>
+
+<form id="categoryForm">
+
+    <label>Category Name</label>
+    <input type="text" id="categoryName"
+        placeholder="Example: Whiskey, Rice, Soup" required>
+
+    <label>Upload Category Picture</label>
+    <input type="file" id="categoryImage" accept="image/*">
+
+    <div class="image-preview">
+        <img id="categoryPreview" alt="Category preview">
+    </div>
+
+    <small>Pictures are compressed and saved directly in your Firebase Realtime Database.</small>
+
+    <button type="submit" id="categorySubmit">Add Category</button>
+
+    <button type="button" id="cancelCategoryEdit"
+        class="cancel-button" hidden>
+        Cancel Editing
+    </button>
+
+</form>
+
+<p id="categoryMessage"></p>
+
+<div id="categoryList" class="category-list">
+    Loading categories...
+</div>
+
+</section><section class="card"><h3 id="formTitle">Add Food Item</h3>
+
+<form id="menuForm">
+
+    <label>Item Name</label>
+    <input type="text" id="itemName"
+        placeholder="Enter item name" required>
+
+    <label>Category</label>
+    <select id="itemCategory" required>
+        <option value="">Select category</option>
+    </select>
+
+    <label>Price (₦)</label>
+    <input type="number" id="itemPrice"
+        placeholder="Enter price" min="0" step="0.01" required>
+
+    <label>Description</label>
+    <textarea id="itemDescription"
+        placeholder="Describe the item" rows="3"></textarea>
+
+    <label>Upload Item Picture</label>
+    <input type="file" id="itemImage" accept="image/*">
+
+    <div class="image-preview">
+        <img id="imagePreview" alt="Item preview">
+    </div>
+
+    <small>Pictures are compressed and saved directly in your database.</small>
+
+    <label>Availability</label>
+    <select id="itemStatus">
+        <option value="available">Available</option>
+        <option value="unavailable">Unavailable</option>
+    </select>
+
+    <button type="submit" id="saveButton">Save Menu Item</button>
+
+    <button type="button" id="cancelEdit"
+        class="cancel-button" hidden>
+        Cancel Editing
+    </button>
+
+</form>
+
+<p id="formMessage"></p>
+
+</section><section class="menu-section"><div class="section-heading">
+    <h2 id="menuHeading">Food Menu</h2>
+    <span id="itemCount">0 items</span>
+</div>
+
+<div id="menuList" class="menu-list">
+    Loading menu items...
+</div>
+
+</section></main><footer>
+    <p>© 2026 De Supreme Palace</p>
+</footer><script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    push,
+    set,
+    update,
+    remove
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+// ==================================
+// FIREBASE CONFIGURATION
+// ==================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCZgS9HGI-ri6rEiCWn5kqpEY7_TISMA1k",
+    authDomain: "mircha-c8977.firebaseapp.com",
+    databaseURL: "https://mircha-c8977-default-rtdb.firebaseio.com",
+    projectId: "mircha-c8977",
+    storageBucket: "mircha-c8977.firebasestorage.app",
+    messagingSenderId: "893252868427",
+    appId: "1:893252868427:web:10f400f45da7b936a0f0ce",
+    measurementId: "G-LX5M9364S7"
+};
+
+
+// ==================================
+// INITIALIZE FIREBASE
+// ==================================
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+
+// ==================================
+// APPLICATION STATE
+// ==================================
+
+let currentType = "food";
+let allData = {};
+
+let editingItemId = null;
+let editingCategoryId = null;
+
+let currentImageUrl = "";
+let currentCategoryImageUrl = "";
+
+
+// ==================================
+// ELEMENTS
+// ==================================
+
+const connectionStatus =
+    document.getElementById("connectionStatus");
+
+const categoryForm =
+    document.getElementById("categoryForm");
+
+const categoryName =
+    document.getElementById("categoryName");
+
+const categoryImage =
+    document.getElementById("categoryImage");
+
+const categoryPreview =
+    document.getElementById("categoryPreview");
+
+const categoryList =
+    document.getElementById("categoryList");
+
+const categorySubmit =
+    document.getElementById("categorySubmit");
+
+const categoryMessage =
+    document.getElementById("categoryMessage");
+
+const menuForm =
+    document.getElementById("menuForm");
+
+const menuList =
+    document.getElementById("menuList");
+
+const itemCategory =
+    document.getElementById("itemCategory");
+
+const itemImage =
+    document.getElementById("itemImage");
+
+const imagePreview =
+    document.getElementById("imagePreview");
+
+const formMessage =
+    document.getElementById("formMessage");
+
+const saveButton =
+    document.getElementById("saveButton");
+
+
+// ==================================
+// DATABASE HELPERS
+// ==================================
+
+function getCategories() {
+    return allData.categories?.[currentType] || {};
+}
+
+function getMenuItems() {
+    return allData.menu?.[currentType] || {};
+}
+
+function setStatus(message, type = "") {
+    connectionStatus.textContent = message;
+    connectionStatus.className = "status " + type;
+}
+
+
+// ==================================
+// COMPRESS IMAGE AND CONVERT TO BASE64
+// ==================================
+
+async function compressImage(file) {
+
+    if (!file) return "";
+
+    if (!file.type.startsWith("image/")) {
+        throw new Error("Please select a valid image file.");
+    }
+
+    if (file.size > 15 * 1024 * 1024) {
+        throw new Error("Original image is too large. Please select an image below 15MB.");
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+
+    try {
+
+        const image = new Image();
+
+        await new Promise((resolve, reject) => {
+
+            image.onload = resolve;
+
+            image.onerror = () => reject(
+                new Error("Could not open this image. Please use JPG, PNG or WEBP.")
+            );
+
+            image.src = objectUrl;
+
+        });
+
+        let width = image.naturalWidth;
+        let height = image.naturalHeight;
+
+        const maxDimension = 700;
+
+        if (width > maxDimension || height > maxDimension) {
+
+            const ratio = Math.min(
+                maxDimension / width,
+                maxDimension / height
+            );
+
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+
+        }
+
+        const canvas = document.createElement("canvas");
+
+        const context = canvas.getContext("2d");
+
+        if (!context) {
+            throw new Error("Your browser cannot process this picture.");
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+
+        // White background preserves a clean background
+        // when transparent images are converted to JPEG.
+
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, width, height);
+
+        context.drawImage(image, 0, 0, width, height);
+
+        let quality = 0.82;
+
+        let base64 = canvas.toDataURL(
+            "image/jpeg",
+            quality
+        );
+
+        // Keep each image comfortably below the
+        // Firebase Realtime Database 10MB write limit.
+
+        const maxDataSize = 1.2 * 1024 * 1024;
+
+        while (base64.length > maxDataSize && quality > 0.40) {
+
+            quality -= 0.10;
+
+            base64 = canvas.toDataURL(
+                "image/jpeg",
+                quality
+            );
+
+        }
+
+        if (base64.length > maxDataSize) {
+
+            const smallerCanvas = document.createElement("canvas");
+
+            const smallerContext = smallerCanvas.getContext("2d");
+
+            smallerCanvas.width = 450;
+            smallerCanvas.height = 450;
+
+            smallerContext.fillStyle = "#ffffff";
+            smallerContext.fillRect(0, 0, 450, 450);
+
+            const ratio = Math.min(
+                450 / image.naturalWidth,
+                450 / image.naturalHeight
+            );
+
+            const newWidth = image.naturalWidth * ratio;
+            const newHeight = image.naturalHeight * ratio;
+
+            smallerContext.drawImage(
+                image,
+                (450 - newWidth) / 2,
+                (450 - newHeight) / 2,
+                newWidth,
+                newHeight
+            );
+
+            base64 = smallerCanvas.toDataURL(
+                "image/jpeg",
+                0.55
+            );
+
+        }
+
+        if (base64.length > maxDataSize) {
+            throw new Error("Picture is still too large after compression. Please select another picture.");
+        }
+
+        return base64;
+
+    } finally {
+
+        URL.revokeObjectURL(objectUrl);
+
+    }
+
+}
+
+
+// ==================================
+// DATABASE CONNECTION
+// ==================================
+
+function connectDatabase() {
+
+    setStatus("Connecting...");
+
+    onValue(
+        ref(database),
+
+        snapshot => {
+
+            allData = snapshot.val() || {};
+
+            setStatus("Connected", "connected");
+
+            renderDashboard();
+
+        },
+
+        error => {
+
+            console.error("Database connection error:", error);
+
+            setStatus("Connection failed", "error");
+
+            categoryList.textContent = error.message;
+
+            menuList.textContent = error.message;
+
+        }
+    );
+
+}
+
+
+// ==================================
+// RENDER DASHBOARD
+// ==================================
+
+function renderDashboard() {
+
+    renderCategories();
+
+    renderCategoryDropdown();
+
+    renderMenu();
+
+    updateTabAppearance();
+
+}
+
+
+// ==================================
+// TAB SWITCHING
+// ==================================
+
+document.querySelectorAll(".tab").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        currentType = button.dataset.type;
+
+        resetMenuForm();
+        resetCategoryForm();
+
+        renderDashboard();
+
+    });
+
+});
+
+function updateTabAppearance() {
+
+    document.querySelectorAll(".tab").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.type === currentType
+        );
+
+    });
+
+    document.getElementById("formTitle").textContent =
+        currentType === "food"
+            ? "Add Food Item"
+            : "Add Drink Item";
+
+    document.getElementById("menuHeading").textContent =
+        currentType === "food"
+            ? "Food Menu"
+            : "Drinks Menu";
+
+}
+
+
+// ==================================
+// CATEGORY IMAGE PREVIEW
+// ==================================
+
+categoryImage.addEventListener("change", () => {
+
+    const file = categoryImage.files[0];
+
+    if (!file) return;
+
+    const oldUrl = categoryPreview.dataset.previewUrl;
+
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+
+    const previewUrl = URL.createObjectURL(file);
+
+    categoryPreview.dataset.previewUrl = previewUrl;
+
+    categoryPreview.src = previewUrl;
+
+    categoryPreview.style.display = "block";
+
+});
+
+
+// ==================================
+// RENDER CATEGORY LIST
+// ==================================
+
+function renderCategories() {
+
+    categoryList.innerHTML = "";
+
+    const entries = Object.entries(getCategories());
+
+    if (entries.length === 0) {
+
+        categoryList.textContent =
+            "You have not created any categories yet.";
+
+        return;
+
+    }
+
+    entries.forEach(([id, category]) => {
+
+        const box = document.createElement("div");
+
+        box.className = "category-item";
+
+        if (category.imageUrl) {
+
+            const image = document.createElement("img");
+
+            image.src = category.imageUrl;
+
+            image.alt = category.name || "Category";
+
+            box.appendChild(image);
+
+        }
+
+        const name = document.createElement("span");
+
+        name.textContent = category.name || "Unnamed Category";
+
+        const actions = document.createElement("div");
+
+        actions.className = "category-actions";
+
+        const edit = document.createElement("button");
+
+        edit.textContent = "Edit";
+
+        edit.className = "edit-small";
+
+        edit.onclick = () => editCategory(id, category);
+
+        const del = document.createElement("button");
+
+        del.textContent = "Delete";
+
+        del.className = "delete-small";
+
+        del.onclick = () => deleteCategory(id);
+
+        actions.append(edit, del);
+
+        box.append(name, actions);
+
+        categoryList.appendChild(box);
+
+    });
+
+}
+
+
+// ==================================
+// ADD OR UPDATE CATEGORY
+// ==================================
+
+categoryForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const name = categoryName.value.trim();
+
+    if (!name) {
+        alert("Enter a category name.");
+        return;
+    }
+
+    const file = categoryImage.files[0];
+
+    categorySubmit.disabled = true;
+
+    categorySubmit.textContent = "Saving...";
+
+    try {
+
+        let imageUrl = currentCategoryImageUrl;
+
+        if (file) {
+
+            categoryMessage.textContent =
+                "Compressing category picture...";
+
+            imageUrl = await compressImage(file);
+
+        }
+
+        categoryMessage.textContent =
+            "Saving category directly to Firebase Realtime Database...";
+
+        const categoryData = {
+            name: name,
+            imageUrl: imageUrl,
+            status: "active",
+            updatedAt: Date.now()
+        };
+
+        if (editingCategoryId) {
+
+            await update(
+                ref(
+                    database,
+                    `categories/${currentType}/${editingCategoryId}`
+                ),
+                categoryData
+            );
+
+        } else {
+
+            const newCategory = push(
+                ref(database, `categories/${currentType}`)
+            );
+
+            categoryData.createdAt = Date.now();
+
+            await set(newCategory, categoryData);
+
+        }
+
+        categoryMessage.textContent =
+            "Category saved successfully!";
+
+        resetCategoryForm();
+
+    } catch (error) {
+
+        console.error("Category saving error:", error);
+
+        categoryMessage.textContent =
+            "Could not save category: " + error.message;
+
+        alert("Category error: " + error.message);
+
+    } finally {
+
+        categorySubmit.disabled = false;
+
+        if (!editingCategoryId) {
+            categorySubmit.textContent = "Add Category";
+        } else {
+            categorySubmit.textContent = "Update Category";
+        }
+
+    }
+
+});
+
+
+// ==================================
+// EDIT CATEGORY
+// ==================================
+
+function editCategory(id, category) {
+
+    editingCategoryId = id;
+
+    categoryName.value = category.name || "";
+
+    currentCategoryImageUrl = category.imageUrl || "";
+
+    if (currentCategoryImageUrl) {
+
+        categoryPreview.src = currentCategoryImageUrl;
+
+        categoryPreview.style.display = "block";
+
+    } else {
+
+        categoryPreview.style.display = "none";
+
+    }
+
+    categorySubmit.textContent = "Update Category";
+
+    document.getElementById("cancelCategoryEdit").hidden = false;
+
+    categoryForm.scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+// ==================================
+// RESET CATEGORY FORM
+// ==================================
+
+function resetCategoryForm() {
+
+    categoryForm.reset();
+
+    editingCategoryId = null;
+
+    currentCategoryImageUrl = "";
+
+    const oldUrl = categoryPreview.dataset.previewUrl;
+
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+
+    delete categoryPreview.dataset.previewUrl;
+
+    categoryPreview.src = "";
+
+    categoryPreview.style.display = "none";
+
+    categorySubmit.textContent = "Add Category";
+
+    document.getElementById("cancelCategoryEdit").hidden = true;
+
+}
+
+document.getElementById("cancelCategoryEdit").addEventListener(
+    "click",
+    resetCategoryForm
+);
+
+
+// ==================================
+// DELETE CATEGORY
+// ==================================
+
+async function deleteCategory(id) {
+
+    const used = Object.values(getMenuItems()).some(item =>
+        (item.categoryId || item.category) === id
+    );
+
+    if (used) {
+
+        alert(
+            "This category is being used by a menu item. " +
+            "Change that item's category before deleting it."
+        );
+
+        return;
+
+    }
+
+    if (!confirm("Delete this category?")) return;
+
+    try {
+
+        await remove(
+            ref(database, `categories/${currentType}/${id}`)
+        );
+
+    } catch (error) {
+
+        alert("Delete failed: " + error.message);
+
+    }
+
+}
+
+
+// ==================================
+// CATEGORY DROPDOWN
+// ==================================
+
+function renderCategoryDropdown() {
+
+    const previousValue = itemCategory.value;
+
+    itemCategory.innerHTML =
+        '<option value="">Select category</option>';
+
+    Object.entries(getCategories()).forEach(([id, category]) => {
+
+        const option = document.createElement("option");
+
+        option.value = id;
+
+        option.textContent = category.name;
+
+        itemCategory.appendChild(option);
+
+    });
+
+    if (getCategories()[previousValue]) {
+        itemCategory.value = previousValue;
+    }
+
+}
+
+
+// ==================================
+// ITEM IMAGE PREVIEW
+// ==================================
+
+itemImage.addEventListener("change", () => {
+
+    const file = itemImage.files[0];
+
+    if (!file) return;
+
+    const oldUrl = imagePreview.dataset.previewUrl;
+
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+
+    const previewUrl = URL.createObjectURL(file);
+
+    imagePreview.dataset.previewUrl = previewUrl;
+
+    imagePreview.src = previewUrl;
+
+    imagePreview.style.display = "block";
+
+});
+
+
+// ==================================
+// SAVE OR UPDATE MENU ITEM
+// ==================================
+
+menuForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("itemName").value.trim();
+
+    const categoryId = itemCategory.value;
+
+    const price = Number(
+        document.getElementById("itemPrice").value
+    );
+
+    const description =
+        document.getElementById("itemDescription").value.trim();
+
+    const status =
+        document.getElementById("itemStatus").value;
+
+    const file = itemImage.files[0];
+
+    if (!name || !categoryId || !Number.isFinite(price) || price < 0) {
+
+        alert("Please complete all required fields correctly.");
+
+        return;
+
+    }
+
+    const categories = getCategories();
+
+    if (!categories[categoryId]) {
+
+        alert("Please select a valid category.");
+
+        return;
+
+    }
+
+    saveButton.disabled = true;
+
+    saveButton.textContent = "Saving...";
+
+    try {
+
+        let imageUrl = currentImageUrl;
+
+        if (file) {
+
+            formMessage.textContent =
+                "Compressing item picture...";
+
+            imageUrl = await compressImage(file);
+
+        }
+
+        formMessage.textContent =
+            "Saving menu item directly to Firebase Realtime Database...";
+
+        const itemData = {
+
+            name: name,
+
+            categoryId: categoryId,
+
+            categoryName: categories[categoryId].name,
+
+            price: price,
+
+            description: description,
+
+            imageUrl: imageUrl,
+
+            status: status,
+
+            updatedAt: Date.now()
+
+        };
+
+        if (editingItemId) {
+
+            await update(
+                ref(
+                    database,
+                    `menu/${currentType}/${editingItemId}`
+                ),
+                itemData
+            );
+
+        } else {
+
+            const newItem = push(
+                ref(database, `menu/${currentType}`)
+            );
+
+            itemData.createdAt = Date.now();
+
+            await set(newItem, itemData);
+
+        }
+
+        formMessage.textContent =
+            "Menu item saved successfully!";
+
+        resetMenuForm();
+
+    } catch (error) {
+
+        console.error("Menu item saving error:", error);
+
+        formMessage.textContent =
+            "Save failed: " + error.message;
+
+        alert("Menu item error: " + error.message);
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.textContent =
+            editingItemId ? "Update Menu Item" : "Save Menu Item";
+
+    }
+
+});
+
+
+// ==================================
+// DISPLAY MENU ITEMS
+// ==================================
+
+function renderMenu() {
+
+    menuList.innerHTML = "";
+
+    const entries = Object.entries(getMenuItems());
+
+    document.getElementById("itemCount").textContent =
+        entries.length + (entries.length === 1 ? " item" : " items");
+
+    if (entries.length === 0) {
+
+        menuList.textContent =
+            currentType === "food"
+                ? "No food items yet. Add your first food item above."
+                : "No drinks yet. Add your first drink above.";
+
+        return;
+
+    }
+
+    entries.forEach(([id, item]) => {
+
+        const card = document.createElement("div");
+
+        card.className = "menu-card";
+
+        if (item.imageUrl) {
+
+            const image = document.createElement("img");
+
+            image.src = item.imageUrl;
+
+            image.alt = item.name || "Menu item";
+
+            image.onerror = () => {
+                image.style.display = "none";
+            };
+
+            card.appendChild(image);
+
+        }
+
+        const content = document.createElement("div");
+
+        content.className = "menu-card-content";
+
+        const name = document.createElement("h3");
+
+        name.textContent = item.name || "";
+
+        const category = document.createElement("p");
+
+        const categoryId = item.categoryId || item.category;
+
+        category.textContent =
+            getCategories()[categoryId]?.name ||
+            item.categoryName ||
+            item.category ||
+            "Uncategorized";
+
+        const description = document.createElement("p");
+
+        description.textContent = item.description || "";
+
+        const price = document.createElement("div");
+
+        price.className = "menu-price";
+
+        price.textContent =
+            "₦" + Number(item.price || 0).toLocaleString("en-NG");
+
+        const availability = document.createElement("p");
+
+        const available = item.status !== "unavailable";
+
+        availability.textContent =
+            available ? "Available" : "Unavailable";
+
+        availability.className =
+            available ? "available" : "unavailable";
+
+        const actions = document.createElement("div");
+
+        actions.className = "menu-actions";
+
+        const edit = document.createElement("button");
+
+        edit.textContent = "Edit";
+
+        edit.className = "edit-button";
+
+        edit.onclick = () => editMenuItem(id, item);
+
+        const del = document.createElement("button");
+
+        del.textContent = "Delete";
+
+        del.className = "delete-button";
+
+        del.onclick = () => deleteMenuItem(id);
+
+        actions.append(edit, del);
+
+        content.append(
+            name,
+            category,
+            description,
+            price,
+            availability,
+            actions
+        );
+
+        card.appendChild(content);
+
+        menuList.appendChild(card);
+
+    });
+
+}
+
+
+// ==================================
+// EDIT MENU ITEM
+// ==================================
+
+function editMenuItem(id, item) {
+
+    editingItemId = id;
+
+    document.getElementById("itemName").value =
+        item.name || "";
+
+    itemCategory.value =
+        item.categoryId || item.category || "";
+
+    document.getElementById("itemPrice").value =
+        item.price ?? "";
+
+    document.getElementById("itemDescription").value =
+        item.description || "";
+
+    document.getElementById("itemStatus").value =
+        item.status || "available";
+
+    currentImageUrl = item.imageUrl || "";
+
+    if (currentImageUrl) {
+
+        imagePreview.src = currentImageUrl;
+
+        imagePreview.style.display = "block";
+
+    } else {
+
+        imagePreview.style.display = "none";
+
+    }
+
+    document.getElementById("formTitle").textContent =
+        currentType === "food"
+            ? "Edit Food Item"
+            : "Edit Drink Item";
+
+    saveButton.textContent = "Update Menu Item";
+
+    document.getElementById("cancelEdit").hidden = false;
+
+    menuForm.scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+// ==================================
+// DELETE MENU ITEM
+// ==================================
+
+async function deleteMenuItem(id) {
+
+    if (!confirm("Delete this menu item permanently?")) return;
+
+    try {
+
+        await remove(
+            ref(database, `menu/${currentType}/${id}`)
+        );
+
+    } catch (error) {
+
+        alert("Delete failed: " + error.message);
+
+    }
+
+}
+
+
+// ==================================
+// RESET MENU FORM
+// ==================================
+
+function resetMenuForm() {
+
+    menuForm.reset();
+
+    editingItemId = null;
+
+    currentImageUrl = "";
+
+    const oldUrl = imagePreview.dataset.previewUrl;
+
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+
+    delete imagePreview.dataset.previewUrl;
+
+    imagePreview.src = "";
+
+    imagePreview.style.display = "none";
+
+    document.getElementById("formTitle").textContent =
+        currentType === "food"
+            ? "Add Food Item"
+            : "Add Drink Item";
+
+    saveButton.textContent = "Save Menu Item";
+
+    document.getElementById("cancelEdit").hidden = true;
+
+}
+
+document.getElementById("cancelEdit").addEventListener(
+    "click",
+    resetMenuForm
+);
+
+
+// ==================================
+// START DASHBOARD
+// ==================================
+
+connectDatabase();
+
+</script></body>
+</html>
