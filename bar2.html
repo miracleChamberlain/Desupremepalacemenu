@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Supreme Palace | Bar Two Sales Point</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f1f5f9;color:#0f172a;min-height:100vh}
+button,input{font:inherit}
+
+#loginPage{
+ min-height:100vh;display:flex;justify-content:center;align-items:center;
+ padding:20px;background:radial-gradient(circle at top left,rgba(212,175,55,.2),transparent 35%),radial-gradient(circle at bottom right,rgba(15,23,42,.95),transparent 45%),#0f172a
+}
+.login-box{
+ width:100%;max-width:410px;background:#fff;padding:40px 32px;
+ border-radius:28px;box-shadow:0 30px 80px #0005;text-align:center
+}
+.login-icon{
+ width:75px;height:75px;margin:0 auto 20px;display:flex;align-items:center;
+ justify-content:center;border-radius:22px;background:linear-gradient(135deg,#d4af37,#b8860b);
+ color:#111827;font-size:30px
+}
+.login-box h1{font-size:25px;font-weight:800}
+.login-box h2{margin-top:3px;font-size:20px;color:#b8860b}
+.login-subtitle{margin-top:7px;color:#64748b;font-size:14px}
+.login-field{text-align:left;margin-top:20px}
+.login-field label{display:block;margin-bottom:7px;color:#334155;font-size:13px;font-weight:600}
+.input-wrapper{position:relative}
+.input-wrapper i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#94a3b8}
+.input-wrapper input{
+ width:100%;padding:14px 15px 14px 43px;border:1px solid #e2e8f0;
+ border-radius:13px;outline:none;background:#f8fafc;font-size:14px
+}
+.input-wrapper input:focus{border-color:#d4af37;box-shadow:0 0 0 4px #d4af3720}
+.login-btn{
+ width:100%;margin-top:25px;padding:15px;border:0;border-radius:14px;
+ background:linear-gradient(135deg,#d4af37,#b8860b);color:#111827;
+ font-weight:700;cursor:pointer
+}
+.login-btn:disabled{opacity:.6;cursor:wait}
+.message{min-height:20px;margin-top:15px;color:#dc2626;font-size:13px;font-weight:600}
+.connection{font-size:11px;color:#64748b;margin-top:10px}
+
+#dashboardPage{
+ min-height:100vh;padding:20px;
+ background:linear-gradient(180deg,#e2e8f0,#f8fafc 35%,#f1f5f9)
+}
+.app-container{width:100%;max-width:1500px;margin:auto}
+.dashboard-header{
+ min-height:90px;padding:20px 25px;border-radius:22px;display:flex;
+ align-items:center;justify-content:space-between;gap:20px;
+ background:linear-gradient(135deg,#0f172a,#1e293b);color:white;
+ box-shadow:0 15px 35px #0f172a33
+}
+.header-left,.header-right{display:flex;align-items:center;gap:15px}
+.header-icon{
+ width:55px;height:55px;display:flex;align-items:center;justify-content:center;
+ border-radius:16px;background:linear-gradient(135deg,#d4af37,#b8860b);
+ color:#111827;font-size:23px
+}
+.header-left h1{font-size:24px;font-weight:800}
+.header-left p{margin-top:2px;color:#94a3b8;font-size:12px}
+.live-status{
+ display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:20px;
+ background:#22c55e1a;border:1px solid #22c55e40;color:#4ade80;
+ font-size:11px;font-weight:700
+}
+.live-dot,.status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
+.staff-info{display:flex;align-items:center;gap:7px;color:#e2e8f0;font-size:13px;font-weight:600}
+.staff-info i{color:#d4af37;font-size:19px}
+.logout-btn{padding:9px 14px;border:0;border-radius:10px;background:#dc2626;color:white;cursor:pointer}
+.logout-btn:disabled{opacity:.6;cursor:wait}
+
+.welcome-bar{margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.small-label,.section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#b8860b}
+.welcome-bar h2{font-size:23px;font-weight:800}
+.today-info{display:flex;align-items:center;gap:8px;color:#64748b;font-size:13px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.stat-card{
+ min-height:105px;padding:18px;border-radius:17px;background:white;
+ display:flex;align-items:center;gap:14px;box-shadow:0 5px 18px #0f172a0b;
+ border:1px solid #e2e8f0
+}
+.stat-icon{
+ width:45px;height:45px;flex-shrink:0;border-radius:13px;
+ display:flex;align-items:center;justify-content:center;
+ background:#eff6ff;color:#2563eb;font-size:19px
+}
+.stat-card p{font-size:11px;color:#64748b;font-weight:600}
+.stat-card h2{font-size:19px;margin-top:4px;overflow-wrap:anywhere}
+.paid-card .stat-icon{background:#ecfdf5;color:#059669}
+.shortage-card .stat-icon,.total-shortage-card .stat-icon{background:#fef2f2;color:#dc2626}
+.excess-card .stat-icon,.total-excess-card .stat-icon{background:#fff7ed;color:#ea580c}
+.drinks-card .stat-icon{background:#f5f3ff;color:#7c3aed}
+
+.panel{
+ background:white;border:1px solid #e2e8f0;border-radius:19px;
+ margin-bottom:22px;overflow:hidden;box-shadow:0 5px 18px #0f172a0b
+}
+.panel-header{
+ padding:20px 22px;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;border-bottom:1px solid #e2e8f0
+}
+.panel-header h2{font-size:18px;font-weight:800;margin-top:3px}
+.inventory-status,.record-count{display:flex;align-items:center;gap:8px;font-size:12px;color:#64748b;font-weight:600}
+.search-area{padding:15px 20px}
+.search-wrapper{position:relative;max-width:400px}
+.search-wrapper i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#94a3b8}
+.search-wrapper input{
+ width:100%;padding:11px 13px 11px 38px;border:1px solid #e2e8f0;
+ border-radius:11px;outline:none;background:#f8fafc;font-size:13px
+}
+.table-wrapper{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1050px}
+th{
+ background:#f8fafc;color:#64748b;font-size:10px;text-transform:uppercase;
+ letter-spacing:.5px;text-align:left;padding:13px 12px;white-space:nowrap
+}
+td{padding:13px 12px;border-top:1px solid #f1f5f9;font-size:12px;white-space:nowrap}
+tbody tr:hover{background:#fafafa}
+.product-name{font-weight:700;color:#0f172a}
+.category-name{display:block;color:#94a3b8;font-size:10px}
+.price{font-weight:700;color:#0f172a}
+.qty-input,.money-input{
+ width:90px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;
+ outline:none;font-size:12px
+}
+.qty-input:focus,.money-input:focus{border-color:#d4af37}
+.expected{font-weight:700;color:#1d4ed8}
+.shortage-text{color:#dc2626;font-weight:700}
+.excess-text{color:#ea580c;font-weight:700}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.badge-balanced{background:#dcfce7;color:#15803d}
+.badge-shortage{background:#fee2e2;color:#b91c1c}
+.badge-excess{background:#ffedd5;color:#c2410c}
+.save-btn{padding:8px 11px;border:0;border-radius:8px;background:#0f172a;color:white;font-size:11px;font-weight:600;cursor:pointer}
+.save-btn:disabled{opacity:.5;cursor:wait}
+.loading-cell{text-align:center;color:#64748b;padding:30px}
+.empty-cell{text-align:center;color:#94a3b8;padding:30px}
+.footer-note{padding:15px 20px;color:#64748b;font-size:11px;border-top:1px solid #f1f5f9}
+.toast{
+ position:fixed;right:20px;bottom:20px;z-index:20;max-width:350px;
+ padding:14px 18px;border-radius:12px;background:#0f172a;color:white;
+ font-size:13px;box-shadow:0 10px 30px #0003;display:none
+}
+.toast.error{background:#991b1b}
+.toast.success{background:#166534}
+
+@media(max-width:900px){
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard-header{align-items:flex-start;flex-direction:column}
+ .header-right{width:100%;flex-wrap:wrap}
+}
+@media(max-width:520px){
+ #dashboardPage{padding:10px}
+ .login-box{padding:32px 22px}
+ .stats-grid{gap:9px}
+ .stat-card{padding:12px;gap:9px;min-height:90px}
+ .stat-icon{width:36px;height:36px;font-size:15px}
+ .stat-card h2{font-size:15px}
+ .stat-card p{font-size:10px}
+ .welcome-bar h2{font-size:19px}
+ .header-left h1{font-size:20px}
+ .panel-header{padding:16px}
+ .header-right{gap:9px}
+ .staff-info{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginPage">
+ <div class="login-box">
+  <div class="login-icon"><i class="fas fa-wine-glass"></i></div>
+  <h1>De Supreme Palace</h1>
+  <h2>Bar Two</h2>
+  <p class="login-subtitle">Employee Sales Point Login</p>
+
+  <form id="loginForm">
+   <div class="login-field">
+    <label>Username</label>
+    <div class="input-wrapper">
+     <i class="fas fa-user"></i>
+     <input id="username" type="text" placeholder="Enter username" autocomplete="username" required>
+    </div>
+   </div>
+
+   <div class="login-field">
+    <label>Password</label>
+    <div class="input-wrapper">
+     <i class="fas fa-lock"></i>
+     <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+    </div>
+   </div>
+
+   <button class="login-btn" id="loginButton" type="submit">
+    <i class="fas fa-right-to-bracket"></i> Login
+   </button>
+  </form>
+
+  <p id="message" class="message"></p>
+  <p class="connection" id="loginConnection">Connecting to database...</p>
+ </div>
+</div>
+
+<div id="dashboardPage" style="display:none">
+ <div class="app-container">
+
+  <header class="dashboard-header">
+   <div class="header-left">
+    <div class="header-icon"><i class="fas fa-wine-glass"></i></div>
+    <div>
+     <h1>Bar Two</h1>
+     <p>De Supreme Palace</p>
+    </div>
+   </div>
+
+   <div class="header-right">
+    <div class="live-status"><span class="live-dot"></span> LIVE</div>
+    <div class="staff-info">
+     <i class="fas fa-user-circle"></i>
+     <span id="staffDisplayName">Employee</span>
+    </div>
+    <button class="logout-btn" id="logoutButton">
+     <i class="fas fa-right-from-bracket"></i> Logout
+    </button>
+   </div>
+  </header>
+
+  <section class="welcome-bar">
+   <div>
+    <span class="small-label">SALES POINT</span>
+    <h2>Bar Two Live Sales</h2>
+   </div>
+   <div class="today-info">
+    <i class="fas fa-calendar-days"></i>
+    <span id="currentDate">Today</span>
+   </div>
+  </section>
+
+  <section class="stats-grid">
+   <div class="stat-card sales-card">
+    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+    <div><p>Today's Sales</p><h2 id="totalSales">₦0</h2></div>
+   </div>
+
+   <div class="stat-card paid-card">
+    <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+    <div><p>Today's Collected</p><h2 id="totalPaid">₦0</h2></div>
+   </div>
+
+   <div class="stat-card shortage-card">
+    <div class="stat-icon"><i class="fas fa-triangle-exclamation"></i></div>
+    <div><p>Today's Shortage</p><h2 id="totalBalance">₦0</h2></div>
+   </div>
+
+   <div class="stat-card excess-card">
+    <div class="stat-icon"><i class="fas fa-arrow-trend-up"></i></div>
+    <div><p>Today's Excess</p><h2 id="totalExcess">₦0</h2></div>
+   </div>
+
+   <div class="stat-card total-shortage-card">
+    <div class="stat-icon"><i class="fas fa-chart-column"></i></div>
+    <div><p>Total Shortage</p><h2 id="grandTotalShortage">₦0</h2></div>
+   </div>
+
+   <div class="stat-card total-excess-card">
+    <div class="stat-icon"><i class="fas fa-arrow-trend-up"></i></div>
+    <div><p>Total Excess</p><h2 id="grandTotalExcess">₦0</h2></div>
+   </div>
+
+   <div class="stat-card drinks-card">
+    <div class="stat-icon"><i class="fas fa-bottle-droplet"></i></div>
+    <div><p>Drinks Sold</p><h2 id="totalDrinksSold">0</h2></div>
+   </div>
+  </section>
+
+  <section class="panel">
+   <div class="panel-header">
+    <div>
+     <span class="section-label">LIVE INVENTORY</span>
+     <h2>Drink Sales</h2>
+    </div>
+    <div class="inventory-status">
+     <span class="status-dot"></span> Stock Live
+    </div>
+   </div>
+
+   <div class="search-area">
+    <div class="search-wrapper">
+     <i class="fas fa-search"></i>
+     <input id="searchInput" type="text" placeholder="Search drink...">
+    </div>
+   </div>
+
+   <div class="table-wrapper">
+    <table>
+     <thead>
+      <tr>
+       <th>Drink</th>
+       <th>Fixed Price</th>
+       <th>Available</th>
+       <th>Sold</th>
+       <th>Remaining</th>
+       <th>Expected</th>
+       <th>Amount Collected</th>
+       <th>Shortage</th>
+       <th>Excess</th>
+       <th>Status</th>
+       <th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="drinkBody">
+      <tr><td colspan="11" class="loading-cell">Loading Bar Two stock...</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <div class="footer-note">
+    Selling prices are fixed by management. Employees cannot change prices.
+   </div>
+  </section>
+
+  <section class="panel">
+   <div class="panel-header">
+    <div>
+     <span class="section-label">LIVE RECORDS</span>
+     <h2>Today's Sales Records</h2>
+    </div>
+    <div class="record-count">
+     <i class="fas fa-receipt"></i>
+     <span id="recordCount">0 Records</span>
+    </div>
+   </div>
+
+   <div class="table-wrapper">
+    <table>
+     <thead>
+      <tr>
+       <th>Drink</th>
+       <th>Quantity</th>
+       <th>Expected</th>
+       <th>Collected</th>
+       <th>Shortage</th>
+       <th>Excess</th>
+       <th>Status</th>
+       <th>Time</th>
+      </tr>
+     </thead>
+     <tbody id="salesHistoryBody">
+      <tr><td colspan="8" class="loading-cell">Loading sales records...</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+ </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getDatabase,
+ ref,
+ onValue,
+ get,
+ runTransaction,
+ set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCZ9sHGI-ri6rEiLCWn5KqpEY7_TIS1MAK",
+ authDomain: "mircha-c8977.firebaseapp.com",
+ databaseURL: "https://mircha-c8977-default-rtdb.firebaseio.com",
+ projectId: "mircha-c8977",
+ storageBucket: "mircha-c8977.firebasestorage.app",
+ messagingSenderId: "893252868427",
+ appId: "1:893252868427:web:10f400f45da7b936a0f0ce",
+ measurementId: "G-LX5M9364S7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+/* DATABASE PATHS */
+
+const DESTINATION_ID = "bar2";
+const EMPLOYEE_PATH = "users/employees";
+const STOCK_PATH = "distribution/stock/bar2";
+const SALES_PATH = "distribution/sales";
+const ATTENDANCE_PATH = "attendance";
+
+
+/* APPLICATION STATE */
+
+let currentEmployee = null;
+let currentShiftId = null;
+
+let stockData = {};
+let salesData = {};
+
+let stockUnsubscribe = null;
+let salesUnsubscribe = null;
+
+let busyItems = new Set();
+
+
+/* HELPERS */
+
+const $ = id => document.getElementById(id);
+
+const money = value =>
+ "₦" + Number(value || 0).toLocaleString("en-NG", {
+  maximumFractionDigits: 2
+});
+
+const num = value => {
+ const result = Number(value ?? 0);
+ return Number.isFinite(result) ? result : 0;
+};
+
+const safe = value =>
+ String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+
+
+function toast(message, type="success") {
+ const box = $("toast");
+
+ box.textContent = message;
+ box.className = "toast " + type;
+ box.style.display = "block";
+
+ clearTimeout(toast.timer);
+
+ toast.timer = setTimeout(() => {
+  box.style.display = "none";
+ }, 4500);
+}
+
+
+function normaliseLocation(value) {
+ const v = String(value ?? "")
+  .toLowerCase()
+  .replace(/[_-]/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+
+ if (["bar1","bar 1","bar one","barone","1"].includes(v)) return "bar1";
+ if (["bar 2","bar2","bar two","bartwo","2"].includes(v)) return "bar2";
+ if (["bar 3","bar3","bar three"].includes(v)) return "bar3";
+ if (["bar 4","bar4","bar four"].includes(v)) return "bar4";
+ if (v === "kitchen") return "kitchen";
+
+ return v;
+}
+
+
+function employeeLocation(employee) {
+ return employee.destinationId ??
+  employee.location ??
+  employee.assignedLocation ??
+  employee.bar ??
+  employee.workLocation ??
+  employee.department ??
+  "";
+}
+
+
+function employeeName(employee) {
+ return employee.fullName ??
+  employee.name ??
+  employee.employeeName ??
+  employee.username ??
+  "Employee";
+}
+
+
+function isActive(employee) {
+ const status = String(employee.status ?? "active").toLowerCase();
+
+ return employee.active !== false &&
+  !["inactive","disabled","suspended","deleted"].includes(status);
+}
+
+
+function localDayStart(timestamp = Date.now()) {
+ const d = new Date(timestamp);
+ d.setHours(0,0,0,0);
+ return d.getTime();
+}
+
+
+function saleTime(sale) {
+ return num(sale.createdAt ?? sale.timestamp ?? sale.date ?? 0);
+}
+
+
+function saleEmployeeId(sale) {
+ return String(sale.employeeId ?? sale.staffId ?? "");
+}
+
+
+function saleDestination(sale) {
+ return normaliseLocation(
+  sale.destinationId ?? sale.location ?? sale.bar ?? ""
+ );
+}
+
+
+function getSaleExpected(sale) {
+ return num(
+  sale.expectedAmount ??
+  sale.expected ??
+  sale.total ??
+  sale.totalAmount
+ );
+}
+
+
+function getSaleCollected(sale) {
+ return num(
+  sale.amountCollected ??
+  sale.collected ??
+  sale.actualAmount ??
+  sale.paid
+ );
+}
+
+
+function getSaleShortage(sale) {
+ return num(
+  sale.shortage ??
+  Math.max(0, getSaleExpected(sale) - getSaleCollected(sale))
+ );
+}
+
+
+function getSaleExcess(sale) {
+ return num(
+  sale.excess ??
+  Math.max(0, getSaleCollected(sale) - getSaleExpected(sale))
+ );
+}
+
+
+function saleStatus(sale) {
+ const shortage = getSaleShortage(sale);
+ const excess = getSaleExcess(sale);
+
+ if (shortage > 0) return "Shortage";
+ if (excess > 0) return "Excess";
+
+ return "Balanced";
+}
+
+
+function itemName(item) {
+ return item.itemName ??
+  item.name ??
+  item.productName ??
+  "Unnamed item";
+}
+
+
+function itemPrice(item) {
+ return num(item.sellingPrice ?? item.price ?? item.fixedPrice);
+}
+
+
+function itemQuantity(item) {
+ return num(
+  item.quantity ??
+  item.available ??
+  item.currentStock ??
+  item.stock
+ );
+}
+
+
+function itemCategory(item) {
+ const category = item.categoryName ?? item.category ?? "";
+
+ return typeof category === "object"
+  ? (category.name ?? "")
+  : category;
+}
+
+
+function showLoginMessage(message, error=true) {
+ $("message").textContent = message;
+ $("message").style.color = error ? "#dc2626" : "#15803d";
+}
+
+
+/* EMPLOYEE LOGIN */
+
+async function findEmployee(username, password) {
+ const snapshot = await get(ref(db, EMPLOYEE_PATH));
+
+ if (!snapshot.exists()) return null;
+
+ const employees = snapshot.val();
+ const wanted = username.trim().toLowerCase();
+
+ for (const [id, employee] of Object.entries(employees)) {
+  if (!employee || typeof employee !== "object") continue;
+
+  const savedUsername = String(
+   employee.username ?? employee.userName ?? ""
+  ).trim().toLowerCase();
+
+  const savedPassword = String(employee.password ?? "");
+
+  if (
+   savedUsername === wanted &&
+   savedPassword === password &&
+   isActive(employee)
+  ) {
+   return { id, ...employee };
+  }
+ }
+
+ return null;
+}
+
+
+/* OPEN EMPLOYEE SHIFT */
+
+async function openEmployeeShift(employee) {
+ const shiftId =
+  "shift_" + Date.now() + "_" +
+  Math.random().toString(36).slice(2,8);
+
+ const now = Date.now();
+
+ const result = await runTransaction(
+  ref(db, ATTENDANCE_PATH),
+  attendance => {
+   attendance = attendance || {};
+   attendance.shifts = attendance.shifts || {};
+   attendance.activeShifts = attendance.activeShifts || {};
+
+   const previous = attendance.activeShifts[DESTINATION_ID];
+
+   if (
+    previous &&
+    previous.shiftId &&
+    previous.employeeId !== employee.id
+   ) {
+    const old = attendance.shifts[previous.shiftId];
+
+    if (old) {
+     old.logoutTime = now;
+     old.status = "closed";
+     old.closedAutomatically = true;
+    }
+   }
+
+   attendance.shifts[shiftId] = {
+    shiftId,
+    employeeId: employee.id,
+    employeeName: employeeName(employee),
+    username: employee.username ?? "",
+    destinationId: DESTINATION_ID,
+    loginTime: now,
+    logoutTime: null,
+    status: "active"
+   };
+
+   attendance.activeShifts[DESTINATION_ID] = {
+    shiftId,
+    employeeId: employee.id,
+    employeeName: employeeName(employee),
+    destinationId: DESTINATION_ID,
+    loginTime: now,
+    status: "active"
+   };
+
+   return attendance;
+  }
+ );
+
+ if (!result.committed) {
+  throw new Error("Could not open employee shift.");
+ }
+
+ return shiftId;
+}
+
+
+/* LOGIN */
+
+async function login(event) {
+ event.preventDefault();
+
+ const username = $("username").value.trim();
+ const password = $("password").value;
+
+ if (!username || !password) return;
+
+ $("loginButton").disabled = true;
+ $("loginButton").innerHTML =
+  '<i class="fas fa-spinner fa-spin"></i> Checking...';
+
+ showLoginMessage("");
+
+ try {
+  const employee = await findEmployee(username, password);
+
+  if (!employee) {
+   throw new Error(
+    "Incorrect username or password, or this account is inactive."
+   );
+  }
+
+  const assignedLocation =
+   normaliseLocation(employeeLocation(employee));
+
+  if (assignedLocation !== DESTINATION_ID) {
+   throw new Error(
+    "This account is not assigned to Bar Two. Please contact General Admin."
+   );
+  }
+
+  currentEmployee = employee;
+  currentShiftId = await openEmployeeShift(employee);
+
+  $("staffDisplayName").textContent = employeeName(employee);
+
+  $("loginPage").style.display = "none";
+  $("dashboardPage").style.display = "block";
+
+  $("currentDate").textContent =
+   new Date().toLocaleDateString("en-NG", {
+    weekday:"long",
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+   });
+
+  startLiveData();
+
+ } catch (error) {
+  console.error("Login error:", error);
+
+  currentEmployee = null;
+  currentShiftId = null;
+
+  showLoginMessage(
+   error.message || "Login failed. Check your internet connection."
+  );
+
+ } finally {
+  $("loginButton").disabled = false;
+  $("loginButton").innerHTML =
+   '<i class="fas fa-right-to-bracket"></i> Login';
+ }
+}
+
+
+/* LIVE DATABASE LISTENERS */
+
+function startLiveData() {
+ if (stockUnsubscribe) stockUnsubscribe();
+ if (salesUnsubscribe) salesUnsubscribe();
+
+ stockUnsubscribe = onValue(
+  ref(db, STOCK_PATH),
+
+  snapshot => {
+   stockData = snapshot.val() || {};
+   renderStock();
+  },
+
+  error => {
+   console.error("Stock listener error:", error);
+
+   $("drinkBody").innerHTML =
+    '<tr><td colspan="11" class="loading-cell">Unable to load Bar Two stock. Check database permissions.</td></tr>';
+
+   toast("Unable to load Bar Two stock.", "error");
+  }
+ );
+
+ salesUnsubscribe = onValue(
+  ref(db, SALES_PATH),
+
+  snapshot => {
+   salesData = snapshot.val() || {};
+   renderSales();
+  },
+
+  error => {
+   console.error("Sales listener error:", error);
+
+   $("salesHistoryBody").innerHTML =
+    '<tr><td colspan="8" class="loading-cell">Unable to load sales records.</td></tr>';
+
+   toast("Unable to load sales records.", "error");
+  }
+ );
+}
+
+
+/* EMPLOYEE SALES FILTER */
+
+function currentEmployeeSales() {
+ if (!currentEmployee) return [];
+
+ return Object.entries(salesData)
+  .filter(([,sale]) => sale && typeof sale === "object")
+  .map(([id,sale]) => ({id,...sale}))
+  .filter(sale =>
+   saleEmployeeId(sale) === String(currentEmployee.id) &&
+   saleDestination(sale) === DESTINATION_ID
+  );
+}
+
+
+/* RENDER STOCK */
+
+function renderStock() {
+ const body = $("drinkBody");
+ const search = $("searchInput").value.trim().toLowerCase();
+
+ const items = Object.entries(stockData || {}).filter(([,item]) =>
+  item &&
+  typeof item === "object" &&
+  item.active !== false &&
+  item.status !== "deleted"
+ );
+
+ const filtered = items.filter(([,item]) =>
+  `${itemName(item)} ${itemCategory(item)}`
+   .toLowerCase()
+   .includes(search)
+ );
+
+ if (!filtered.length) {
+  body.innerHTML =
+   '<tr><td colspan="11" class="empty-cell">No Bar Two stock items found.</td></tr>';
+  return;
+ }
+
+ body.innerHTML = filtered.map(([id,item]) => {
+  const available = itemQuantity(item);
+  const sold = num(item.soldQuantity);
+  const price = itemPrice(item);
+
+  const name = safe(itemName(item));
+  const category = safe(itemCategory(item));
+
+  const disabled =
+   available <= 0 ||
+   price <= 0 ||
+   busyItems.has(id);
+
+  return `
+   <tr data-item="${safe(id)}">
+    <td>
+     <span class="product-name">${name}</span>
+     <span class="category-name">${category}</span>
+    </td>
+
+    <td class="price">${money(price)}</td>
+    <td>${available}</td>
+    <td>${sold}</td>
+    <td id="remaining-${safe(id)}">${available}</td>
+    <td class="expected" id="expected-${safe(id)}">₦0</td>
+
+    <td>
+     <input
+      class="money-input collected-input"
+      type="number"
+      min="0"
+      step="0.01"
+      placeholder="Amount"
+      aria-label="Amount collected"
+      ${disabled ? "disabled" : ""}
+     >
+    </td>
+
+    <td class="shortage-text" id="shortage-${safe(id)}">₦0</td>
+    <td class="excess-text" id="excess-${safe(id)}">₦0</td>
+
+    <td id="status-${safe(id)}">
+     <span class="badge badge-balanced">Ready</span>
+    </td>
+
+    <td>
+     <input
+      class="qty-input quantity-input"
+      type="number"
+      min="1"
+      max="${available}"
+      step="1"
+      placeholder="Qty"
+      aria-label="Quantity sold"
+      ${disabled ? "disabled" : ""}
+     >
+
+     <button
+      class="save-btn"
+      data-save="${safe(id)}"
+      ${disabled ? "disabled" : ""}
+     >Save</button>
+    </td>
+   </tr>
+  `;
+ }).join("");
+
+ body.querySelectorAll("tr[data-item]").forEach(row => {
+  const id = row.dataset.item;
+  const item = stockData[id];
+
+  const qtyInput = row.querySelector(".quantity-input");
+  const collectedInput = row.querySelector(".collected-input");
+
+  const updatePreview = () => {
+   const qty = Math.max(0, Math.floor(num(qtyInput.value)));
+   const expected = itemPrice(item) * qty;
+   const collected = num(collectedInput.value);
+
+   const shortage = Math.max(0, expected-collected);
+   const excess = Math.max(0, collected-expected);
+
+   $(`expected-${id}`).textContent = money(expected);
+   $(`shortage-${id}`).textContent = money(shortage);
+   $(`excess-${id}`).textContent = money(excess);
+
+   $(`remaining-${id}`).textContent =
+    Math.max(0,itemQuantity(item)-qty);
+
+   const status =
+    qty <= 0 ? "Ready" :
+    shortage ? "Shortage" :
+    excess ? "Excess" :
+    "Balanced";
+
+   const cls =
+    status === "Shortage" ? "badge-shortage" :
+    status === "Excess" ? "badge-excess" :
+    "badge-balanced";
+
+   $(`status-${id}`).innerHTML =
+    `<span class="badge ${cls}">${status}</span>`;
+  };
+
+  qtyInput.addEventListener("input", updatePreview);
+  collectedInput.addEventListener("input", updatePreview);
+
+  row.querySelector("[data-save]").addEventListener(
+   "click",
+   () => saveSale(id,row)
+  );
+ });
+}
+
+
+/* SAVE SALE */
+
+async function saveSale(itemId,row) {
+ if (!currentEmployee || busyItems.has(itemId)) return;
+
+ const item = stockData[itemId];
+
+ if (!item) {
+  return toast("This stock item is no longer available.", "error");
+ }
+
+ const quantity = Math.floor(
+  num(row.querySelector(".quantity-input").value)
+ );
+
+ const collectedInput = row.querySelector(".collected-input");
+ const collected = Number(collectedInput.value);
+
+ const available = itemQuantity(item);
+ const price = itemPrice(item);
+
+ if (!Number.isInteger(quantity) || quantity < 1) {
+  return toast("Enter a valid quantity sold.", "error");
+ }
+
+ if (
+  collectedInput.value.trim() === "" ||
+  !Number.isFinite(collected) ||
+  collected < 0
+ ) {
+  return toast("Enter a valid amount collected.", "error");
+ }
+
+ if (quantity > available) {
+  return toast("You cannot sell more than the available stock.", "error");
+ }
+
+ if (price <= 0) {
+  return toast("This item has no fixed selling price. Contact management.", "error");
+ }
+
+ const expected = price * quantity;
+ const shortage = Math.max(0,expected-collected);
+ const excess = Math.max(0,collected-expected);
+
+ const status =
+  shortage > 0 ? "Shortage" :
+  excess > 0 ? "Excess" :
+  "Balanced";
+
+ const saleId =
+  "sale_" + Date.now() + "_" +
+  Math.random().toString(36).slice(2,9);
+
+ const now = Date.now();
+
+ const sale = {
+  saleId,
+  itemId,
+  itemName: itemName(item),
+  itemType: item.itemType ?? item.type ?? "drink",
+  categoryName: itemCategory(item),
+
+  destinationId: DESTINATION_ID,
+
+  employeeId: String(currentEmployee.id),
+  employeeName: employeeName(currentEmployee),
+  username: currentEmployee.username ?? "",
+
+  shiftId: currentShiftId,
+
+  quantity,
+  sellingPrice: price,
+  unitPrice: price,
+
+  expectedAmount: expected,
+  expected,
+
+  amountCollected: collected,
+  collected,
+
+  shortage,
+  excess,
+  status,
+
+  createdAt: now,
+  timestamp: now
+ };
+
+ busyItems.add(itemId);
+
+ const button = row.querySelector(".save-btn");
+ button.disabled = true;
+ button.textContent = "Saving...";
+
+ const stockRef = ref(db, `${STOCK_PATH}/${itemId}`);
+ const saleRef = ref(db, `${SALES_PATH}/${saleId}`);
+
+ let stockDeducted = false;
+
+ try {
+
+  const stockResult = await runTransaction(
+   stockRef,
+   current => {
+    if (!current || typeof current !== "object") {
+     return;
+    }
+
+    const currentQty = num(
+     current.quantity ??
+     current.available ??
+     current.currentStock ??
+     current.stock
+    );
+
+    if (currentQty < quantity) {
+     return;
+    }
+
+    current.quantity = currentQty - quantity;
+
+    current.soldQuantity =
+     num(current.soldQuantity) + quantity;
+
+    current.updatedAt = now;
+
+    return current;
+   },
+   {applyLocally:false}
+  );
+
+  if (!stockResult.committed) {
+   const latest = await get(stockRef);
+
+   const latestQty = latest.exists()
+    ? itemQuantity(latest.val())
+    : 0;
+
+   throw new Error(
+    latestQty < quantity
+     ? `Not enough stock. Only ${latestQty} item(s) remain.`
+     : "Stock could not be updated. Please refresh and try again."
+   );
+  }
+
+  stockDeducted = true;
+
+  await set(saleRef,sale);
+
+  row.querySelector(".quantity-input").value = "";
+  row.querySelector(".collected-input").value = "";
+
+  toast("Sale saved successfully. Bar Two stock has been updated.");
+
+ } catch (error) {
+  console.error("Bar Two sale error:",error);
+
+  let saleExists = false;
+  let saleCheckSucceeded = false;
+
+  try {
+   const savedSale = await get(saleRef);
+   saleExists = savedSale.exists();
+   saleCheckSucceeded = true;
+  } catch (checkError) {
+   console.error("Could not verify sale record:",checkError);
+  }
+
+  if (saleExists) {
+   row.querySelector(".quantity-input").value = "";
+   row.querySelector(".collected-input").value = "";
+
+   toast("Sale was saved successfully. Your records have been updated.");
+
+  } else if (stockDeducted && saleCheckSucceeded) {
+
+   try {
+    const rollbackResult = await runTransaction(
+     stockRef,
+     current => {
+      if (!current || typeof current !== "object") {
+       return;
+      }
+
+      current.quantity = num(current.quantity) + quantity;
+
+      current.soldQuantity = Math.max(
+       0,
+       num(current.soldQuantity) - quantity
+      );
+
+      current.updatedAt = Date.now();
+
+      return current;
+     },
+     {applyLocally:false}
+    );
+
+    if (!rollbackResult.committed) {
+     throw new Error("Stock restoration transaction did not commit.");
+    }
+
+    toast(
+     error.message || "Sale was not saved. Stock has been restored. Please try again.",
+     "error"
+    );
+
+   } catch (rollbackError) {
+    console.error("Stock restoration error:",rollbackError);
+
+    toast(
+     "URGENT: The sale could not be confirmed and stock restoration failed. Please contact management before selling this item again.",
+     "error"
+    );
+   }
+
+  } else if (stockDeducted && !saleCheckSucceeded) {
+
+   toast(
+    "The sale status could not be confirmed. Do not submit it again yet. Check the sales records or contact management.",
+    "error"
+   );
+
+  } else {
+   toast(
+    error.message || "The sale could not be saved. Please try again.",
+    "error"
+   );
+  }
+
+ } finally {
+  busyItems.delete(itemId);
+  renderStock();
+ }
+}
+
+
+/* RENDER SALES AND DASHBOARD STATISTICS */
+
+function renderSales() {
+ if (!currentEmployee) return;
+
+ const all = currentEmployeeSales();
+ const todayStart = localDayStart();
+
+ const today = all.filter(sale =>
+  saleTime(sale) >= todayStart &&
+  saleTime(sale) < todayStart + 86400000
+ );
+
+ const todayExpected = today.reduce(
+  (sum,sale) => sum + getSaleExpected(sale),0
+ );
+
+ const todayCollected = today.reduce(
+  (sum,sale) => sum + getSaleCollected(sale),0
+ );
+
+ const todayShortage = today.reduce(
+  (sum,sale) => sum + getSaleShortage(sale),0
+ );
+
+ const todayExcess = today.reduce(
+  (sum,sale) => sum + getSaleExcess(sale),0
+ );
+
+ const totalShortage = all.reduce(
+  (sum,sale) => sum + getSaleShortage(sale),0
+ );
+
+ const totalExcess = all.reduce(
+  (sum,sale) => sum + getSaleExcess(sale),0
+ );
+
+ const drinksSold = today.reduce(
+  (sum,sale) => sum + num(sale.quantity),0
+ );
+
+ $("totalSales").textContent = money(todayExpected);
+ $("totalPaid").textContent = money(todayCollected);
+ $("totalBalance").textContent = money(todayShortage);
+ $("totalExcess").textContent = money(todayExcess);
+
+ $("grandTotalShortage").textContent = money(totalShortage);
+ $("grandTotalExcess").textContent = money(totalExcess);
+
+ $("totalDrinksSold").textContent =
+  drinksSold.toLocaleString();
+
+ $("recordCount").textContent =
+  `${today.length} Record${today.length===1?"":"s"}`;
+
+ const body = $("salesHistoryBody");
+
+ const sorted = [...today].sort(
+  (a,b) => saleTime(b)-saleTime(a)
+ );
+
+ if (!sorted.length) {
+  body.innerHTML =
+   '<tr><td colspan="8" class="empty-cell">No sales recorded today for this employee.</td></tr>';
+  return;
+ }
+
+ body.innerHTML = sorted.map(sale => {
+  const status = saleStatus(sale);
+
+  const cls =
+   status === "Shortage" ? "badge-shortage" :
+   status === "Excess" ? "badge-excess" :
+   "badge-balanced";
+
+  const time = saleTime(sale)
+   ? new Date(saleTime(sale)).toLocaleTimeString("en-NG",{
+      hour:"2-digit",
+      minute:"2-digit"
+     })
+   : "—";
+
+  return `
+   <tr>
+    <td>
+     <span class="product-name">
+      ${safe(sale.itemName ?? sale.drinkName ?? "Item")}
+     </span>
+    </td>
+
+    <td>${num(sale.quantity)}</td>
+    <td>${money(getSaleExpected(sale))}</td>
+    <td>${money(getSaleCollected(sale))}</td>
+    <td class="shortage-text">${money(getSaleShortage(sale))}</td>
+    <td class="excess-text">${money(getSaleExcess(sale))}</td>
+
+    <td>
+     <span class="badge ${cls}">${status}</span>
+    </td>
+
+    <td>${time}</td>
+   </tr>
+  `;
+ }).join("");
+}
+
+
+/* LOGOUT AND CLOSE SHIFT */
+
+async function logout() {
+ if (!currentEmployee) return;
+
+ const employee = currentEmployee;
+ const shiftId = currentShiftId;
+ const now = Date.now();
+
+ $("logoutButton").disabled = true;
+ $("logoutButton").textContent = "Closing...";
+
+ try {
+  await runTransaction(
+   ref(db, ATTENDANCE_PATH),
+   attendance => {
+    if (!attendance) return attendance;
+
+    const active =
+     attendance.activeShifts?.[DESTINATION_ID];
+
+    if (active && active.shiftId === shiftId) {
+     const shift = attendance.shifts?.[shiftId];
+
+     if (shift) {
+      shift.logoutTime = now;
+      shift.status = "closed";
+     }
+
+     delete attendance.activeShifts[DESTINATION_ID];
+    }
+
+    return attendance;
+   }
+  );
+
+ } catch (error) {
+  console.error("Shift close error:",error);
+
+  toast(
+   "Could not confirm shift closure. Contact management.",
+   "error"
+  );
+ }
+
+ if (stockUnsubscribe) stockUnsubscribe();
+ if (salesUnsubscribe) salesUnsubscribe();
+
+ stockUnsubscribe = null;
+ salesUnsubscribe = null;
+
+ currentEmployee = null;
+ currentShiftId = null;
+
+ stockData = {};
+ salesData = {};
+
+ busyItems.clear();
+
+ $("dashboardPage").style.display = "none";
+ $("loginPage").style.display = "flex";
+
+ $("loginForm").reset();
+
+ $("drinkBody").innerHTML =
+  '<tr><td colspan="11" class="loading-cell">Log in to view stock.</td></tr>';
+
+ $("salesHistoryBody").innerHTML =
+  '<tr><td colspan="8" class="loading-cell">Log in to view records.</td></tr>';
+
+ $("message").textContent = "";
+
+ $("loginButton").disabled = false;
+ $("loginButton").innerHTML =
+  '<i class="fas fa-right-to-bracket"></i> Login';
+
+ $("logoutButton").disabled = false;
+ $("logoutButton").innerHTML =
+  '<i class="fas fa-right-from-bracket"></i> Logout';
+
+ toast(`Shift closed for ${employeeName(employee)}.`);
+}
+
+
+/* BUTTONS AND SEARCH */
+
+$("loginForm").addEventListener("submit",login);
+
+$("logoutButton").addEventListener("click",logout);
+
+$("searchInput").addEventListener("input",renderStock);
+
+
+/* DATABASE CONNECTION STATUS */
+
+onValue(
+ ref(db,".info/connected"),
+
+ snapshot => {
+  $("loginConnection").textContent =
+   snapshot.val()
+    ? "Database connected"
+    : "Not connected to database";
+ },
+
+ error => {
+  console.error("Connection status error:",error);
+
+  $("loginConnection").textContent =
+   "Unable to check database connection";
+ }
+);
+
+</script>
+</body>
+</html>

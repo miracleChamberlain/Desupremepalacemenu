@@ -1,0 +1,1838 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Supreme Palace | Store Management</title><style>
+:root {
+    --primary: #183c32;
+    --primary-light: #245747;
+    --gold: #c49a45;
+    --background: #f5f6f3;
+    --white: #ffffff;
+    --text: #202b26;
+    --muted: #78827c;
+    --border: #e6eae6;
+    --danger: #d94343;
+    --success: #16865c;
+    --shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand h1 {
+    font-size: 21px;
+    letter-spacing: .5px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #d2ddd7;
+    margin-top: 5px;
+}
+
+.connection {
+    font-size: 12px;
+    padding: 9px 13px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+}
+
+.connection.connected {
+    color: #9ff0c5;
+}
+
+.connection.error {
+    color: #ffaaaa;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 28px 5%;
+}
+
+.page-heading {
+    margin-bottom: 23px;
+}
+
+.page-heading h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* STORE TABS */
+
+.store-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.store-tab {
+    flex: 1;
+    max-width: 220px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    font-weight: bold;
+    transition: .2s;
+}
+
+.store-tab.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stat-card strong {
+    font-size: 25px;
+    color: var(--primary);
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-heading h3 {
+    font-size: 17px;
+}
+
+/* BUTTONS */
+
+.btn {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: white;
+}
+
+.btn-light {
+    background: #eef2ee;
+    color: var(--primary);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-small {
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* CATEGORIES */
+
+.category-list {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.category-chip {
+    background: #eef3ef;
+    color: var(--primary);
+    border: 1px solid #dce6df;
+    padding: 9px 12px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.category-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.category-actions button {
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    padding: 2px;
+}
+
+/* SEARCH AND FILTER */
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: var(--text);
+}
+
+.form-control:focus {
+    border-color: var(--gold);
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+}
+
+th {
+    background: #f4f6f3;
+    color: #647169;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 14px 12px;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.item-name {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.date-text {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stock-badge {
+    background: #e8f5ed;
+    color: var(--success);
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.stock-zero {
+    background: #ffebeb;
+    color: var(--danger);
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.loading {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+/* MODALS */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 510px;
+    border-radius: 13px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modal-description {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.history-item {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.history-item strong {
+    color: var(--primary);
+}
+
+.history-item p {
+    margin-top: 5px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* NOTIFICATIONS */
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 8px;
+    z-index: 2000;
+    display: none;
+    font-size: 13px;
+    box-shadow: var(--shadow);
+    max-width: 90%;
+    text-align: center;
+}
+
+.toast.show {
+    display: block;
+}
+
+@media(max-width:700px) {
+    .header {
+        padding: 17px 5%;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .container {
+        padding: 22px 4%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card:last-child {
+        grid-column: span 2;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .store-tabs {
+        gap: 8px;
+    }
+
+    .store-tab {
+        padding: 13px 8px;
+        font-size: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style></head><body><div class="app"><header class="header">
+    <div class="brand">
+        <h1>DE SUPREME PALACE</h1>
+        <p>Store Management System</p>
+    </div><div class="connection" id="connectionStatus">
+    Connecting...
+</div>
+
+</header><main class="container"><div class="page-heading">
+    <h2>Store Management</h2>
+    <p>Manage your food and drinks inventory in one place.</p>
+</div>
+
+<!-- STORE TABS -->
+
+<div class="store-tabs">
+    <button class="store-tab active" id="foodTab" onclick="switchStore('food')">
+        Food Store
+    </button>
+
+    <button class="store-tab" id="drinksTab" onclick="switchStore('drinks')">
+        Drinks Store
+    </button>
+</div>
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+    <div class="stat-card">
+        <span>Total Items</span>
+        <strong id="totalItems">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Total Categories</span>
+        <strong id="totalCategories">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Out of Stock</span>
+        <strong id="lowStock">0</strong>
+    </div>
+
+</div>
+
+<!-- CATEGORY MANAGEMENT -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <h3>Manage Categories</h3>
+
+        <button class="btn btn-primary" onclick="openCategoryModal()">
+            + Add Category
+        </button>
+    </div>
+
+    <div class="category-list" id="categoryList">
+        <div class="loading">Loading categories...</div>
+    </div>
+
+</section>
+
+<!-- ADD ITEM -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3 id="addItemHeading">Add Food Item</h3>
+            <p style="font-size:12px;color:#78827c;margin-top:5px;">
+                Enter the item name, category and available quantity.
+            </p>
+        </div>
+    </div>
+
+    <form id="itemForm">
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Item Name *</label>
+                <input type="text" id="itemName" placeholder="Enter item name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category *</label>
+                <select id="itemCategory" required>
+                    <option value="">Select category</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Quantity *</label>
+            <input type="number" id="itemQuantity" min="0" step="any" placeholder="Enter available quantity" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="saveItemButton">
+            Save Item
+        </button>
+
+    </form>
+
+</section>
+
+<!-- ALL ITEMS -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3 id="itemsHeading">All Food Items</h3>
+            <p style="font-size:12px;color:#78827c;margin-top:5px;">
+                Search for an item to update its stock, edit or delete it.
+            </p>
+        </div>
+    </div>
+
+    <div class="toolbar">
+
+        <input
+            type="search"
+            class="form-control"
+            id="searchInput"
+            placeholder="Search item by name..."
+            oninput="renderItems()"
+        >
+
+        <select class="form-control" id="categoryFilter" onchange="renderItems()">
+            <option value="">All Categories</option>
+        </select>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Available Quantity</th>
+                    <th>Date Added</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="itemsTable">
+                <tr>
+                    <td colspan="5" class="loading">Loading items...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- STOCK HISTORY -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Recent Stock History</h3>
+            <p style="font-size:12px;color:#78827c;margin-top:5px;">
+                See when stock was added or adjusted.
+            </p>
+        </div>
+    </div>
+
+    <div id="historyList">
+        <div class="empty-state">No stock history yet.</div>
+    </div>
+
+</section>
+
+</main>
+</div><!-- CATEGORY MODAL --><div class="modal-overlay" id="categoryModal">
+    <div class="modal">    <h3 id="categoryModalTitle">Add Category</h3>
+
+    <form id="categoryForm">
+
+        <div class="form-group">
+            <label>Category Name *</label>
+            <input type="text" id="categoryName" placeholder="Enter category name" required>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-light" onclick="closeModal('categoryModal')">
+                Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary" id="saveCategoryButton">
+                Save Category
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</div><!-- EDIT ITEM MODAL --><div class="modal-overlay" id="editModal">
+    <div class="modal">    <h3>Edit Stock Item</h3>
+
+    <form id="editForm">
+
+        <div class="form-group">
+            <label>Item Name *</label>
+            <input type="text" id="editName" required>
+        </div>
+
+        <div class="form-group">
+            <label>Category *</label>
+            <select id="editCategory" required></select>
+        </div>
+
+        <div class="form-group">
+            <label>Available Quantity *</label>
+            <input type="number" id="editQuantity" min="0" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label>Stock Update Reason</label>
+            <input type="text" id="editReason" placeholder="e.g. Physical stock count">
+        </div>
+
+        <p class="modal-description">
+            Changing the quantity here will record a stock adjustment.
+            To increase stock because of a new delivery, use the Add Stock button.
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="btn btn-light" onclick="closeModal('editModal')">
+                Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary" id="updateItemButton">
+                Update Item
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div><!-- ADD STOCK MODAL --><div class="modal-overlay" id="addStockModal">
+    <div class="modal">    <h3>Add New Stock</h3>
+
+    <p class="modal-description" id="addStockItemName" style="margin-bottom:18px;"></p>
+
+    <form id="addStockForm">
+
+        <div class="form-group">
+            <label>Quantity Received *</label>
+            <input type="number" id="receivedQuantity" min="0.000001" step="any" required placeholder="Enter quantity received">
+        </div>
+
+        <div class="form-group">
+            <label>Reason / Supplier</label>
+            <input type="text" id="receivedReason" placeholder="e.g. New delivery">
+        </div>
+
+        <div class="modal-actions">
+
+            <button type="button" class="btn btn-light" onclick="closeModal('addStockModal')">
+                Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary" id="addStockButton">
+                Add Stock
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div><!-- CONFIRMATION MODAL --><div class="modal-overlay" id="confirmModal">
+    <div class="modal">    <h3 id="confirmTitle">Confirm Action</h3>
+
+    <p class="modal-description" id="confirmMessage">
+        Are you sure you want to continue?
+    </p>
+
+    <div class="modal-actions">
+
+        <button class="btn btn-light" onclick="closeModal('confirmModal')">
+            Cancel
+        </button>
+
+        <button class="btn btn-danger" id="confirmButton">
+            Yes, Delete
+        </button>
+
+    </div>
+
+</div>
+
+</div><!-- TOAST --><div class="toast" id="toast"></div><script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    push,
+    set,
+    update,
+    remove,
+    runTransaction
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCZ9sHGI-ri6rEiCWn5KqpEY7_TIS1MA1",
+    authDomain: "mircha-c8977.firebaseapp.com",
+    databaseURL: "https://mircha-c8977-default-rtdb.firebaseio.com",
+    projectId: "mircha-c8977",
+    storageBucket: "mircha-c8977.firebasestorage.app",
+    messagingSenderId: "893252868427",
+    appId: "1:893252868427:web:10f400f45da7b936a0f0ce",
+    measurementId: "G-LX5M9364S7"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+/* APPLICATION STATE */
+
+let currentStore = "food";
+
+let categories = {};
+let items = {};
+let histories = {};
+
+let editingCategoryId = null;
+let editingItemId = null;
+let addingStockItemId = null;
+
+let confirmAction = null;
+let unsubscribers = [];
+let busy = false;
+
+/* HELPERS */
+
+const $ = id => document.getElementById(id);
+
+function storePath(section) {
+    return `inventory/store/${currentStore}/${section}`;
+}
+
+function formatNumber(value) {
+    return Number(value || 0).toLocaleString("en-NG", {
+        maximumFractionDigits: 3
+    });
+}
+
+function formatDate(timestamp) {
+    if (!timestamp) return "—";
+
+    return new Date(timestamp).toLocaleString("en-NG", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function showToast(message) {
+    const toast = $("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+function setBusy(buttonId, state, busyText) {
+    const button = $(buttonId);
+
+    if (!button) return;
+
+    if (state) {
+        button.dataset.originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = busyText;
+    } else {
+        button.disabled = false;
+        button.textContent = button.dataset.originalText || button.textContent;
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function validNumber(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0;
+}
+
+function openModal(id) {
+    $(id).classList.add("show");
+}
+
+window.closeModal = function(id) {
+    $(id).classList.remove("show");
+};
+
+/* FIREBASE CONNECTION */
+
+function setConnection(message, status = "") {
+    const element = $("connectionStatus");
+
+    element.textContent = message;
+    element.className = "connection " + status;
+}
+
+function connectStore() {
+
+    unsubscribers.forEach(unsubscribe => unsubscribe());
+    unsubscribers = [];
+
+    categories = {};
+    items = {};
+    histories = {};
+
+    $("categoryList").innerHTML =
+        '<div class="loading">Loading categories...</div>';
+
+    $("itemsTable").innerHTML =
+        '<tr><td colspan="5" class="loading">Loading items...</td></tr>';
+
+    $("historyList").innerHTML =
+        '<div class="loading">Loading stock history...</div>';
+
+    setConnection("Connecting...");
+
+    const loaded = {
+        categories: false,
+        items: false,
+        history: false
+    };
+
+    function checkLoaded() {
+        if (Object.values(loaded).every(Boolean)) {
+            setConnection("Connected", "connected");
+            renderAll();
+        }
+    }
+
+    const subscriptions = [
+        {
+            name: "categories",
+            path: storePath("categories"),
+            assign: value => categories = value || {}
+        },
+        {
+            name: "items",
+            path: storePath("items"),
+            assign: value => items = value || {}
+        },
+        {
+            name: "history",
+            path: storePath("stockHistory"),
+            assign: value => histories = value || {}
+        }
+    ];
+
+    subscriptions.forEach(subscription => {
+
+        const unsubscribe = onValue(
+            ref(database, subscription.path),
+
+            snapshot => {
+                subscription.assign(snapshot.val());
+                loaded[subscription.name] = true;
+
+                checkLoaded();
+            },
+
+            error => {
+                console.error(subscription.name + " error:", error);
+
+                setConnection("Connection failed", "error");
+
+                showToast("Database error: " + error.message);
+            }
+        );
+
+        unsubscribers.push(unsubscribe);
+
+    });
+}
+
+/* SWITCH BETWEEN FOOD AND DRINKS */
+
+window.switchStore = function(type) {
+
+    if (!["food", "drinks"].includes(type)) return;
+
+    if (currentStore === type) return;
+
+    currentStore = type;
+
+    $("foodTab").classList.toggle("active", type === "food");
+    $("drinksTab").classList.toggle("active", type === "drinks");
+
+    $("addItemHeading").textContent =
+        type === "food" ? "Add Food Item" : "Add Drink Item";
+
+    $("itemsHeading").textContent =
+        type === "food" ? "All Food Items" : "All Drinks Items";
+
+    $("itemForm").reset();
+    $("searchInput").value = "";
+    $("categoryFilter").value = "";
+
+    connectStore();
+};
+
+/* RENDER EVERYTHING */
+
+function renderAll() {
+    renderCategories();
+    renderCategoryOptions();
+    renderItems();
+    renderStatistics();
+    renderHistory();
+}
+
+/* CATEGORY MANAGEMENT */
+
+window.openCategoryModal = function(id = null) {
+
+    editingCategoryId = id;
+
+    $("categoryForm").reset();
+
+    if (id && categories[id]) {
+        $("categoryModalTitle").textContent = "Edit Category";
+        $("categoryName").value = categories[id].name || "";
+        $("saveCategoryButton").textContent = "Update Category";
+    } else {
+        $("categoryModalTitle").textContent = "Add Category";
+        $("saveCategoryButton").textContent = "Save Category";
+    }
+
+    openModal("categoryModal");
+};
+
+function renderCategories() {
+
+    const list = $("categoryList");
+
+    const entries = Object.entries(categories)
+        .filter(([id, category]) => category && category.status !== "deleted");
+
+    if (!entries.length) {
+        list.innerHTML =
+            '<div class="empty-state">No categories yet. Add your first category.</div>';
+        return;
+    }
+
+    list.innerHTML = entries.map(([id, category]) => `
+
+        <div class="category-chip">
+
+            <span>${escapeHTML(category.name)}</span>
+
+            <div class="category-actions">
+
+                <button title="Edit category"
+                    onclick="openCategoryModal('${id}')">✏️</button>
+
+                <button title="Delete category"
+                    onclick="deleteCategory('${id}')">🗑️</button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+function renderCategoryOptions() {
+
+    const activeCategories = Object.entries(categories)
+        .filter(([id, category]) => category && category.status !== "deleted");
+
+    const itemSelect = $("itemCategory");
+    const filterSelect = $("categoryFilter");
+    const editSelect = $("editCategory");
+
+    const previousItem = itemSelect.value;
+    const previousFilter = filterSelect.value;
+    const previousEdit = editSelect.value;
+
+    itemSelect.innerHTML =
+        '<option value="">Select category</option>';
+
+    editSelect.innerHTML =
+        '<option value="">Select category</option>';
+
+    filterSelect.innerHTML =
+        '<option value="">All Categories</option>';
+
+    activeCategories.forEach(([id, category]) => {
+
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = category.name;
+
+        itemSelect.appendChild(option.cloneNode(true));
+        editSelect.appendChild(option.cloneNode(true));
+        filterSelect.appendChild(option.cloneNode(true));
+
+    });
+
+    if (activeCategories.some(([id]) => id === previousItem)) {
+        itemSelect.value = previousItem;
+    }
+
+    if (activeCategories.some(([id]) => id === previousFilter)) {
+        filterSelect.value = previousFilter;
+    }
+
+    if (activeCategories.some(([id]) => id === previousEdit)) {
+        editSelect.value = previousEdit;
+    }
+}
+
+$("categoryForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const name = $("categoryName").value.trim();
+
+    if (!name) {
+        showToast("Enter a category name.");
+        return;
+    }
+
+    const duplicate = Object.entries(categories).some(([id, category]) =>
+        id !== editingCategoryId &&
+        category &&
+        category.status !== "deleted" &&
+        category.name?.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+        showToast("This category already exists.");
+        return;
+    }
+
+    setBusy("saveCategoryButton", true, "Saving...");
+
+    try {
+
+        if (editingCategoryId) {
+
+            await update(
+                ref(database, `${storePath("categories")}/${editingCategoryId}`),
+                {
+                    name,
+                    updatedAt: Date.now()
+                }
+            );
+
+            const updates = {};
+
+            Object.entries(items).forEach(([itemId, item]) => {
+                if (item.categoryId === editingCategoryId) {
+                    updates[`${storePath("items")}/${itemId}/categoryName`] = name;
+                    updates[`${storePath("items")}/${itemId}/updatedAt`] = Date.now();
+                }
+            });
+
+            if (Object.keys(updates).length) {
+                await update(ref(database), updates);
+            }
+
+            showToast("Category updated successfully.");
+
+        } else {
+
+            const newRef = push(ref(database, storePath("categories")));
+
+            await set(newRef, {
+                name,
+                status: "active",
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+            });
+
+            showToast("Category added successfully.");
+
+        }
+
+        closeModal("categoryModal");
+
+    } catch (error) {
+        console.error(error);
+        showToast("Could not save category: " + error.message);
+    } finally {
+        setBusy("saveCategoryButton", false);
+    }
+
+});
+
+window.deleteCategory = function(id) {
+
+    const category = categories[id];
+
+    if (!category) return;
+
+    const inUse = Object.values(items).some(item =>
+        item && item.categoryId === id && item.status !== "deleted"
+    );
+
+    if (inUse) {
+        showToast("This category is being used by items. Reassign those items before deleting it.");
+        return;
+    }
+
+    showConfirmation(
+        "Delete Category?",
+        `Are you sure you want to delete "${category.name}"?`,
+        async () => {
+
+            await remove(
+                ref(database, `${storePath("categories")}/${id}`)
+            );
+
+            showToast("Category deleted successfully.");
+
+        }
+    );
+
+};
+
+/* ADD NEW ITEM */
+
+$("itemForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const name = $("itemName").value.trim();
+    const categoryId = $("itemCategory").value;
+    const quantity = Number($("itemQuantity").value);
+
+    if (!name || !categoryId) {
+        showToast("Enter an item name and select a category.");
+        return;
+    }
+
+    if (!validNumber(quantity)) {
+        showToast("Enter a valid quantity.");
+        return;
+    }
+
+    const category = categories[categoryId];
+
+    if (!category || category.status === "deleted") {
+        showToast("Please select a valid category.");
+        return;
+    }
+
+    const duplicate = Object.entries(items).some(([id, item]) =>
+        item &&
+        item.status !== "deleted" &&
+        item.itemName?.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+        showToast("This item already exists. Search for it and use Add Stock instead.");
+        return;
+    }
+
+    setBusy("saveItemButton", true, "Saving...");
+
+    try {
+
+        const itemRef = push(ref(database, storePath("items")));
+        const itemId = itemRef.key;
+
+        const now = Date.now();
+
+        await set(itemRef, {
+            itemName: name,
+            categoryId,
+            categoryName: category.name,
+            quantity,
+            status: "active",
+            createdAt: now,
+            updatedAt: now
+        });
+
+        const historyRef = push(ref(database, storePath("stockHistory")));
+
+        await set(historyRef, {
+            itemId,
+            itemName: name,
+            action: "initial_stock",
+            previousQuantity: 0,
+            quantityChanged: quantity,
+            newQuantity: quantity,
+            reason: "Initial stock entry",
+            date: now
+        });
+
+        $("itemForm").reset();
+
+        showToast("Item added successfully.");
+
+    } catch (error) {
+        console.error(error);
+        showToast("Could not add item: " + error.message);
+    } finally {
+        setBusy("saveItemButton", false);
+    }
+
+});
+
+/* RENDER ITEMS */
+
+window.renderItems = function() {
+
+    const tbody = $("itemsTable");
+
+    const search = $("searchInput").value.trim().toLowerCase();
+    const categoryFilter = $("categoryFilter").value;
+
+    const entries = Object.entries(items)
+        .filter(([id, item]) => {
+
+            if (!item || item.status === "deleted") return false;
+
+            const matchesSearch =
+                (item.itemName || "").toLowerCase().includes(search) ||
+                (item.categoryName || "").toLowerCase().includes(search);
+
+            const matchesCategory =
+                !categoryFilter || item.categoryId === categoryFilter;
+
+            return matchesSearch && matchesCategory;
+
+        })
+        .sort((a, b) =>
+            (a[1].itemName || "").localeCompare(b[1].itemName || "")
+        );
+
+    if (!entries.length) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-state">
+                    No items found.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    tbody.innerHTML = entries.map(([id, item]) => {
+
+        const quantity = Number(item.quantity || 0);
+
+        const stockClass = quantity <= 0
+            ? "stock-badge stock-zero"
+            : "stock-badge";
+
+        return `
+
+        <tr>
+
+            <td class="item-name">
+                ${escapeHTML(item.itemName)}
+            </td>
+
+            <td>${escapeHTML(item.categoryName || "Uncategorized")}</td>
+
+            <td>
+                <span class="${stockClass}">
+                    ${formatNumber(quantity)}
+                </span>
+            </td>
+
+            <td class="date-text">
+                ${formatDate(item.createdAt)}
+            </td>
+
+            <td>
+
+                <div class="actions">
+
+                    <button class="btn btn-gold btn-small"
+                        onclick="openAddStock('${id}')">
+                        + Stock
+                    </button>
+
+                    <button class="btn btn-light btn-small"
+                        onclick="openEditItem('${id}')">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-danger btn-small"
+                        onclick="deleteItem('${id}')">
+                        Delete
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    }).join("");
+
+};
+
+/* STATISTICS */
+
+function renderStatistics() {
+
+    const activeItems = Object.values(items)
+        .filter(item => item && item.status !== "deleted");
+
+    const activeCategories = Object.values(categories)
+        .filter(category => category && category.status !== "deleted");
+
+    const outOfStock = activeItems.filter(item =>
+        Number(item.quantity || 0) <= 0
+    );
+
+    $("totalItems").textContent = activeItems.length;
+    $("totalCategories").textContent = activeCategories.length;
+    $("lowStock").textContent = outOfStock.length;
+
+}
+
+/* EDIT ITEM */
+
+window.openEditItem = function(id) {
+
+    const item = items[id];
+
+    if (!item) return;
+
+    editingItemId = id;
+
+    $("editName").value = item.itemName || "";
+    $("editCategory").value = item.categoryId || "";
+    $("editQuantity").value = Number(item.quantity || 0);
+    $("editReason").value = "";
+
+    openModal("editModal");
+
+};
+
+$("editForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!editingItemId) return;
+
+    const oldItem = items[editingItemId];
+
+    if (!oldItem) return;
+
+    const name = $("editName").value.trim();
+    const categoryId = $("editCategory").value;
+    const quantity = Number($("editQuantity").value);
+    const reason = $("editReason").value.trim();
+
+    if (!name || !categoryId) {
+        showToast("Please complete the required fields.");
+        return;
+    }
+
+    if (!validNumber(quantity)) {
+        showToast("Enter a valid quantity.");
+        return;
+    }
+
+    const category = categories[categoryId];
+
+    if (!category || category.status === "deleted") {
+        showToast("Select a valid category.");
+        return;
+    }
+
+    const duplicate = Object.entries(items).some(([id, item]) =>
+        id !== editingItemId &&
+        item &&
+        item.status !== "deleted" &&
+        item.itemName?.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+        showToast("Another item already uses this name.");
+        return;
+    }
+
+    setBusy("updateItemButton", true, "Updating...");
+
+    try {
+
+        const previousQuantity = Number(oldItem.quantity || 0);
+        const difference = quantity - previousQuantity;
+        const now = Date.now();
+
+        await update(
+            ref(database, `${storePath("items")}/${editingItemId}`),
+            {
+                itemName: name,
+                categoryId,
+                categoryName: category.name,
+                quantity,
+                updatedAt: now
+            }
+        );
+
+        if (difference !== 0) {
+
+            const historyRef = push(ref(database, storePath("stockHistory")));
+
+            await set(historyRef, {
+                itemId: editingItemId,
+                itemName: name,
+                action: "stock_adjustment",
+                previousQuantity,
+                quantityChanged: difference,
+                newQuantity: quantity,
+                reason: reason || "Manual stock adjustment",
+                date: now
+            });
+
+        } else if (name !== oldItem.itemName || categoryId !== oldItem.categoryId) {
+
+            const historyRef = push(ref(database, storePath("stockHistory")));
+
+            await set(historyRef, {
+                itemId: editingItemId,
+                itemName: name,
+                action: "item_updated",
+                previousQuantity,
+                quantityChanged: 0,
+                newQuantity: quantity,
+                reason: "Item details updated",
+                date: now
+            });
+
+        }
+
+        closeModal("editModal");
+
+        showToast("Item updated successfully.");
+
+    } catch (error) {
+        console.error(error);
+        showToast("Could not update item: " + error.message);
+    } finally {
+        setBusy("updateItemButton", false);
+    }
+
+});
+
+/* ADD STOCK TO EXISTING ITEM */
+
+window.openAddStock = function(id) {
+
+    const item = items[id];
+
+    if (!item) return;
+
+    addingStockItemId = id;
+
+    $("addStockItemName").textContent =
+        `${item.itemName} — Current available quantity: ${formatNumber(item.quantity)}`;
+
+    $("addStockForm").reset();
+
+    openModal("addStockModal");
+
+};
+
+$("addStockForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!addingStockItemId) return;
+
+    const quantityToAdd = Number($("receivedQuantity").value);
+    const reason = $("receivedReason").value.trim();
+
+    if (!Number.isFinite(quantityToAdd) || quantityToAdd <= 0) {
+        showToast("Enter a valid quantity greater than zero.");
+        return;
+    }
+
+    setBusy("addStockButton", true, "Adding...");
+
+    try {
+
+        const item = items[addingStockItemId];
+
+        if (!item || item.status === "deleted") {
+            throw new Error("This item is no longer available.");
+        }
+
+        const quantityRef = ref(
+            database,
+            `${storePath("items")}/${addingStockItemId}/quantity`
+        );
+
+        const result = await runTransaction(quantityRef, current => {
+
+            const currentQuantity = Number(current || 0);
+
+            return currentQuantity + quantityToAdd;
+
+        });
+
+        if (!result.committed) {
+            throw new Error("Stock update was not completed.");
+        }
+
+        const previousQuantity =
+            Number(result.snapshot.val() || 0) - quantityToAdd;
+
+        const newQuantity = Number(result.snapshot.val() || 0);
+        const now = Date.now();
+
+        await update(
+            ref(database, `${storePath("items")}/${addingStockItemId}`),
+            {
+                updatedAt: now
+            }
+        );
+
+        const historyRef = push(ref(database, storePath("stockHistory")));
+
+        await set(historyRef, {
+            itemId: addingStockItemId,
+            itemName: item.itemName,
+            action: "stock_added",
+            previousQuantity,
+            quantityChanged: quantityToAdd,
+            newQuantity,
+            reason: reason || "New stock delivery",
+            date: now
+        });
+
+        closeModal("addStockModal");
+
+        showToast("New stock added successfully.");
+
+    } catch (error) {
+        console.error(error);
+        showToast("Could not add stock: " + error.message);
+    } finally {
+        setBusy("addStockButton", false);
+    }
+
+});
+
+/* DELETE ITEM */
+
+window.deleteItem = function(id) {
+
+    const item = items[id];
+
+    if (!item) return;
+
+    showConfirmation(
+        "Delete Item?",
+        `Are you sure you want to delete "${item.itemName}" from the active store list? Its existing stock history will be preserved.`,
+        async () => {
+
+            const now = Date.now();
+
+            await update(
+                ref(database, `${storePath("items")}/${id}`),
+                {
+                    status: "deleted",
+                    deletedAt: now,
+                    updatedAt: now
+                }
+            );
+
+            const historyRef = push(ref(database, storePath("stockHistory")));
+
+            await set(historyRef, {
+                itemId: id,
+                itemName: item.itemName,
+                action: "item_deleted",
+                previousQuantity: Number(item.quantity || 0),
+                quantityChanged: 0,
+                newQuantity: Number(item.quantity || 0),
+                reason: "Item removed from active store",
+                date: now
+            });
+
+            showToast("Item deleted from the active store.");
+
+        }
+    );
+
+};
+
+/* STOCK HISTORY */
+
+function renderHistory() {
+
+    const list = $("historyList");
+
+    const entries = Object.entries(histories)
+        .filter(([id, record]) => record)
+        .sort((a, b) => Number(b[1].date || 0) - Number(a[1].date || 0))
+        .slice(0, 20);
+
+    if (!entries.length) {
+        list.innerHTML =
+            '<div class="empty-state">No stock history yet.</div>';
+        return;
+    }
+
+    list.innerHTML = entries.map(([id, record]) => `
+
+        <div class="history-item">
+
+            <strong>${escapeHTML(record.itemName || "Item")}</strong>
+
+            <p>
+                ${escapeHTML((record.action || "").replaceAll("_", " "))}
+                · Previous: ${formatNumber(record.previousQuantity)}
+                · Change: ${formatNumber(record.quantityChanged)}
+                · New: ${formatNumber(record.newQuantity)}
+            </p>
+
+            <p>
+                ${escapeHTML(record.reason || "")}
+                · ${formatDate(record.date)}
+            </p>
+
+        </div>
+
+    `).join("");
+
+}
+
+/* CONFIRMATION MODAL */
+
+function showConfirmation(title, message, action) {
+
+    $("confirmTitle").textContent = title;
+    $("confirmMessage").textContent = message;
+
+    confirmAction = action;
+
+    openModal("confirmModal");
+
+}
+
+$("confirmButton").addEventListener("click", async () => {
+
+    if (!confirmAction || busy) return;
+
+    busy = true;
+
+    const button = $("confirmButton");
+
+    button.disabled = true;
+    button.textContent = "Processing...";
+
+    try {
+
+        await confirmAction();
+
+        closeModal("confirmModal");
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast("Action failed: " + error.message);
+
+    } finally {
+
+        confirmAction = null;
+        busy = false;
+
+        button.disabled = false;
+        button.textContent = "Yes, Delete";
+
+    }
+
+});
+
+/* START APPLICATION */
+
+connectStore();
+
+</script></body>
+</html>

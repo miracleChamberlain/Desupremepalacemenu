@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Supreme Palace | Management Portal</title><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #081321;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    background: #101f32;
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 2px solid #d6ae52;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #f5d477, #b88624);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #101f32;
+    font-weight: bold;
+    font-size: 23px;
+}
+
+header h1 {
+    color: #f3cf72;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #aab7c8;
+    font-size: 11px;
+    margin-top: 7px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 45px;
+}
+
+.hero h2 {
+    color: #f3cf72;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #aab7c8;
+    font-size: 14px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 70px;
+}
+
+.section-title {
+    color: #f3cf72;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.department {
+    background: linear-gradient(145deg, #172b43, #101d2e);
+    border: 1px solid #354a61;
+    border-radius: 16px;
+    padding: 28px 22px;
+    transition: 0.3s;
+}
+
+.department:hover {
+    transform: translateY(-6px);
+    border-color: #f3cf72;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.department .icon {
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.department h3 {
+    color: #f3cf72;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.department p {
+    color: #aab7c8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.open-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 13px;
+    background: linear-gradient(135deg, #f5d477, #bd8c2c);
+    color: #101f32;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    opacity: 0.85;
+}
+
+.not-connected {
+    background: #263c55;
+    color: #aab7c8;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #101f32;
+    border-top: 1px solid #d4a944;
+    color: #aab7c8;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@media(max-width: 850px) {
+    .department-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .department-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 17px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+</style></head><body><header>
+    <div class="logo">DSP</div>
+    <div>
+        <h1>DE SUPREME PALACE</h1>
+        <p>MANAGEMENT & OPERATIONS PORTAL</p>
+    </div>
+</header><section class="hero">
+    <h2>Welcome to De Supreme Palace</h2>
+    <p>All departments. One platform. Easy access.</p>
+</section><main class="container"><h2 class="section-title">Department Access</h2>
+
+<div class="department-grid">
+
+
+    <!-- KITCHEN -->
+    <div class="department">
+        <div class="icon">👨‍🍳</div>
+        <h3>Kitchen</h3>
+        <p>Access kitchen operations.</p>
+        <a href="kitchen.html"
+           class="open-btn">Open Department</a>
+    </div>
+
+    <!-- GENERAL ADMIN -->
+    <div class="department">
+        <div class="icon">👑</div>
+        <h3>General Admin</h3>
+        <p>Access the general administration system.</p>
+        <a href="generaladmin.html"
+           class="open-btn">Open Department</a>
+    </div>
+
+    <!-- DISTRIBUTION -->
+    <div class="department">
+        <div class="icon">📦</div>
+        <h3>Distribution</h3>
+        <p>Access stock distribution management.</p>
+        <a href="distribution.html"
+           class="open-btn">Open Department</a>
+    </div>
+
+    <!-- BAR ONE -->
+    <div class="department">
+        <div class="icon">🍺</div>
+        <h3>Bar One</h3>
+        <p>Access Bar One management.</p>
+        <a href="bar1.html"
+           class="open-btn">Open Department</a>
+    </div>
+
+    <!-- BAR TWO -->
+    <div class="department">
+        <div class="icon">🍷</div>
+        <h3>Bar Two</h3>
+        <p>Access Bar Two management.</p>
+        <a href="bar2.html"
+           class="open-btn">Open Department</a>
+    </div>
+
+    <!-- STORE -->
+    <div class="department">
+        <div class="icon">🏪</div>
+        <h3>Store</h3>
+        <p>Access store inventory management.</p>
+        <a href="store.html"
+           class="open-btn">Open Department</a>
+    </div>
+
+    
+
+</div>
+
+</main><footer>
+    <p>© 2026 DE SUPREME PALACE</p>
+    <p>Management & Operations Portal</p>
+</footer><script>
+document.querySelectorAll('.open-btn').forEach(button => {
+
+    const link = button.getAttribute('href');
+
+    if (!link || link.startsWith('PASTE_')) {
+        button.removeAttribute('href');
+        button.classList.add('not-connected');
+
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+            alert('This department has not been connected yet. Please add its link in the HTML file.');
+        });
+
+    } else {
+        button.setAttribute('target', '_blank');
+        button.setAttribute('rel', 'noopener noreferrer');
+    }
+
+});
+</script></body>
+</html>

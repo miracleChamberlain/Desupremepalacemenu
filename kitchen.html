@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Supreme Palace | Kitchen Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* LOGIN */
+#loginPage {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #020617, #0f172a);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    background: #1e293b;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    border: 1px solid rgba(212,175,55,.15);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo i {
+    font-size: 60px;
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.logo h1 {
+    font-size: 27px;
+    color: #d4af37;
+    margin-bottom: 8px;
+}
+
+.logo p {
+    color: #cbd5e1;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid transparent;
+    outline: none;
+    border-radius: 12px;
+    background: #334155;
+    color: #fff;
+    font-size: 16px;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #d4af37;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #16a34a;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #15803d;
+}
+
+#errorMsg {
+    margin-top: 15px;
+    text-align: center;
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* DASHBOARD */
+#dashboardPage {
+    display: none;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.staff-info h2 {
+    color: #d4af37;
+    margin-bottom: 6px;
+}
+
+.staff-info p {
+    color: #cbd5e1;
+}
+
+.logout-btn {
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SUMMARY CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.stat-card i {
+    font-size: 36px;
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.stat-card p {
+    color: #cbd5e1;
+}
+
+/* MAIN CARDS */
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.card h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* FORM */
+.input-group select option {
+    background: #334155;
+    color: #fff;
+}
+
+.readonly {
+    opacity: .85;
+}
+
+/* SALE SUMMARY */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.summary-box {
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.summary-box h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.summary-box p {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.expected { background: #14532d; }
+.shortage { background: #7f1d1d; }
+.excess { background: #1d4ed8; }
+
+.save-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 15px;
+    background: #16a34a;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #15803d;
+}
+
+.save-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* HISTORY */
+.sales-history {
+    margin-top: 15px;
+}
+
+.sale-item {
+    background: #334155;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid #d4af37;
+}
+
+.sale-item h4 {
+    color: #d4af37;
+    margin-bottom: 8px;
+}
+
+.sale-item p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+.empty-message {
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+}
+
+.connection {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+@media(max-width:768px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stats,
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+
+    .logo h1 {
+        font-size: 24px;
+    }
+
+    .stat-card h3 {
+        font-size: 24px;
+    }
+
+    .summary-box p {
+        font-size: 22px;
+    }
+
+    .save-btn,
+    .logout-btn,
+    .login-btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <div class="login-box">
+
+        <div class="logo">
+            <i class="fas fa-utensils"></i>
+            <h1>De Supreme Palace</h1>
+            <p>Kitchen Sales Dashboard</p>
+        </div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter Username" autocomplete="username">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter Password" autocomplete="current-password">
+        </div>
+
+        <button id="loginBtn" class="login-btn">
+            <i class="fas fa-right-to-bracket"></i> Login
+        </button>
+
+        <p id="errorMsg"></p>
+    </div>
+</div>
+
+<!-- KITCHEN DASHBOARD -->
+<div id="dashboardPage">
+
+    <div class="header">
+        <div class="staff-info">
+            <h2>🍽 Kitchen Dashboard</h2>
+            <p>Welcome, <b id="staffName">Loading...</b></p>
+            <p>Department: Kitchen</p>
+        </div>
+
+        <button id="logoutBtn" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <p class="connection" id="connectionStatus">Connecting to database...</p>
+
+    <!-- SUMMARY -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <i class="fas fa-triangle-exclamation"></i>
+            <h3>₦<span id="shortageTotal">0</span></h3>
+            <p>Total Shortage</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-arrow-trend-up"></i>
+            <h3>₦<span id="excessTotal">0</span></h3>
+            <p>Total Excess</p>
+        </div>
+
+    </div>
+
+    <!-- RECORD SALE -->
+    <div class="card">
+
+        <h2>
+            <i class="fas fa-bowl-food"></i>
+            Record Food Sale
+        </h2>
+
+        <div class="input-group">
+            <label>Select Food</label>
+            <select id="foodSelect">
+                <option value="">Loading Kitchen Food...</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Available Kitchen Stock</label>
+            <input type="number" id="availableStock" readonly class="readonly">
+        </div>
+
+        <div class="input-group">
+            <label>Unit Selling Price (₦)</label>
+            <input type="number" id="foodPrice" readonly class="readonly">
+        </div>
+
+        <div class="input-group">
+            <label>Quantity Sold</label>
+            <input type="number" id="quantity" min="1" step="1" placeholder="Enter Quantity">
+        </div>
+
+        <div class="input-group">
+            <label>Amount Collected (₦)</label>
+            <input type="number" id="amountPaid" min="0" step="0.01" placeholder="Enter Amount Collected">
+        </div>
+
+        <!-- SALE SUMMARY -->
+        <div class="summary">
+
+            <div class="summary-box expected">
+                <h3>Expected Amount</h3>
+                <p>₦<span id="expected">0</span></p>
+            </div>
+
+            <div class="summary-box shortage">
+                <h3>Shortage</h3>
+                <p>₦<span id="shortage">0</span></p>
+            </div>
+
+            <div class="summary-box excess">
+                <h3>Excess</h3>
+                <p>₦<span id="excess">0</span></p>
+            </div>
+
+        </div>
+
+        <button id="saveSale" class="save-btn">
+            <i class="fas fa-save"></i> Save Sale
+        </button>
+
+    </div>
+
+    <!-- SALES HISTORY -->
+    <div class="card">
+
+        <h2>
+            <i class="fas fa-clock-rotate-left"></i>
+            My Sales History
+        </h2>
+
+        <div id="salesList" class="sales-history">
+            Loading Sales...
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module">
+
+// =====================================
+// FIREBASE IMPORTS
+// =====================================
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set,
+    push,
+    onValue,
+    runTransaction
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+// =====================================
+// FIREBASE CONFIG
+// =====================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCZ9sHGI-ri6rEiLCWn5KqpEY7_TIS1MAK",
+    authDomain: "mircha-c8977.firebaseapp.com",
+    databaseURL: "https://mircha-c8977-default-rtdb.firebaseio.com",
+    projectId: "mircha-c8977",
+    storageBucket: "mircha-c8977.firebasestorage.app",
+    messagingSenderId: "893252868427",
+    appId: "1:893252868427:web:10f400f45da7b936a0f0ce",
+    measurementId: "G-LX5M9364S7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+// =====================================
+// DATABASE PATHS
+// =====================================
+
+const EMPLOYEES_PATH = "users/employees";
+
+const KITCHEN_STOCK_PATH = "distribution/stock/kitchen";
+
+const SALES_PATH = "distribution/sales";
+
+const DESTINATION_ID = "kitchen";
+
+
+// =====================================
+// GLOBAL VARIABLES
+// =====================================
+
+let currentKitchenUser = null;
+let foodData = {};
+let stockListenerStarted = false;
+let salesListenerStarted = false;
+let savingSale = false;
+
+const foodSelect = document.getElementById("foodSelect");
+const foodPrice = document.getElementById("foodPrice");
+const quantityInput = document.getElementById("quantity");
+const amountPaidInput = document.getElementById("amountPaid");
+const availableStockInput = document.getElementById("availableStock");
+const saveButton = document.getElementById("saveSale");
+
+
+// =====================================
+// HELPER FUNCTIONS
+// =====================================
+
+function formatMoney(value) {
+    return Number(value || 0).toLocaleString("en-NG", {
+        maximumFractionDigits: 2
+    });
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function staffName(user) {
+    return user?.fullName ||
+           user?.name ||
+           user?.employeeName ||
+           user?.username ||
+           "Kitchen Staff";
+}
+
+function staffId(user) {
+    return user?.staffId ||
+           user?.employeeId ||
+           user?.uid ||
+           user?.id ||
+           user?.username ||
+           "";
+}
+
+function isKitchenEmployee(user) {
+    const department = String(
+        user?.department ||
+        user?.assignedLocation ||
+        user?.location ||
+        user?.destinationId ||
+        user?.bar ||
+        ""
+    ).toLowerCase().replace(/[\s_-]/g, "");
+
+    return department === "kitchen";
+}
+
+function getItemName(item) {
+    return item?.itemName || item?.name || item?.foodName || "Unnamed Food";
+}
+
+function getItemQuantity(item) {
+    return Number(
+        item?.quantity ??
+        item?.availableQuantity ??
+        item?.currentStock ??
+        0
+    );
+}
+
+function getItemPrice(item) {
+    return Number(
+        item?.sellingPrice ??
+        item?.unitPrice ??
+        item?.price ??
+        0
+    );
+}
+
+function setConnection(message, color = "#94a3b8") {
+    const element = document.getElementById("connectionStatus");
+    element.textContent = message;
+    element.style.color = color;
+}
+
+
+// =====================================
+// LOGIN
+// =====================================
+
+async function loginUser() {
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+    const loginBtn = document.getElementById("loginBtn");
+
+    errorMsg.textContent = "";
+
+    if (!username || !password) {
+        errorMsg.textContent = "Enter your username and password.";
+        return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Checking login...";
+
+    try {
+
+        const snapshot = await get(ref(db, EMPLOYEES_PATH));
+
+        if (!snapshot.exists()) {
+            throw new Error("No employee records were found. Check the employee database path.");
+        }
+
+        let matchedUser = null;
+
+        snapshot.forEach(child => {
+
+            const user = child.val() || {};
+
+            const usernameMatches =
+                String(user.username || "").trim().toLowerCase() === username.toLowerCase();
+
+            const passwordMatches =
+                String(user.password || "") === password;
+
+            const active =
+                user.status !== "inactive" &&
+                user.status !== "disabled" &&
+                user.status !== "deleted";
+
+            if (
+                usernameMatches &&
+                passwordMatches &&
+                active &&
+                isKitchenEmployee(user)
+            ) {
+                matchedUser = {
+                    ...user,
+                    employeeId: user.employeeId || user.staffId || child.key
+                };
+            }
+
+        });
+
+        if (!matchedUser) {
+            errorMsg.textContent = "Invalid Kitchen staff login.";
+            return;
+        }
+
+        currentKitchenUser = matchedUser;
+
+        localStorage.setItem(
+            "deSupremeKitchenUser",
+            JSON.stringify(currentKitchenUser)
+        );
+
+        showDashboard();
+
+    } catch (error) {
+
+        console.error("Kitchen login error:", error);
+        errorMsg.textContent = error.message || "Unable to login. Check your connection.";
+
+    } finally {
+
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fas fa-right-to-bracket"></i> Login';
+
+    }
+}
+
+
+// =====================================
+// RESTORE LOGIN
+// =====================================
+
+const savedUser = localStorage.getItem("deSupremeKitchenUser");
+
+if (savedUser) {
+
+    try {
+
+        const user = JSON.parse(savedUser);
+
+        if (user && isKitchenEmployee(user)) {
+            currentKitchenUser = user;
+            showDashboard();
+        } else {
+            localStorage.removeItem("deSupremeKitchenUser");
+        }
+
+    } catch (error) {
+
+        localStorage.removeItem("deSupremeKitchenUser");
+
+    }
+
+}
+
+
+// =====================================
+// SHOW DASHBOARD
+// =====================================
+
+function showDashboard() {
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "block";
+
+    document.getElementById("staffName").textContent =
+        staffName(currentKitchenUser);
+
+    loadKitchenStock();
+    loadSalesHistory();
+
+}
+
+
+// =====================================
+// LOAD KITCHEN STOCK
+// =====================================
+
+function loadKitchenStock() {
+
+    if (stockListenerStarted) return;
+
+    stockListenerStarted = true;
+
+    setConnection("Connecting to Kitchen stock...");
+
+    onValue(
+        ref(db, KITCHEN_STOCK_PATH),
+
+        snapshot => {
+
+            foodData = {};
+
+            foodSelect.innerHTML =
+                '<option value="">Select Food</option>';
+
+            if (snapshot.exists()) {
+
+                snapshot.forEach(child => {
+
+                    const item = child.val() || {};
+
+                    const active =
+                        item.active !== false &&
+                        item.deleted !== true &&
+                        item.status !== "deleted";
+
+                    const stockQuantity = getItemQuantity(item);
+
+                    if (!active || stockQuantity <= 0) return;
+
+                    foodData[child.key] = {
+                        ...item,
+                        itemId: child.key
+                    };
+
+                    const option = document.createElement("option");
+
+                    option.value = child.key;
+                    option.textContent =
+                        `${getItemName(item)} — ${stockQuantity} available`;
+
+                    foodSelect.appendChild(option);
+
+                });
+
+            }
+
+            if (Object.keys(foodData).length === 0) {
+                foodSelect.innerHTML =
+                    '<option value="">No available Kitchen food stock</option>';
+            }
+
+            updateSelectedFood();
+            setConnection("Kitchen stock connected", "#22c55e");
+
+        },
+
+        error => {
+
+            console.error("Kitchen stock error:", error);
+
+            setConnection(
+                "Unable to load Kitchen stock: " + error.message,
+                "#ef4444"
+            );
+
+        }
+    );
+
+}
+
+
+// =====================================
+// SELECT FOOD
+// =====================================
+
+function updateSelectedFood() {
+
+    const id = foodSelect.value;
+    const item = foodData[id];
+
+    if (!item) {
+
+        foodPrice.value = "";
+        availableStockInput.value = "";
+        calculateSale();
+
+        return;
+    }
+
+    foodPrice.value = getItemPrice(item);
+    availableStockInput.value = getItemQuantity(item);
+
+    calculateSale();
+
+}
+
+foodSelect.addEventListener("change", updateSelectedFood);
+
+
+// =====================================
+// CALCULATE SALE
+// =====================================
+
+function calculateSale() {
+
+    const price = Number(foodPrice.value || 0);
+    const qty = Number(quantityInput.value || 0);
+    const paid = Number(amountPaidInput.value || 0);
+
+    const expected = price * qty;
+    const shortage = Math.max(expected - paid, 0);
+    const excess = Math.max(paid - expected, 0);
+
+    document.getElementById("expected").textContent =
+        formatMoney(expected);
+
+    document.getElementById("shortage").textContent =
+        formatMoney(shortage);
+
+    document.getElementById("excess").textContent =
+        formatMoney(excess);
+
+}
+
+quantityInput.addEventListener("input", calculateSale);
+amountPaidInput.addEventListener("input", calculateSale);
+
+
+// =====================================
+// SAVE SALE
+// =====================================
+
+async function saveSale() {
+
+    if (savingSale) return;
+
+    if (!currentKitchenUser) {
+        alert("Please login first.");
+        return;
+    }
+
+    const itemId = foodSelect.value;
+    const selectedFood = foodData[itemId];
+
+    if (!itemId || !selectedFood) {
+        alert("Please select food.");
+        return;
+    }
+
+    const qty = Number(quantityInput.value);
+    const paid = Number(amountPaidInput.value);
+    const unitPrice = getItemPrice(selectedFood);
+
+    if (!Number.isInteger(qty) || qty <= 0) {
+        alert("Enter a valid whole-number quantity.");
+        return;
+    }
+
+    if (!Number.isFinite(paid) || paid < 0) {
+        alert("Enter a valid amount collected.");
+        return;
+    }
+
+    if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+        alert("This food does not have a valid selling price. Please contact the administrator.");
+        return;
+    }
+
+    const expected = unitPrice * qty;
+    const shortage = Math.max(expected - paid, 0);
+    const excess = Math.max(paid - expected, 0);
+
+    const stockRef = ref(
+        db,
+        `${KITCHEN_STOCK_PATH}/${itemId}`
+    );
+
+    const saleRef = push(ref(db, SALES_PATH));
+
+    const saleId = saleRef.key;
+
+    if (!saleId) {
+        alert("Unable to create a sale record. Please try again.");
+        return;
+    }
+
+    const saleRecord = {
+        saleId,
+        destinationId: DESTINATION_ID,
+        department: "Kitchen",
+
+        employeeId: staffId(currentKitchenUser),
+        staffId: staffId(currentKitchenUser),
+        employeeName: staffName(currentKitchenUser),
+        staffName: staffName(currentKitchenUser),
+
+        itemId,
+        itemName: getItemName(selectedFood),
+        itemType: "food",
+        categoryId: selectedFood.categoryId || "",
+        categoryName: selectedFood.categoryName || "",
+
+        quantity: qty,
+        unitPrice,
+        sellingPrice: unitPrice,
+
+        expectedAmount: expected,
+        totalAmount: expected,
+        amountCollected: paid,
+
+        shortage,
+        shortageStatus: shortage > 0 ? "Pending" : "Cleared",
+        shortageCleared: false,
+
+        excess,
+        excessStatus: excess > 0 ? "Pending" : "Cleared",
+        excessCleared: false,
+
+        date: new Date().toLocaleDateString(),
+        time: new Date().toLocaleTimeString(),
+        createdAt: Date.now(),
+        timestamp: Date.now()
+    };
+
+    savingSale = true;
+    saveButton.disabled = true;
+    saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving Sale...';
+
+    let stockWasDeducted = false;
+
+    try {
+
+        // Deduct only this Kitchen stock item.
+        const transaction = await runTransaction(stockRef, current => {
+
+            if (!current) return;
+
+            const currentQuantity = getItemQuantity(current);
+
+            if (currentQuantity < qty) return;
+
+            current.quantity = currentQuantity - qty;
+            current.soldQuantity =
+                Number(current.soldQuantity || 0) + qty;
+
+            current.updatedAt = Date.now();
+            current.lastSoldAt = Date.now();
+
+            return current;
+
+        });
+
+        if (!transaction.committed) {
+            throw new Error("Not enough Kitchen stock available. Refresh and check the quantity.");
+        }
+
+        stockWasDeducted = true;
+
+        // Save the sale record.
+        await set(saleRef, saleRecord);
+
+        alert("Kitchen sale saved successfully.");
+
+        // Clear the form.
+        foodSelect.value = "";
+        foodPrice.value = "";
+        availableStockInput.value = "";
+        quantityInput.value = "";
+        amountPaidInput.value = "";
+
+        calculateSale();
+
+    } catch (error) {
+
+        console.error("Kitchen sale error:", error);
+
+        if (stockWasDeducted) {
+
+            // Check whether the sale record was saved before attempting rollback.
+            try {
+
+                const saleCheck = await get(saleRef);
+
+                if (saleCheck.exists()) {
+
+                    alert(
+                        "The sale record was saved. Please refresh the dashboard to confirm the updated records."
+                    );
+
+                } else {
+
+                    // Restore the quantity only when the sale record definitely does not exist.
+                    const rollback = await runTransaction(stockRef, current => {
+
+                        if (!current) return;
+
+                        current.quantity =
+                            getItemQuantity(current) + qty;
+
+                        current.soldQuantity = Math.max(
+                            0,
+                            Number(current.soldQuantity || 0) - qty
+                        );
+
+                        current.updatedAt = Date.now();
+
+                        return current;
+
+                    });
+
+                    if (rollback.committed) {
+                        alert("Sale could not be saved. The Kitchen stock quantity has been restored. " + error.message);
+                    } else {
+                        alert("Sale could not be confirmed and stock restoration failed. Please contact the administrator before trying again.");
+                    }
+
+                }
+
+            } catch (checkError) {
+
+                console.error("Sale verification error:", checkError);
+
+                alert(
+                    "We could not confirm whether the sale was saved. Do not submit it again yet. Refresh and check the sales history first."
+                );
+
+            }
+
+        } else {
+
+            alert("Sale was not saved: " + error.message);
+
+        }
+
+    } finally {
+
+        savingSale = false;
+        saveButton.disabled = false;
+        saveButton.innerHTML = '<i class="fas fa-save"></i> Save Sale';
+
+    }
+
+}
+
+saveButton.addEventListener("click", saveSale);
+
+
+// =====================================
+// LOAD MY SALES HISTORY
+// =====================================
+
+function loadSalesHistory() {
+
+    if (salesListenerStarted) return;
+
+    salesListenerStarted = true;
+
+    onValue(
+        ref(db, SALES_PATH),
+
+        snapshot => {
+
+            let html = "";
+
+            let totalShortage = 0;
+            let totalExcess = 0;
+
+            const sales = [];
+
+            if (snapshot.exists()) {
+
+                snapshot.forEach(child => {
+
+                    const sale = child.val() || {};
+
+                    const sameEmployee =
+                        String(sale.employeeId || sale.staffId || "") ===
+                        String(staffId(currentKitchenUser));
+
+                    const sameName =
+                        String(sale.employeeName || sale.staffName || "") ===
+                        String(staffName(currentKitchenUser));
+
+                    const sameKitchen =
+                        sale.destinationId === DESTINATION_ID ||
+                        sale.department === "Kitchen";
+
+                    if ((sameEmployee || sameName) && sameKitchen) {
+                        sales.push(sale);
+                    }
+
+                });
+
+            }
+
+            sales.sort((a, b) =>
+                Number(b.createdAt || b.timestamp || 0) -
+                Number(a.createdAt || a.timestamp || 0)
+            );
+
+            sales.forEach(sale => {
+
+                totalShortage += Number(sale.shortage || 0);
+                totalExcess += Number(sale.excess || 0);
+
+                html += `
+                    <div class="sale-item">
+
+                        <h4>${escapeHTML(sale.itemName || "Food")}</h4>
+
+                        <p>Quantity Sold: ${Number(sale.quantity || 0)}</p>
+
+                        <p>Unit Price: ₦${formatMoney(sale.unitPrice || sale.sellingPrice)}</p>
+
+                        <p>Expected Amount: ₦${formatMoney(sale.expectedAmount || sale.totalAmount)}</p>
+
+                        <p>Amount Collected: ₦${formatMoney(sale.amountCollected)}</p>
+
+                        <p style="color:#f87171">
+                            Shortage: ₦${formatMoney(sale.shortage)}
+                        </p>
+
+                        <p style="color:#4ade80">
+                            Excess: ₦${formatMoney(sale.excess)}
+                        </p>
+
+                        <p>${escapeHTML(sale.date || "")} ${escapeHTML(sale.time || "")}</p>
+
+                    </div>
+                `;
+
+            });
+
+            document.getElementById("salesList").innerHTML =
+                html || '<div class="empty-message">No sales recorded yet.</div>';
+
+            document.getElementById("shortageTotal").textContent =
+                formatMoney(totalShortage);
+
+            document.getElementById("excessTotal").textContent =
+                formatMoney(totalExcess);
+
+        },
+
+        error => {
+
+            console.error("Sales history error:", error);
+
+            document.getElementById("salesList").innerHTML =
+                '<div class="empty-message">Unable to load sales history. Check database permissions.</div>';
+
+        }
+    );
+
+}
+
+
+// =====================================
+// LOGOUT
+// =====================================
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+
+    localStorage.removeItem("deSupremeKitchenUser");
+
+    location.reload();
+
+});
+
+
+// =====================================
+// LOGIN BUTTON
+// =====================================
+
+document.getElementById("loginBtn").addEventListener("click", loginUser);
+
+document.getElementById("password").addEventListener("keydown", event => {
+    if (event.key === "Enter") loginUser();
+});
+
+calculateSale();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Supreme Palace | General Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+:root{--bg:#07111f;--panel:#0d1b2a;--panel2:#102337;--border:#1e3a52;--gold:#d4af37;--gold2:#f5d76e;--blue:#2563eb;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--cyan:#06b6d4;--white:#fff;--muted:#8fa5b9}
+body{background:radial-gradient(circle at top right,#123452 0%,transparent 35%),radial-gradient(circle at bottom left,#102c44 0%,transparent 35%),var(--bg);color:white;min-height:100vh}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:rgba(7,17,31,.97);border-right:1px solid var(--border);padding:22px 15px;position:fixed;top:0;left:0;bottom:0;z-index:1000;overflow-y:auto;transition:.3s}
+.logo{text-align:center;padding:10px 5px 25px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.logo-icon{font-size:40px;margin-bottom:5px}.logo h2{color:var(--gold);font-size:18px}.logo p{color:var(--muted);font-size:11px;margin-top:4px}
+.nav-title{color:#60778c;font-size:10px;letter-spacing:2px;margin:20px 10px 8px}
+.nav-btn{width:100%;border:none;background:transparent;color:#b7c6d4;text-align:left;padding:13px 14px;border-radius:10px;margin-bottom:5px;cursor:pointer;font-size:14px;transition:.25s}
+.nav-btn:hover{background:#10263a;color:white}.nav-btn.active{background:linear-gradient(90deg,#5c4b12,#2e2814);color:var(--gold2);border-left:3px solid var(--gold)}
+.sidebar-status{margin-top:25px;background:#0a1827;border:1px solid var(--border);border-radius:12px;padding:12px}
+.status-line{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9bac9}
+.status-dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.main{margin-left:250px;width:calc(100% - 250px);padding:20px}
+.topbar{background:rgba(13,27,42,.88);border:1px solid var(--border);border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.top-title h1{font-size:23px}.top-title p{color:var(--muted);font-size:12px;margin-top:4px}
+.top-status{display:flex;align-items:center;gap:8px;color:#9cb0c2;font-size:12px}
+.mobile-menu{display:none;border:none;background:#162b3e;color:var(--gold);width:42px;height:42px;border-radius:10px;cursor:pointer;font-size:20px}
+.page{display:none;animation:fadeUp .35s ease}.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(6,182,212,.04)),var(--panel);border:1px solid var(--border);border-radius:20px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-70px;border-radius:50%;border:1px solid rgba(212,175,55,.25);box-shadow:0 0 50px rgba(212,175,55,.08)}
+.hero h2{font-size:25px}.hero p{color:var(--muted);margin-top:6px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.card{background:rgba(13,27,42,.92);border:1px solid var(--border);border-radius:17px;padding:18px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--gold)}
+.card.blue:before{background:var(--blue)}.card.green:before{background:var(--green)}.card.red:before{background:var(--red)}.card.orange:before{background:var(--orange)}.card.cyan:before{background:var(--cyan)}
+.card-title{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.7px}
+.card-value{margin-top:9px;font-size:24px;font-weight:700}.card-sub{color:#6f879b;font-size:10px;margin-top:5px}
+.panel{background:rgba(13,27,42,.92);border:1px solid var(--border);border-radius:18px;margin-bottom:20px;overflow:hidden}
+.panel-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-header h3{font-size:17px}.panel-header p{color:var(--muted);font-size:11px;margin-top:3px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:15px 20px;background:#0a1827;border-bottom:1px solid var(--border)}
+.input,.select{background:#071522;color:white;border:1px solid var(--border);border-radius:9px;padding:11px 12px;outline:none;min-width:130px}
+.input:focus,.select:focus{border-color:var(--gold)}.date-input{color-scheme:dark}
+.action-btn{border:none;border-radius:9px;padding:10px 14px;color:white;font-weight:600;cursor:pointer;transition:.2s}
+.action-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn-gold{background:#8a7117;color:#fff}.btn-blue{background:#1d4ed8}.btn-green{background:#15803d}.btn-red{background:#b91c1c}.btn-orange{background:#c47d08}.btn-gray{background:#334155}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:850px;border-collapse:collapse}
+thead th{background:#081522;color:#8fa8bd;text-transform:uppercase;letter-spacing:.5px;font-size:10px;padding:14px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 12px;border-bottom:1px solid #183044;text-align:center;color:#d5e0e8;font-size:12px;white-space:nowrap}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+.name-cell{color:white;font-weight:600}.money{font-weight:700}.money.green{color:#4ade80}.money.red{color:#f87171}.money.orange{color:#fbbf24}.money.blue{color:#60a5fa}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}
+.badge.active,.badge.ok{background:rgba(34,197,94,.12);color:#4ade80}.badge.blocked,.badge.shortage{background:rgba(239,68,68,.12);color:#f87171}.badge.excess{background:rgba(245,158,11,.12);color:#fbbf24}.badge.none{background:rgba(148,163,184,.1);color:#94a3b8}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.quick-btn{border:1px solid var(--border);background:#0b1b2b;color:white;padding:18px;border-radius:14px;cursor:pointer;text-align:left;transition:.25s}
+.quick-btn:hover{border-color:var(--gold);transform:translateY(-2px)}.quick-icon{font-size:23px;margin-bottom:8px}.quick-btn strong{display:block}.quick-btn small{display:block;color:var(--muted);margin-top:4px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px}
+.form-group{display:flex;flex-direction:column;gap:6px}.form-group label{color:#8ea6b9;font-size:11px}
+.form-control{background:#071522;color:white;border:1px solid var(--border);border-radius:10px;padding:12px;outline:none;width:100%}
+.form-control:focus{border-color:var(--gold)}.form-actions{padding:0 20px 20px}
+.detail-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:18px}
+.detail-item{background:#081724;border:1px solid var(--border);border-radius:12px;padding:14px}
+.detail-item span{display:block;color:#7890a4;font-size:10px;text-transform:uppercase}.detail-item strong{display:block;margin-top:6px;font-size:17px}
+.empty,.loading{text-align:center;padding:30px;color:#6f879b}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;justify-content:center;align-items:center;padding:20px;z-index:3000;backdrop-filter:blur(7px)}
+.modal.show{display:flex}.modal-box{width:100%;max-width:600px;max-height:90vh;overflow:auto;background:#0d1b2a;border:1px solid var(--border);border-radius:18px}
+.modal-header{padding:18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.close{background:transparent;color:#aaa;border:none;font-size:22px;cursor:pointer}.modal-body{padding:20px}
+.toast-container{position:fixed;right:22px;top:22px;z-index:99999;width:min(390px,calc(100vw - 30px));display:flex;flex-direction:column;gap:10px}
+.toast{background:rgba(13,27,42,.97);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:15px;padding:14px 16px;box-shadow:0 15px 50px rgba(0,0,0,.45)}
+.toast.success{border-left-color:var(--green)}.toast.error{border-left-color:var(--red)}.toast.warning{border-left-color:var(--orange)}
+.toast-title{font-size:13px;font-weight:800}.toast-message{color:#aebdcc;font-size:11px;margin-top:4px;line-height:1.5}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:12px}.mobile-menu{display:block}.topbar{padding:14px}.top-title h1{font-size:18px}.form-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.cards{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.card-value{font-size:18px}.hero{padding:18px}.hero h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+    <div class="logo">
+        <div class="logo-icon">🏛️</div>
+        <h2>DE SUPREME PALACE</h2>
+        <p>GENERAL ADMIN • SALES MANAGER</p>
+    </div>
+    <div class="nav-title">MAIN MENU</div>
+    <button class="nav-btn active" onclick="showPage('overview',this)">📊 Dashboard Overview</button>
+    <button class="nav-btn" onclick="showPage('locations',this)">🏢 Locations</button>
+    <button class="nav-btn" onclick="showPage('staff',this)">👥 Staff Management</button>
+    <button class="nav-btn" onclick="showPage('addStaff',this)">➕ Add Staff</button>
+    <div class="nav-title">SALES MONITORING</div>
+    <button class="nav-btn" onclick="showPage('bar1',this)">🍷 Bar 1</button>
+    <button class="nav-btn" onclick="showPage('bar2',this)">🍸 Bar 2</button>
+    <button class="nav-btn" onclick="showPage('bar3',this)">🍹 Bar 3</button>
+    <button class="nav-btn" onclick="showPage('bar4',this)">🥂 Bar 4</button>
+    <button class="nav-btn" onclick="showPage('kitchen',this)">🍽️ Kitchen</button>
+    <button class="nav-btn" onclick="showPage('daily',this)">📅 Daily Summary</button>
+    <button class="nav-btn" onclick="showPage('records',this)">📋 Complete Sales Records</button>
+    <button class="nav-btn notification-nav" onclick="showPage('notifications',this)">🔔 Notifications <span id="notificationBadge">0</span></button>
+    <div class="sidebar-status"><div class="status-line"><span class="status-dot"></span><span id="connectionText">Connecting to database...</span></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+    <div class="top-title"><h1>General Admin</h1><p>De Supreme Palace • Sales & Staff Monitoring</p></div>
+    <div class="top-status">● <span id="topStatus">Connecting...</span></div>
+</header>
+
+<section class="page active" id="overview">
+<div class="hero"><h2>Welcome to De Supreme Palace</h2><p>General Admin Sales Manager • Central monitoring dashboard</p></div>
+<div class="cards">
+<div class="card"><div class="card-title">Total Expected Sales</div><div class="card-value" id="overallSales">₦0</div><div class="card-sub">All recorded sales</div></div>
+<div class="card green"><div class="card-title">Total Collected</div><div class="card-value" id="overallPaid">₦0</div><div class="card-sub">Money received</div></div>
+<div class="card red"><div class="card-title">Total Shortage</div><div class="card-value" id="overallShortage">₦0</div><div class="card-sub">Outstanding difference</div></div>
+<div class="card orange"><div class="card-title">Total Excess</div><div class="card-value" id="overallExcess">₦0</div><div class="card-sub">Above expected</div></div>
+<div class="card blue"><div class="card-title">Total Staff</div><div class="card-value" id="staffCount">0</div><div class="card-sub">Registered employees</div></div>
+<div class="card cyan"><div class="card-title">Active Staff</div><div class="card-value" id="activeCount">0</div><div class="card-sub">Active accounts</div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h3>Today's Performance</h3><p id="todayLabel">Today's summary</p></div></div>
+<div class="detail-summary">
+<div class="detail-item"><span>Expected Sales</span><strong id="todaySales">₦0</strong></div>
+<div class="detail-item"><span>Collected</span><strong id="todayPaid">₦0</strong></div>
+<div class="detail-item"><span>Shortage</span><strong id="todayShortage">₦0</strong></div>
+<div class="detail-item"><span>Excess</span><strong id="todayExcess">₦0</strong></div>
+<div class="detail-item"><span>Transactions</span><strong id="todayTransactions">0</strong></div>
+</div></div>
+<div class="panel"><div class="panel-header"><div><h3>Quick Access</h3><p>Open a section of the admin dashboard</p></div></div>
+<div class="quick-grid" style="padding:18px">
+<button class="quick-btn" onclick="openPage('staff')"><div class="quick-icon">👥</div><strong>Manage Staff</strong><small>View and manage employees</small></button>
+<button class="quick-btn" onclick="openPage('addStaff')"><div class="quick-icon">➕</div><strong>Add Employee</strong><small>Create a staff account</small></button>
+<button class="quick-btn" onclick="openPage('records')"><div class="quick-icon">📋</div><strong>Sales Records</strong><small>View all transactions</small></button>
+<button class="quick-btn" onclick="openPage('daily')"><div class="quick-icon">📅</div><strong>Daily Summary</strong><small>Review daily performance</small></button>
+</div></div>
+</section>
+
+<section class="page" id="locations">
+<div class="hero"><h2>Location Management</h2><p>Manage the sales destinations used by Distribution and employee accounts.</p></div>
+<div class="panel"><div class="panel-header"><div><h3>Business Locations</h3><p>These locations are shared with the Distribution system.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Location</th><th>Type</th><th>Status</th><th>Assigned Staff</th></tr></thead><tbody id="locationTable"><tr><td colspan="4" class="loading">Loading locations...</td></tr></tbody></table></div></div>
+</section>
+
+<section class="page" id="staff">
+<div class="hero"><h2>Staff Management</h2><p>View, activate, block and manage employee accounts.</p></div>
+<div class="cards">
+<div class="card cyan"><div class="card-title">Total Staff</div><div class="card-value" id="staffTotalCard">0</div></div>
+<div class="card green"><div class="card-title">Active Staff</div><div class="card-value" id="staffActiveCard">0</div></div>
+<div class="card red"><div class="card-title">Blocked Staff</div><div class="card-value" id="staffBlockedCard">0</div></div>
+</div>
+<div class="panel"><div class="panel-header"><div><h3>Registered Employees</h3><p>Employee accounts and their assigned destinations.</p></div></div>
+<div class="filters"><input class="input" id="staffSearch" placeholder="Search employee or username"><select class="select" id="staffLocationFilter"><option value="all">All Locations</option><option value="bar1">Bar 1</option><option value="bar2">Bar 2</option><option value="bar3">Bar 3</option><option value="bar4">Bar 4</option><option value="kitchen">Kitchen</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Location</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"><tr><td colspan="5" class="loading">Loading staff...</td></tr></tbody></table></div></div>
+</section>
+
+<section class="page" id="addStaff">
+<div class="hero"><h2>Register New Employee</h2><p>Create an employee account and assign the correct location.</p></div>
+<div class="panel"><div class="panel-header"><div><h3>Employee Information</h3><p>Fill in the employee details below.</p></div></div>
+<div class="form-grid">
+<div class="form-group"><label>FULL NAME</label><input id="staffName" class="form-control" placeholder="Employee full name"></div>
+<div class="form-group"><label>USERNAME</label><input id="staffUsername" class="form-control" placeholder="Login username"></div>
+<div class="form-group"><label>PASSWORD</label><input id="staffPassword" class="form-control" type="password" placeholder="Create password"></div>
+<div class="form-group"><label>ASSIGNED LOCATION</label><select id="staffLocation" class="form-control"><option value="bar1">Bar 1</option><option value="bar2">Bar 2</option><option value="bar3">Bar 3</option><option value="bar4">Bar 4</option><option value="kitchen">Kitchen</option></select></div>
+</div>
+<div class="form-actions"><button class="action-btn btn-green" id="addStaffBtn" onclick="addStaff()">➕ Create Employee Account</button></div>
+</div>
+</section>
+
+<section class="page" id="bar1"><div class="hero"><h2>🍷 Bar 1 Sales Monitoring</h2><p>Sales, collections, shortages and excesses recorded at Bar 1.</p></div><div class="cards"><div class="card blue"><div class="card-title">Expected Sales</div><div class="card-value" id="bar1Sales">₦0</div></div><div class="card green"><div class="card-title">Collected</div><div class="card-value" id="bar1Paid">₦0</div></div><div class="card red"><div class="card-title">Shortage</div><div class="card-value" id="bar1Shortage">₦0</div></div><div class="card orange"><div class="card-title">Excess</div><div class="card-value" id="bar1Excess">₦0</div></div></div><div class="panel"><div class="filters"><input type="date" class="input date-input" id="bar1Date"><button class="action-btn btn-gold" onclick="clearDate('bar1Date')">All Dates</button></div><div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>Employee</th><th>Product</th><th>Price</th><th>Qty</th><th>Expected</th><th>Collected</th><th>Shortage</th><th>Excess</th><th>Status</th></tr></thead><tbody id="bar1Records"></tbody></table></div></div></section>
+
+<section class="page" id="bar2"><div class="hero"><h2>🍸 Bar 2 Sales Monitoring</h2><p>Sales, collections, shortages and excesses recorded at Bar 2.</p></div><div class="cards"><div class="card blue"><div class="card-title">Expected Sales</div><div class="card-value" id="bar2Sales">₦0</div></div><div class="card green"><div class="card-title">Collected</div><div class="card-value" id="bar2Paid">₦0</div></div><div class="card red"><div class="card-title">Shortage</div><div class="card-value" id="bar2Shortage">₦0</div></div><div class="card orange"><div class="card-title">Excess</div><div class="card-value" id="bar2Excess">₦0</div></div></div><div class="panel"><div class="filters"><input type="date" class="input date-input" id="bar2Date"><button class="action-btn btn-gold" onclick="clearDate('bar2Date')">All Dates</button></div><div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>Employee</th><th>Product</th><th>Price</th><th>Qty</th><th>Expected</th><th>Collected</th><th>Shortage</th><th>Excess</th><th>Status</th></tr></thead><tbody id="bar2Records"></tbody></table></div></div></section>
+
+<section class="page" id="bar3"><div class="hero"><h2>🍹 Bar 3 Sales Monitoring</h2><p>Sales, collections, shortages and excesses recorded at Bar 3.</p></div><div class="cards"><div class="card blue"><div class="card-title">Expected Sales</div><div class="card-value" id="bar3Sales">₦0</div></div><div class="card green"><div class="card-title">Collected</div><div class="card-value" id="bar3Paid">₦0</div></div><div class="card red"><div class="card-title">Shortage</div><div class="card-value" id="bar3Shortage">₦0</div></div><div class="card orange"><div class="card-title">Excess</div><div class="card-value" id="bar3Excess">₦0</div></div></div><div class="panel"><div class="filters"><input type="date" class="input date-input" id="bar3Date"><button class="action-btn btn-gold" onclick="clearDate('bar3Date')">All Dates</button></div><div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>Employee</th><th>Product</th><th>Price</th><th>Qty</th><th>Expected</th><th>Collected</th><th>Shortage</th><th>Excess</th><th>Status</th></tr></thead><tbody id="bar3Records"></tbody></table></div></div></section>
+
+<section class="page" id="bar4"><div class="hero"><h2>🥂 Bar 4 Sales Monitoring</h2><p>Sales, collections, shortages and excesses recorded at Bar 4.</p></div><div class="cards"><div class="card blue"><div class="card-title">Expected Sales</div><div class="card-value" id="bar4Sales">₦0</div></div><div class="card green"><div class="card-title">Collected</div><div class="card-value" id="bar4Paid">₦0</div></div><div class="card red"><div class="card-title">Shortage</div><div class="card-value" id="bar4Shortage">₦0</div></div><div class="card orange"><div class="card-title">Excess</div><div class="card-value" id="bar4Excess">₦0</div></div></div><div class="panel"><div class="filters"><input type="date" class="input date-input" id="bar4Date"><button class="action-btn btn-gold" onclick="clearDate('bar4Date')">All Dates</button></div><div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>Employee</th><th>Product</th><th>Price</th><th>Qty</th><th>Expected</th><th>Collected</th><th>Shortage</th><th>Excess</th><th>Status</th></tr></thead><tbody id="bar4Records"></tbody></table></div></div></section>
+
+<section class="page" id="kitchen"><div class="hero"><h2>🍽️ Kitchen Monitoring</h2><p>View sales and usage records associated with the Kitchen.</p></div><div class="cards"><div class="card blue"><div class="card-title">Expected Sales</div><div class="card-value" id="kitchenSales">₦0</div></div><div class="card green"><div class="card-title">Collected</div><div class="card-value" id="kitchenPaid">₦0</div></div><div class="card red"><div class="card-title">Shortage</div><div class="card-value" id="kitchenShortage">₦0</div></div><div class="card orange"><div class="card-title">Excess</div><div class="card-value" id="kitchenExcess">₦0</div></div></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>Employee</th><th>Product</th><th>Qty</th><th>Expected</th><th>Collected</th><th>Shortage</th><th>Excess</th><th>Status</th></tr></thead><tbody id="kitchenRecords"></tbody></table></div></div></section>
+
+<section class="page" id="daily">
+<div class="hero"><h2>Daily Sales Summary</h2><p>Daily performance across all business locations.</p></div>
+<div class="panel"><div class="filters"><input type="date" class="input date-input" id="dailyDate"><button class="action-btn btn-gold" onclick="clearDate('dailyDate')">All Dates</button></div>
+<div class="detail-summary"><div class="detail-item"><span>Expected Sales</span><strong id="dailySales">₦0</strong></div><div class="detail-item"><span>Collected</span><strong id="dailyPaid">₦0</strong></div><div class="detail-item"><span>Shortage</span><strong id="dailyShortage">₦0</strong></div><div class="detail-item"><span>Excess</span><strong id="dailyExcess">₦0</strong></div><div class="detail-item"><span>Transactions</span><strong id="dailyTransactions">0</strong></div></div>
+<div class="table-wrap"><table><thead><tr><th>Location</th><th>Expected</th><th>Collected</th><th>Shortage</th><th>Excess</th><th>Transactions</th></tr></thead><tbody id="dailyLocationRows"></tbody></table></div></div></section>
+
+<section class="page" id="records">
+<div class="hero"><h2>Complete Sales Records</h2><p>Review transactions from all locations.</p></div>
+<div class="panel"><div class="filters"><input type="date" id="recordsDate" class="input date-input"><select id="recordsLocation" class="select"><option value="all">All Locations</option><option value="bar1">Bar 1</option><option value="bar2">Bar 2</option><option value="bar3">Bar 3</option><option value="bar4">Bar 4</option><option value="kitchen">Kitchen</option></select><input id="recordsSearch" class="input" placeholder="Search employee or product"><button class="action-btn btn-gold" onclick="clearDate('recordsDate')">All Dates</button></div>
+<div class="panel-header"><div><h3>All Transactions</h3><p id="recordsCount">0 records</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Date/Time</th><th>Employee</th><th>Location</th><th>Product</th><th>Price</th><th>Qty</th><th>Expected</th><th>Collected</th><th>Shortage</th><th>Excess</th><th>Status</th></tr></thead><tbody id="allRecords"></tbody></table></div></div></section>
+
+<section class="page" id="notifications">
+<div class="hero"><h2>Notifications & Alerts</h2><p>Outstanding shortages and excesses from employee sales records.</p></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Type</th><th>Employee</th><th>Location</th><th>Product</th><th>Amount</th><th>Date</th></tr></thead><tbody id="notificationRows"></tbody></table></div></div>
+</section>
+</main>
+</div>
+
+<div class="modal" id="passwordModal"><div class="modal-box"><div class="modal-header"><h3>Reset Employee Login Details</h3><button class="close" onclick="closePasswordModal()">×</button></div><div class="modal-body"><div class="form-group"><label>NEW USERNAME</label><input id="newUsername" class="form-control" type="text" placeholder="Enter new username" autocomplete="off"></div><div class="form-group" style="margin-top:14px"><label>NEW PASSWORD (AT LEAST 6 CHARACTERS)</label><input id="newPassword" class="form-control" type="password" placeholder="Enter new password" autocomplete="new-password"></div><button class="action-btn btn-blue" style="margin-top:15px" onclick="savePassword()">Save Username & Password</button></div></div></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,push,set,update,remove,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyCZ9sHGI-ri6rEiCWn5KqpEY7_TIS1MAK",
+authDomain:"mircha-c8977.firebaseapp.com",
+databaseURL:"https://mircha-c8977-default-rtdb.firebaseio.com",
+projectId:"mircha-c8977",
+storageBucket:"mircha-c8977.firebasestorage.app",
+messagingSenderId:"893252868427",
+appId:"1:893252868427:web:10f400f45da7b936a0f0ce",
+measurementId:"G-LX5M9364S7"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const locations={
+bar1:{name:"Bar 1",type:"Bar"},
+bar2:{name:"Bar 2",type:"Bar"},
+bar3:{name:"Bar 3",type:"Bar"},
+bar4:{name:"Bar 4",type:"Bar"},
+kitchen:{name:"Kitchen",type:"Kitchen"}
+};
+let employees={},sales={},passwordTarget=null,connected=false;
+
+const $=id=>document.getElementById(id);
+const money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
+const num=n=>Number.isFinite(Number(n))?Number(n):0;
+const clean=s=>String(s??"").trim().toLowerCase();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const locationName=id=>locations[id]?.name||id||"Unknown location";
+const timeValue=s=>s.createdAt??s.timestamp??s.date??"";
+const dateKey=value=>{if(!value)return"";const d=new Date(value);if(!Number.isNaN(d.getTime()))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value:""};
+const expected=s=>num(s.expectedAmount??s.totalAmount??s.amount??s.total??(num(s.quantity??s.qty)*num(s.sellingPrice??s.unitPrice??s.price)));
+const collected=s=>num(s.amountCollected??s.collected??s.paid??s.amountPaid);
+const shortage=s=>s.shortageCleared||s.balanceCleared?0:Math.max(0,expected(s)-collected(s));
+const excess=s=>s.excessCleared?0:Math.max(0,collected(s)-expected(s));
+const saleLocation=s=>clean(s.destinationId??s.locationId??s.destination??s.bar??s.salesPoint??"");
+const saleEmployee=s=>s.employeeName??s.staffName??s.staff??s.fullName??"Unknown";
+const saleProduct=s=>s.itemName??s.productName??s.product??s.drinkName??"Unknown";
+const saleQty=s=>num(s.quantity??s.qty??s.sold);
+const salePrice=s=>num(s.sellingPrice??s.unitPrice??s.price);
+const saleStatus=s=>shortage(s)>0?"SHORTAGE":excess(s)>0?"EXCESS":(s.shortageCleared||s.excessCleared||s.balanceCleared)?"CLEARED":"OK";
+function toast(title,message,type="info"){const el=document.createElement("div");el.className="toast "+(type==="success"?"success":type==="error"?"error":type==="warning"?"warning":"");el.innerHTML=`<div class="toast-title">${esc(title)}</div><div class="toast-message">${esc(message)}</div>`;$("toastContainer").appendChild(el);setTimeout(()=>el.remove(),4500)}
+function setText(id,value){if($(id))$(id).textContent=value}
+function showPage(id,button){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");$("sidebar").classList.remove("open");renderAll()}
+function openPage(id){const b=[...document.querySelectorAll(".nav-btn")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));showPage(id,b)}
+function toggleSidebar(){$("sidebar").classList.toggle("open")}
+window.showPage=showPage;window.openPage=openPage;window.toggleSidebar=toggleSidebar;
+function allSales(){return Object.entries(sales).map(([id,s])=>({id,...s}))}
+function getRecords(location="all"){return allSales().filter(s=>location==="all"||saleLocation(s)===location)}
+function summary(records){return records.reduce((a,s)=>{a.sales+=expected(s);a.paid+=collected(s);a.shortage+=shortage(s);a.excess+=excess(s);a.count++;return a},{sales:0,paid:0,shortage:0,excess:0,count:0})}
+function renderOverview(){const all=allSales(),s=summary(all),today=dateKey(new Date()),todays=all.filter(x=>dateKey(timeValue(x))===today),t=summary(todays),staff=Object.values(employees);setText("overallSales",money(s.sales));setText("overallPaid",money(s.paid));setText("overallShortage",money(s.shortage));setText("overallExcess",money(s.excess));setText("staffCount",staff.length);setText("activeCount",staff.filter(x=>clean(x.status||"active")==="active").length);setText("todayLabel",new Date().toLocaleDateString("en-NG",{dateStyle:"full"}));setText("todaySales",money(t.sales));setText("todayPaid",money(t.paid));setText("todayShortage",money(t.shortage));setText("todayExcess",money(t.excess));setText("todayTransactions",t.count)}
+function renderLocations(){const counts={};Object.values(employees).forEach(e=>counts[e.destinationId]=(counts[e.destinationId]||0)+1);$("locationTable").innerHTML=Object.entries(locations).map(([id,l])=>`<tr><td class="name-cell">${l.name}</td><td>${l.type}</td><td><span class="badge active">Available</span></td><td>${counts[id]||0}</td></tr>`).join("")}
+function renderStaff(){const q=clean($("staffSearch").value),loc=$("staffLocationFilter").value;const list=Object.entries(employees).filter(([id,e])=>(loc==="all"||e.destinationId===loc)&&(!q||clean(e.fullName+" "+e.username).includes(q)));let active=0;let html="";list.forEach(([id,e])=>{const on=clean(e.status||"active")==="active";if(on)active++;html+=`<tr><td class="name-cell">${esc(e.fullName||e.name)}</td><td>${esc(e.username)}</td><td>${esc(locationName(e.destinationId))}</td><td><span class="badge ${on?"active":"blocked"}">${on?"Active":"Blocked"}</span></td><td><button class="action-btn btn-blue" onclick="resetPassword('${id}')">Reset Password</button> <button class="action-btn btn-orange" onclick="toggleEmployee('${id}')">${on?"Block":"Activate"}</button> <button class="action-btn btn-red" onclick="deleteEmployee('${id}')">Delete</button></td></tr>`});$("staffTable").innerHTML=html||'<tr><td colspan="5" class="empty">No employees found.</td></tr>';setText("staffTotalCard",Object.keys(employees).length);setText("staffActiveCard",Object.values(employees).filter(e=>clean(e.status||"active")==="active").length);setText("staffBlockedCard",Object.values(employees).filter(e=>clean(e.status||"active")!=="active").length)}
+function row(s,includeLocation=false){const short=shortage(s),over=excess(s),dt=timeValue(s);return `<tr><td>${dt?new Date(dt).toLocaleString("en-NG"):"—"}</td><td>${esc(saleEmployee(s))}</td>${includeLocation?`<td>${esc(locationName(saleLocation(s)))}</td>`:""}<td class="name-cell">${esc(saleProduct(s))}</td><td>${money(salePrice(s))}</td><td>${saleQty(s)}</td><td class="money blue">${money(expected(s))}</td><td class="money green">${money(collected(s))}</td><td class="money red">${money(short)}</td><td class="money orange">${money(over)}</td><td><span class="badge ${short?"shortage":over?"excess":"ok"}">${saleStatus(s)}</span></td></tr>`}
+function renderLocationSales(id){const records=getRecords(id),s=summary(records);setText(id+"Sales",money(s.sales));setText(id+"Paid",money(s.paid));setText(id+"Shortage",money(s.shortage));setText(id+"Excess",money(s.excess));const date=$(id+"Date")?.value;const filtered=records.filter(x=>!date||dateKey(timeValue(x))===date);$(id+"Records").innerHTML=filtered.map(x=>row(x)).join("")||'<tr><td colspan="10" class="empty">No sales records found.</td></tr>'}
+function renderKitchen(){const records=getRecords("kitchen"),s=summary(records);["Sales","Paid","Shortage","Excess"].forEach((k,i)=>setText("kitchen"+k,money([s.sales,s.paid,s.shortage,s.excess][i])));$("kitchenRecords").innerHTML=records.map(x=>row(x)).join("")||'<tr><td colspan="9" class="empty">No Kitchen sales records found.</td></tr>'}
+function renderDaily(){const date=$("dailyDate").value||dateKey(new Date()),records=allSales().filter(x=>dateKey(timeValue(x))===date),s=summary(records);setText("dailySales",money(s.sales));setText("dailyPaid",money(s.paid));setText("dailyShortage",money(s.shortage));setText("dailyExcess",money(s.excess));setText("dailyTransactions",s.count);$("dailyLocationRows").innerHTML=Object.keys(locations).map(id=>{const v=summary(records.filter(x=>saleLocation(x)===id));return `<tr><td>${locationName(id)}</td><td>${money(v.sales)}</td><td>${money(v.paid)}</td><td>${money(v.shortage)}</td><td>${money(v.excess)}</td><td>${v.count}</td></tr>`}).join("")}
+function renderRecords(){const date=$("recordsDate").value,loc=$("recordsLocation").value,q=clean($("recordsSearch").value);let list=allSales().filter(x=>(!date||dateKey(timeValue(x))===date)&&(loc==="all"||saleLocation(x)===loc)&&(!q||clean(saleEmployee(x)+" "+saleProduct(x)).includes(q)));list.sort((a,b)=>new Date(timeValue(b))-new Date(timeValue(a)));setText("recordsCount",list.length+" records");$("allRecords").innerHTML=list.map(x=>row(x,true)).join("")||'<tr><td colspan="11" class="empty">No sales records found.</td></tr>'}
+function renderNotifications(){const list=allSales().filter(x=>shortage(x)>0||excess(x)>0);setText("notificationBadge",list.length);$("notificationRows").innerHTML=list.map(s=>`<tr><td><span class="badge ${shortage(s)?"shortage":"excess"}">${shortage(s)?"Shortage":"Excess"}</span></td><td>${esc(saleEmployee(s))}</td><td>${esc(locationName(saleLocation(s)))}</td><td>${esc(saleProduct(s))}</td><td>${money(shortage(s)||excess(s))}</td><td>${timeValue(s)?new Date(timeValue(s)).toLocaleString("en-NG"):"—"}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">No outstanding alerts.</td></tr>'}
+function renderAll(){renderOverview();renderLocations();renderStaff();["bar1","bar2","bar3","bar4"].forEach(renderLocationSales);renderKitchen();renderDaily();renderRecords();renderNotifications()}
+window.addStaff=async function(){const fullName=$("staffName").value.trim(),username=$("staffUsername").value.trim(),password=$("staffPassword").value, destinationId=$("staffLocation").value;if(!fullName||!username||!password){toast("Missing Information","Please complete all employee fields.","warning");return}if(Object.values(employees).some(e=>clean(e.username)===clean(username))){toast("Username Exists","Choose a different username.","warning");return}const id=push(ref(db,"users/employees")).key;const record={fullName,username,password,destinationId,destinationName:locationName(destinationId),role:"employee",status:"active",createdAt:new Date().toISOString()};try{await set(ref(db,"users/employees/"+id),record);$("staffName").value=$("staffUsername").value=$("staffPassword").value="";toast("Employee Created",fullName+" has been assigned to "+locationName(destinationId)+".","success");openPage("staff")}catch(e){console.error(e);toast("Save Failed",e.message||"Employee account could not be saved.","error")}};
+let passwordId=null;
+window.resetPassword=function(id){
+ const employee=employees[id];
+ if(!employee){toast("Employee Not Found","Refresh the staff list and try again.","error");return}
+ passwordId=id;
+ $("newUsername").value=employee.username||"";
+ $("newPassword").value="";
+ $("passwordModal").classList.add("show");
+};
+window.closePasswordModal=function(){$("passwordModal").classList.remove("show");passwordId=null};
+window.savePassword=async function(){
+ const username=$("newUsername").value.trim();
+ const password=$("newPassword").value;
+ if(!passwordId)return;
+ if(!username){toast("Invalid Username","Enter a username for this employee.","warning");return}
+ if(!password||password.length<6){toast("Invalid Password","The password must contain at least 6 characters.","warning");return}
+ const duplicate=Object.entries(employees).some(([id,employee])=>id!==passwordId&&clean(employee.username)===clean(username));
+ if(duplicate){toast("Username Already Used","Another employee already has this username. Choose a different username.","warning");return}
+ try{
+  await update(ref(db,"users/employees/"+passwordId),{username,password,passwordResetRequired:false,updatedAt:new Date().toISOString()});
+  toast("Login Details Updated","The employee must now use the new username and password.","success");
+  closePasswordModal();
+ }catch(e){console.error(e);toast("Update Failed",e.message||"The employee login details could not be updated.","error")}
+};
+window.toggleEmployee=async function(id){const e=employees[id];if(!e)return;const status=clean(e.status||"active")==="active"?"blocked":"active";try{await update(ref(db,"users/employees/"+id),{status,updatedAt:new Date().toISOString()});toast("Account Updated",e.fullName+" is now "+status+".","success")}catch(err){toast("Update Failed",err.message,"error")}};
+window.deleteEmployee=async function(id){const e=employees[id];if(!e)return;const name=e.fullName||e.name||e.username||"this employee";if(!confirm("Delete the employee account for "+name+"?\n\nThis removes the login account only. Existing sales and shift records will be kept."))return;try{await remove(ref(db,"users/employees/"+id));toast("Employee Deleted",name+" account has been deleted. Previous sales and shift records were preserved.","success")}catch(err){console.error(err);toast("Delete Failed",err.message||"The employee account could not be deleted.","error")}};
+window.clearDate=function(id){$(id).value="";renderAll()};
+$("staffSearch").addEventListener("input",renderStaff);$("staffLocationFilter").addEventListener("change",renderStaff);$("recordsDate").addEventListener("change",renderRecords);$("recordsLocation").addEventListener("change",renderRecords);$("recordsSearch").addEventListener("input",renderRecords);$("dailyDate").addEventListener("change",renderDaily);["bar1","bar2","bar3","bar4"].forEach(id=>$(id+"Date").addEventListener("change",()=>renderLocationSales(id)));
+onValue(ref(db,".info/connected"),s=>{connected=!!s.val();setText("connectionText",connected?"Database connected":"Database disconnected");setText("topStatus",connected?"Connected":"Disconnected")});
+onValue(ref(db,"users/employees"),s=>{employees=s.val()||{};renderAll()});
+onValue(ref(db,"distribution/sales"),s=>{sales=s.val()||{};renderAll()});
+renderAll();
+</script>
+</body>
+</html>
