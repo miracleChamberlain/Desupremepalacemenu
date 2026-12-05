@@ -3,13 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>De Supreme Palace</title>
- <meta  property="og:image" content="https://miraclechamberlain.github.io/Desupremepalacemenu/images/pix1.jpg" />
-<link rel="image_src" href="https://miraclechamberlain.github.io/Desupremepalacemenu/images/pix1.jpg" />
-
+<title>Mr. Supreme ChowTeen Restaurant</title>
+<meta property="og:image" content="https://www.desupremepalace.ng/images/pix2.jpg">
+<link rel="image_src" href="https://www.desupremepalace.ng/images/pix2.jpg">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+
+    <div class="container">
+
+        <div class="circle">
+            <i class="fas fa-hourglass-half hourglass"></i>
+        </div>
+
+        <h1 id="loadingText" style="margin-top:20px;">
+            Mr. Supreme ChowTeen Restaurant
+                    </h1>
+
+        <div class="loading">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+
+<section class="hero">
+
+    <div class="top-bar">
+        <div class="notification">
+            <i class="fas fa-bell"></i>
+        </div>
+    </div>
+
+    <div class="lo">
+        <img src="./images/pix2.jpg" alt="Logo">
+    </div>
+
+    <div class="menu-section">
+
+        <button class="menu-btn"
+        onclick="window.location.href='foodmenu.html'">
+        Food Menu
+        </button>
+
+        <button class="menu-btn"
+        onclick="window.location.href='drinkmenu.html'">
+        Drinks Menu
+        </button>
+
+        <button class="menu-btn"
+        onclick="window.location.href='feedback.html'">
+        Customer Feedback
+        </button>
+
+    </div>
+
+    <div class="footer-note">
+        <strong>Mr. Supreme ChowTeen Restaurant</strong>
+    </div>
+
+</section>
+
+</div>
 <style>
 
 *{
@@ -108,7 +174,7 @@ body{
     min-height:100vh;
     background:
     linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),
-    url('pix1.jpg');
+    url('./images/pix2.jpg');
     background-size:cover;
     background-position:center;
     padding:20px;
@@ -172,74 +238,6 @@ body{
 }
 
 </style>
-</head>
-<body>
-
-<!-- LOADING SCREEN -->
-<div id="loader">
-
-    <div class="container">
-
-        <div class="circle">
-            <i class="fas fa-hourglass-half hourglass"></i>
-        </div>
-
-        <h1 id="loadingText" style="margin-top:20px;">
-            De Supreme Palace
-        </h1>
-
-        <div class="loading">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- MAIN PAGE -->
-<div id="mainPage">
-
-<section class="hero">
-
-    <div class="top-bar">
-        <div class="notification">
-            <i class="fas fa-bell"></i>
-        </div>
-    </div>
-
-    <div class="lo">
-        <img src="pix1.jpg" alt="Logo">
-    </div>
-
-    <div class="menu-section">
-
-        <button class="menu-btn"
-        onclick="window.location.href='foodmenu.html'">
-        Food Menu
-        </button>
-
-        <button class="menu-btn"
-        onclick="window.location.href='drinkmenu.html'">
-        Drinks Menu
-        </button>
-
-        <button class="menu-btn"
-        onclick="window.location.href='feedback.html'">
-        Customer Feedback
-        </button>
-
-    </div>
-
-    <div class="footer-note">
-        <strong>De Supreme Palace Restaurant</strong>
-    </div>
-
-</section>
-
-</div>
-
 <script>
 
 // Loading text animation
@@ -248,7 +246,7 @@ let dots = 0;
 setInterval(() => {
     dots = (dots + 1) % 4;
     document.getElementById("loadingText").innerHTML =
-    "De Supreme Palace" + ".".repeat(dots);
+    "Mr. Supreme ChowTeen Restaurant" + ".".repeat(dots);
 }, 500);
 
 // Show main page after 4 seconds
