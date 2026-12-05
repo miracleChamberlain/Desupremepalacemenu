@@ -1,1062 +1,441 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>De Supreme Palace Restaurant</title><link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. ChowTeen Restaurant - Food Menu</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-body{
-background:#15171f;
-color:white;
-padding-bottom:120px;
-transition:.3s;
-}
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#15171f;color:white;padding-bottom:120px;transition:.3s}
+.container{padding:20px}
+.header{margin-bottom:20px}
+.header h2{font-size:26px}
+.toggle-card{background:#0d0f17;border-radius:25px;padding:20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.toggle-info{display:flex;align-items:center;gap:15px}
+.toggle-info i{font-size:45px;color:#FFC107}
+.toggle-info p{color:#4d8eff;font-size:14px}
+.toggle-info h3{font-size:25px}
+.switch{position:relative;display:inline-block;width:65px;height:35px}
+.switch input{display:none}
+.slider{position:absolute;inset:0;background:#8BC34A;border-radius:50px;cursor:pointer}
+.slider:before{content:"";position:absolute;height:27px;width:27px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.3s}
+.switch input:checked+.slider:before{transform:translateX(30px)}
+.categories{display:flex;overflow-x:auto;gap:14px;margin-bottom:25px;padding:5px 2px 12px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.category{background:#0d0f17;padding:12px 10px;border-radius:18px;min-width:112px;width:112px;text-align:center;cursor:pointer;border:2px solid transparent;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:9px}
+.category.active{border-color:#FFC107}
+.category img{width:78px;height:78px;border-radius:50%;object-fit:cover}
+.category span{font-size:13px;font-weight:bold;line-height:1.3;overflow-wrap:anywhere}
+.search-box{background:#0d0f17;padding:18px;border-radius:18px;display:flex;align-items:center;gap:10px;margin-bottom:25px}
+.search-box input{background:none;border:none;outline:none;width:100%;font-size:16px;color:white}
+.section-title{font-size:32px;margin-bottom:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.product-card{background:#0d0f17;padding:15px;border-radius:20px;position:relative;overflow:hidden}
+.product-card img{width:100%;height:180px;object-fit:cover;border-radius:15px}
+.price{position:absolute;top:15px;left:15px;background:white;color:black;padding:8px 12px;border-radius:15px;font-weight:bold;z-index:2}
+.tags{display:flex;gap:5px;margin-top:10px}
+.tags span{background:black;padding:5px 8px;border-radius:8px;font-size:12px}
+.product-card h3{margin:15px 0;font-size:20px}
+.product-description{color:#bbb;font-size:14px;line-height:1.5;margin:10px 0 15px}
+.add-btn{width:100%;padding:15px;border:none;border-radius:12px;background:#28a745;color:white;font-size:16px;cursor:pointer}
+.empty-message{color:#bbb;padding:20px 0;line-height:1.6}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#111;display:flex;justify-content:space-around;align-items:center;padding:12px 0;z-index:999}
+.nav-item{display:flex;flex-direction:column;align-items:center;font-size:13px;cursor:pointer}
+.nav-item i{font-size:22px;margin-bottom:5px}
+.cart-btn{background:black;width:70px;height:70px;border-radius:50%;display:flex;justify-content:center;align-items:center;margin-top:-25px;position:relative;cursor:pointer}
+.badge{position:absolute;top:0;right:0;background:red;color:white;width:25px;height:25px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-weight:bold;font-size:12px}
+.floating-phone,.floating-me{position:fixed;right:20px;bottom:160px;width:65px;height:65px;background:white;color:black;border-radius:20px;display:flex;justify-content:center;align-items:center;font-size:30px;z-index:999;text-decoration:none}
+.floating-me{bottom:70px;cursor:pointer}
+.menu-po{position:fixed;right:95px;bottom:70px;width:220px;background:white;border-radius:15px;overflow:hidden;display:none;z-index:1001}
+.menu-po a{display:block;padding:15px;text-decoration:none;color:black;font-weight:bold;border-bottom:1px solid #eee}
+.cart-modal,.review-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);justify-content:center;align-items:center;z-index:9999;padding:15px}
+.cart-content,.review-box{background:white;color:black;width:90%;max-width:500px;padding:20px;border-radius:20px;max-height:80vh;overflow:auto}
+.cart-item{padding:14px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px}
+.cart-item-details{flex:1;min-width:0}
+.cart-item-details strong{display:block;overflow-wrap:anywhere}
+.cart-item-details p{margin-top:5px;color:#444}
+.quantity-controls{display:flex;align-items:center;gap:9px;margin-top:10px}
+.quantity-controls button{width:34px;height:34px;border:0;border-radius:8px;background:#111;color:white;font-size:20px;cursor:pointer}
+.quantity-controls span{font-weight:bold;min-width:18px;text-align:center}
+.remove-btn{border:0;background:#dc3545;color:white;padding:6px 9px;border-radius:7px;margin-top:7px;cursor:pointer}
+.total{font-size:22px;font-weight:bold;margin-top:15px}
+.close-btn,.close-review-btn{margin-top:15px;width:100%;padding:12px;border:0;background:black;color:white;border-radius:10px;cursor:pointer}
+.whatsapp-btn,.call-btn{display:block;width:100%;padding:15px;margin-top:15px;color:white;text-decoration:none;text-align:center;border-radius:12px;font-weight:bold}
+.whatsapp-btn{background:#25D366}
+.call-btn{background:#007bff}
+.review-box h2{text-align:center;margin-bottom:20px}
+.review-item{padding:15px;margin-bottom:12px;background:#f8f8f8;border-radius:12px;border-left:5px solid #ffc107}
+.review-item p{margin:8px 0;line-height:1.5}
+.review-item small{color:#666;font-weight:bold}
+#databaseStatus{font-size:12px;color:#aaa;margin-bottom:15px}
+#addToast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);background:#fff;color:#111;padding:15px 22px;border-radius:12px;box-shadow:0 5px 25px #0005;z-index:20000;opacity:0;pointer-events:none;transition:.25s;text-align:center;width:max-content;max-width:90%}
+#addToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.light-mode{background:#fff;color:#000}
+.light-mode .toggle-card,.light-mode .search-box,.light-mode .category,.light-mode .product-card{background:#f5f5f5;color:#000}
+.light-mode .search-box input{color:#000}
+.light-mode .product-description{color:#555}
+.light-mode .bottom-nav{background:white;color:black;border-top:1px solid #ddd}
+@media(max-width:600px){.header h2{font-size:21px}.section-title{font-size:29px}.products{grid-template-columns:1fr}}
+</style>
+</head>
 
-.container{padding:20px;}
+<body>
+<div class="container">
+    <div class="header"><h2>Mr. ChowTeen Restaurant</h2></div>
 
-.header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:20px;
-}
+    <div class="toggle-card">
+        <div class="toggle-info">
+            <i class="fa-solid fa-sun"></i>
+            <div><p>Tap to Enable</p><h3>Light Mode</h3></div>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-.header h2{font-size:28px;font-weight:bold;}
+    <p id="databaseStatus">Connecting to food menu...</p>
+    <div class="categories" id="categories">Loading food categories...</div>
 
-.filter-btn{
-background:#f5f1e8;
-border:none;
-padding:12px 20px;
-border-radius:30px;
-font-weight:bold;
-cursor:pointer;
-}
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" placeholder="Search for food...">
+    </div>
 
-.toggle-card{
-background:#0d0f17;
-border-radius:25px;
-padding:20px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:25px;
-}
-
-.toggle-info{
-display:flex;
-align-items:center;
-gap:15px;
-}
-
-.toggle-info i{
-font-size:50px;
-color:#FFC107;
-}
-
-.toggle-info p{
-color:#4d8eff;
-font-size:14px;
-}
-
-.toggle-info h3{font-size:30px;}
-
-.switch{
-position:relative;
-display:inline-block;
-width:65px;
-height:35px;
-}
-
-.switch input{display:none;}
-
-.slider{
-position:absolute;
-top:0;
-left:0;
-right:0;
-bottom:0;
-background:#8BC34A;
-border-radius:50px;
-cursor:pointer;
-}
-
-.slider:before{
-content:"";
-position:absolute;
-height:27px;
-width:27px;
-left:4px;
-bottom:4px;
-background:white;
-border-radius:50%;
-transition:.3s;
-}
-
-input:checked + .slider:before{
-transform:translateX(30px);
-}
-
-.categories{
-display:flex;
-overflow-x:auto;
-gap:15px;
-margin-bottom:25px;
-}
-
-.categories::-webkit-scrollbar{display:none;}
-
-.category{
-background:#0d0f17;
-padding:12px;
-border-radius:20px;
-min-width:120px;
-text-align:center;
-cursor:pointer;
-border:2px solid transparent;
-flex-shrink:0;
-}
-
-.category.active{
-border-color:#FFC107;
-}
-
-.category img{
-width:80px;
-height:80px;
-border-radius:50%;
-object-fit:cover;
-margin-bottom:10px;
-}
-
-.category span{
-font-size:14px;
-font-weight:bold;
-}
-
-.search-box{
-background:#0d0f17;
-padding:18px;
-border-radius:18px;
-display:flex;
-align-items:center;
-gap:10px;
-margin-bottom:25px;
-}
-
-.search-box input{
-background:none;
-border:none;
-outline:none;
-width:100%;
-font-size:16px;
-color:white;
-}
-
-.section-title{
-font-size:40px;
-margin-bottom:20px;
-}
-
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
-
-.product-card{
-background:#0d0f17;
-padding:15px;
-border-radius:20px;
-position:relative;
-overflow:hidden;
-}
-
-.product-card img{
-width:100%;
-height:180px;
-object-fit:cover;
-border-radius:15px;
-}
-
-.price{
-position:absolute;
-top:15px;
-left:15px;
-background:white;
-color:black;
-padding:8px 12px;
-border-radius:15px;
-font-weight:bold;
-}
-
-.tags{
-display:flex;
-gap:5px;
-margin-top:10px;
-}
-
-.tags span{
-background:black;
-padding:4px 8px;
-border-radius:8px;
-font-size:12px;
-}
-
-.product-card h3{
-margin:15px 0;
-font-size:20px;
-}
-
-.product-description{
-color:#bbb;
-font-size:14px;
-line-height:1.5;
-margin-top:10px;
-}
-
-.add-btn{
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-background:#28a745;
-color:white;
-font-size:16px;
-cursor:pointer;
-}
-
-.add-btn:disabled{
-background:#777;
-cursor:not-allowed;
-}
-
-.cart-btn{
-background:black;
-width:70px;
-height:70px;
-border-radius:50%;
-display:flex;
-justify-content:center;
-align-items:center;
-margin-top:-25px;
-position:relative;
-cursor:pointer;
-}
-
-.badge{
-position:absolute;
-top:0;
-right:0;
-background:red;
-color:white;
-width:25px;
-height:25px;
-border-radius:50%;
-display:flex;
-justify-content:center;
-align-items:center;
-font-weight:bold;
-font-size:12px;
-}
-
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:#111;
-display:flex;
-justify-content:space-around;
-padding:12px 0;
-z-index:999;
-}
-
-.nav-item{
-display:flex;
-flex-direction:column;
-align-items:center;
-font-size:13px;
-cursor:pointer;
-}
-
-.nav-item i{
-font-size:22px;
-margin-bottom:5px;
-}
-
-.floating-phone,
-.floating-me{
-position:fixed;
-right:20px;
-bottom:160px;
-width:75px;
-height:75px;
-background:white;
-color:black;
-border-radius:20px;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:30px;
-box-shadow:0 5px 20px rgba(0,0,0,.3);
-z-index:999;
-text-decoration:none;
-}
-
-.floating-me{
-bottom:70px;
-cursor:pointer;
-}
-
-.menu-po{
-position:fixed;
-right:110px;
-bottom:70px;
-width:220px;
-background:white;
-border-radius:15px;
-overflow:hidden;
-display:none;
-box-shadow:0 5px 20px rgba(0,0,0,.3);
-z-index:1001;
-}
-
-.menu-po a{
-display:block;
-padding:15px;
-text-decoration:none;
-color:black;
-font-weight:bold;
-border-bottom:1px solid #eee;
-}
-
-.cart-modal,
-.review-modal{
-display:none;
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.8);
-justify-content:center;
-align-items:center;
-z-index:9999;
-}
-
-.cart-content,
-.review-box{
-background:white;
-color:black;
-width:90%;
-max-width:500px;
-padding:20px;
-border-radius:20px;
-max-height:80vh;
-overflow:auto;
-}
-
-.cart-item{
-padding:10px 0;
-border-bottom:1px solid #ddd;
-}
-
-.total{
-font-size:22px;
-font-weight:bold;
-margin-top:15px;
-}
-
-.close-btn,
-.close-review-btn{
-margin-top:20px;
-width:100%;
-padding:12px;
-border:none;
-background:black;
-color:white;
-border-radius:10px;
-cursor:pointer;
-}
-
-.whatsapp-btn,
-.call-btn{
-display:block;
-width:100%;
-padding:15px;
-margin-top:15px;
-color:white;
-text-decoration:none;
-text-align:center;
-border-radius:12px;
-font-weight:bold;
-}
-
-.whatsapp-btn{background:#25D366;}
-.call-btn{background:#007bff;}
-
-.review-box h2{
-text-align:center;
-margin-bottom:20px;
-}
-
-.review-item{
-padding:15px;
-margin-bottom:12px;
-background:#f8f8f8;
-border-radius:12px;
-border-left:5px solid #ffc107;
-}
-
-.stars{font-size:18px;margin-bottom:5px;}
-.review-item p{margin:8px 0;line-height:1.5;}
-.review-item small{color:#666;font-weight:bold;}
-
-.light-mode{
-background:#fff;
-color:#000;
-}
-
-.light-mode .toggle-card,
-.light-mode .search-box,
-.light-mode .category,
-.light-mode .product-card{
-background:#f5f5f5;
-color:#000;
-}
-
-.light-mode .search-box input{color:black;}
-
-.light-mode .bottom-nav{
-background:white;
-color:black;
-border-top:1px solid #ddd;
-}
-
-#databaseStatus{
-font-size:12px;
-color:#aaa;
-margin-bottom:15px;
-}
-
-@media(max-width:600px){
-.header h2{font-size:22px;}
-.section-title{font-size:30px;}
-.products{grid-template-columns:1fr;}
-}
-</style></head><body><div class="container"><div class="header">
-<h2>De Supreme Palace Restaurant</h2>
-</div><div class="toggle-card">
-<div class="toggle-info">
-<i class="fa-solid fa-sun"></i>
-<div>
-<p>Tap to Enable</p>
-<h3>Light Mode</h3>
+    <h1 class="section-title" id="sectionTitle">Food Menu</h1>
+    <div class="products" id="products">
+        <p class="empty-message">Loading food menu...</p>
+    </div>
 </div>
-</div><label class="switch">
-<input type="checkbox" id="themeToggle">
-<span class="slider"></span>
-</label>
-</div><p id="databaseStatus">Connecting to menu...</p><div class="categories" id="categories">
-<p>Loading food categories...</p>
-</div><div class="search-box">
-<i class="fa-solid fa-magnifying-glass"></i>
-<input
-type="text"
-id="searchInput"
-placeholder="Search for food..."
->
-</div><h1 class="section-title" id="sectionTitle">
-Food Menu
-</h1><div class="products" id="products">
-<p>Loading food menu...</p>
-</div></div><a href="https://wa.me/2347078574532"
-target="_blank"
-class="floating-phone">
-<i class="fa-brands fa-whatsapp"></i>
+
+<a href="https://wa.me/2347078574532" target="_blank" rel="noopener" class="floating-phone">
+    <i class="fa-brands fa-whatsapp"></i>
 </a>
 
-<div class="floating-me" onclick="toggleMenu()">
-<i class="fa-solid fa-bars"></i>
-</div><div class="menu-po" id="menuPo">
-<a href="foodmenu.html">🍽 Food Menu</a>
-<a href="drinkmenu.html">🥤 Drink Menu</a>
-<a href="feedback.html">⭐ Customer Feedback</a>
-</div><div class="bottom-nav"><div class="nav-item" id="darkButton">
-<i class="fa-solid fa-moon"></i>
-<span>Dark</span>
-</div><div class="cart-btn" onclick="showCart()">
-<i class="fa-solid fa-basket-shopping"></i>
-<div class="badge" id="cartCount">0</div>
-</div><div class="nav-item" id="reviewBtn">
-<i class="fa-solid fa-comment"></i>
-<span>Review</span>
-</div></div><div id="reviewModal" class="review-modal">
-<div class="review-box"><h2>⭐ Customer Reviews</h2><div class="review-item">
-<div class="stars">⭐⭐⭐⭐⭐</div>
-<p>Amazing food and excellent customer service.</p>
-<small>- John D.</small>
-</div><div class="review-item">
-<div class="stars">⭐⭐⭐⭐⭐</div>
-<p>The seafood platter was absolutely delicious.</p>
-<small>- Grace M.</small>
-</div><div class="review-item">
-<div class="stars">⭐⭐⭐⭐⭐</div>
-<p>Beautiful environment and quick delivery.</p>
-<small>- Michael A.</small>
-</div><div class="review-item">
-<div class="stars">⭐⭐⭐⭐</div>
-<p>Great taste and affordable prices.</p>
-<small>- Sarah K.</small>
-</div><div class="review-item">
-<div class="stars">⭐⭐⭐⭐⭐</div>
-<p>One of the best restaurants I've visited.</p>
-<small>- David O.</small>
-</div><button id="closeReview" class="close-review-btn">
-✖ Close Reviews
-</button></div>
-</div><div class="cart-modal" id="cartModal">
-<div class="cart-content"><h2>My Tray</h2><div id="cartItems"></div><div class="total">
-Total: ₦<span id="cartTotal">0</span>
-</div><a href="https://wa.me/2347078574532"
-target="_blank"
-class="whatsapp-btn"
-id="whatsappOrder">
-<i class="fa-brands fa-whatsapp"></i>
-Book Via WhatsApp
-</a>
+<div class="floating-me" id="floatingMenuButton"><i class="fa-solid fa-bars"></i></div>
 
-<a href="tel:+2348025083945" class="call-btn">
-<i class="fa-solid fa-phone"></i>
-Call Now
-</a><button class="close-btn" onclick="closeCart()">
-Close
-</button></div>
-</div><script type="module">
+<div class="menu-po" id="menuPo">
+    <a href="foodmenu.html">🍽 Food Menu</a>
+    <a href="drinkmenu.html">🥤 Drink Menu</a>
+    <a href="feedback.html">⭐ Customer Feedback</a>
+</div>
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<div class="bottom-nav">
+    <div class="nav-item" id="darkButton"><i class="fa-solid fa-moon"></i><span>Dark</span></div>
+    <div class="cart-btn" id="cartButton">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <div class="badge" id="cartCount">0</div>
+    </div>
+    <div class="nav-item" id="reviewBtn"><i class="fa-solid fa-comment"></i><span>Review</span></div>
+</div>
 
-import {
-getDatabase,
-ref,
-onValue
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+<div id="reviewModal" class="review-modal">
+    <div class="review-box">
+        <h2>⭐ Customer Reviews</h2>
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>Amazing food and excellent customer service.</p><small>- John D.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>The seafood platter was absolutely delicious.</p><small>- Grace M.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>Beautiful environment and quick delivery.</p><small>- Michael A.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐</div><p>Great taste and affordable prices.</p><small>- Sarah K.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>One of the best restaurants I've visited.</p><small>- David O.</small></div>
+        <button id="closeReview" class="close-review-btn">✖ Close Reviews</button>
+    </div>
+</div>
 
+<div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+        <h2>My Tray</h2>
+        <div id="cartItems"></div>
+        <div class="total">Total: ₦<span id="cartTotal">0</span></div>
+        <a class="whatsapp-btn" id="whatsappOrder" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Book Via WhatsApp
+        </a>
+        <a href="tel:+2348025083945" class="call-btn"><i class="fa-solid fa-phone"></i> Call Now</a>
+        <button class="close-btn" id="closeCartButton">Close</button>
+    </div>
+</div>
 
-// FIREBASE CONFIGURATION
+<div id="addToast" role="status" aria-live="polite">Item added to your tray!</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyCZgS9HGI-ri6rEiCWn5kqpEY7_TISMA1K",
-authDomain: "mircha-c8977.firebaseapp.com",
-databaseURL: "https://mircha-c8977-default-rtdb.firebaseio.com",
-projectId: "mircha-c8977",
-storageBucket: "mircha-c8977.firebasestorage.app",
-messagingSenderId: "893252868427",
-appId: "1:893252868427:web:10f400f45da7b936a0f0ce",
-measurementId: "G-LX5M9364S7"
+    apiKey:"AIzaSyCZgS9G9S9HGI-ri6rEiCWn5kqpEY7_TISMA1",
+    authDomain:"mircha-c8977.firebaseapp.com",
+    databaseURL:"https://mircha-c8977-default-rtdb.firebaseio.com",
+    projectId:"mircha-c8977",
+    storageBucket:"mircha-c8977.firebasestorage.app",
+    messagingSenderId:"893252868427",
+    appId:"1:893252868427:web:10f400f45da7b936a0f0ce",
+    measurementId:"G-LX5M9364S7"
 };
 
+const database=getDatabase(initializeApp(firebaseConfig));
+const CART_KEY="mrChowTeenSharedCart";
 
-// INITIALIZE FIREBASE
+let categories={},foodItems={},selectedCategory="all";
+let categoriesLoaded=false,foodLoaded=false;
+let cart=loadCart();
 
-const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString("en-NG");
 
-
-// APPLICATION DATA
-
-let categories = {};
-let foodItems = {};
-
-let selectedCategory = "all";
-let cart = [];
-
-
-// ELEMENTS
-
-const categoriesContainer =
-document.getElementById("categories");
-
-const productsContainer =
-document.getElementById("products");
-
-const searchInput =
-document.getElementById("searchInput");
-
-const sectionTitle =
-document.getElementById("sectionTitle");
-
-const databaseStatus =
-document.getElementById("databaseStatus");
-
-
-// CATEGORY LISTENER
-
-onValue(
-ref(database, "categories/food"),
-
-snapshot => {
-
-categories = snapshot.val() || {};
-
-renderCategories();
-renderProducts();
-
-databaseStatus.textContent =
-"Menu connected successfully";
-
-},
-
-error => {
-
-console.error("Category error:", error);
-
-databaseStatus.textContent =
-"Category connection failed: " + error.message;
-
+function loadCart(){
+    try{
+        const saved=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+        return Array.isArray(saved)?saved.filter(x=>x&&x.id&&x.name).map(x=>({
+            id:String(x.id),name:String(x.name),
+            price:Math.max(0,Number(x.price)||0),
+            quantity:Math.max(1,Math.floor(Number(x.quantity)||1)),
+            type:x.type==="drink"?"drink":"food"
+        })):[];
+    }catch(e){return []}
 }
-);
 
-
-// FOOD ITEM LISTENER
-
-onValue(
-ref(database, "menu/food"),
-
-snapshot => {
-
-foodItems = snapshot.val() || {};
-
-renderCategories();
-renderProducts();
-
-databaseStatus.textContent =
-"Menu connected successfully";
-
-},
-
-error => {
-
-console.error("Food menu error:", error);
-
-databaseStatus.textContent =
-"Food menu connection failed: " + error.message;
-
+function saveCart(){
+    localStorage.setItem(CART_KEY,JSON.stringify(cart));
+    updateBadge();
 }
-);
 
+function updateBadge(){
+    $("cartCount").textContent=cart.reduce((s,x)=>s+x.quantity,0);
+}
 
-// ===================================
-// DISPLAY CATEGORIES
-// IMPORTANT: CATEGORY PICTURES COME
-// ONLY FROM categories/food/{id}/imageUrl
-// ===================================
+function notifyAdded(name){
+    const toast=$("addToast");
+    toast.textContent=name+" added to your tray!";
+    toast.classList.add("show");
+    clearTimeout(window.toastTimer);
+    window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+function addToCart(id,name,price,type){
+    const existing=cart.find(x=>x.id===id);
+    if(existing){existing.quantity++;existing.price=price;}
+    else cart.push({id,name,price,quantity:1,type});
+    saveCart();
+    notifyAdded(name);
+}
+
+function getCategory(item){
+    const key=item.categoryId||item.category||"";
+    if(categories[key])return {id:key,data:categories[key]};
+    const found=Object.entries(categories).find(([id,c])=>
+        String(c.name||"").toLowerCase()===String(key).toLowerCase());
+    return found?{id:found[0],data:found[1]}:null;
+}
 
 function renderCategories(){
+    $("categories").innerHTML="";
+    const all=document.createElement("div");
+    all.className="category"+(selectedCategory==="all"?" active":"");
+    all.innerHTML='<img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500" alt="All food"><span>All Food</span>';
+    all.onclick=()=>{selectedCategory="all";renderCategories();renderProducts();};
+    $("categories").appendChild(all);
 
-categoriesContainer.innerHTML = "";
-
-const allButton = document.createElement("div");
-
-allButton.className =
-"category" + (selectedCategory === "all" ? " active" : "");
-
-const allImage = document.createElement("img");
-
-allImage.src =
-"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500";
-
-const allName = document.createElement("span");
-
-allName.textContent = "All Food";
-
-allButton.append(allImage, allName);
-
-allButton.onclick = () => {
-
-selectedCategory = "all";
-
-renderCategories();
-renderProducts();
-
-};
-
-categoriesContainer.appendChild(allButton);
-
-
-// LOAD EACH CATEGORY'S OWN PICTURE
-
-Object.entries(categories).forEach(([id, category]) => {
-
-if(category.status === "inactive") return;
-
-const box = document.createElement("div");
-
-box.className =
-"category" +
-(selectedCategory === id ? " active" : "");
-
-const image = document.createElement("img");
-
-// This is the important correction.
-// Do not get the image from a food item.
-
-image.src = category.imageUrl ||
-"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500";
-
-image.alt = category.name || "Food category";
-
-image.onerror = () => {
-
-image.src =
-"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500";
-
-};
-
-const name = document.createElement("span");
-
-name.textContent = category.name || "Category";
-
-box.append(image, name);
-
-box.onclick = () => {
-
-selectedCategory = id;
-
-renderCategories();
-renderProducts();
-
-};
-
-categoriesContainer.appendChild(box);
-
-});
-
+    Object.entries(categories).forEach(([id,c])=>{
+        if(!c||c.status==="inactive")return;
+        const box=document.createElement("div");
+        box.className="category"+(selectedCategory===id?" active":"");
+        const img=document.createElement("img");
+        img.src=c.imageUrl||"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500";
+        img.alt=c.name||"Food category";
+        img.onerror=()=>{img.onerror=null;img.src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500";};
+        const name=document.createElement("span");
+        name.textContent=c.name||"Food Category";
+        box.append(img,name);
+        box.onclick=()=>{selectedCategory=id;renderCategories();renderProducts();};
+        $("categories").appendChild(box);
+    });
 }
-
-
-// ===================================
-// DISPLAY FOOD ITEMS
-// FOOD ITEM PICTURES COME ONLY FROM
-// menu/food/{id}/imageUrl
-// ===================================
 
 function renderProducts(){
+    $("products").innerHTML="";
+    if(!categoriesLoaded||!foodLoaded)return;
+    const search=$("searchInput").value.trim().toLowerCase();
 
-productsContainer.innerHTML = "";
+    const items=Object.entries(foodItems).filter(([id,item])=>{
+        if(!item||item.status==="unavailable")return false;
+        const cat=getCategory(item);
+        if(!cat||cat.data.status==="inactive")return false;
+        const categoryMatch=selectedCategory==="all"||cat.id===selectedCategory;
+        const text=[item.name,item.description,item.categoryName,cat.data.name].join(" ").toLowerCase();
+        return categoryMatch&&text.includes(search);
+    });
 
-const search =
-searchInput.value.trim().toLowerCase();
+    $("sectionTitle").textContent=selectedCategory==="all"?"Food Menu":categories[selectedCategory]?.name||"Food Menu";
 
-let items = Object.entries(foodItems);
+    if(!items.length){
+        $("products").innerHTML='<p class="empty-message">No available food items found in this category.</p>';
+        return;
+    }
 
-items = items.filter(([id, item]) => {
+    items.forEach(([id,item])=>{
+        const price=Math.max(0,Number(item.price)||0);
+        const card=document.createElement("div");
+        card.className="product-card";
 
-const categoryId =
-item.categoryId || item.category;
+        const priceTag=document.createElement("div");
+        priceTag.className="price";
+        priceTag.textContent="₦"+money(price);
+        card.appendChild(priceTag);
 
-const categoryExists = categories[categoryId];
+        if(item.imageUrl){
+            const img=document.createElement("img");
+            img.src=item.imageUrl;img.alt=item.name||"Food item";
+            img.loading="lazy";img.onerror=()=>img.style.display="none";
+            card.appendChild(img);
+        }
 
-const categoryMatches =
-selectedCategory === "all" ||
-categoryId === selectedCategory;
+        const tags=document.createElement("div");
+        tags.className="tags";
+        const tag=document.createElement("span");
+        tag.textContent=getCategory(item)?.data.name||item.categoryName||"";
+        tags.appendChild(tag);card.appendChild(tags);
 
-const searchMatches =
-(item.name || "").toLowerCase().includes(search) ||
-(item.description || "").toLowerCase().includes(search) ||
-(item.categoryName || "").toLowerCase().includes(search);
+        const title=document.createElement("h3");
+        title.textContent=item.name||"Food Item";card.appendChild(title);
 
-return categoryMatches &&
-searchMatches &&
-categoryExists &&
-item.status !== "unavailable";
+        if(item.description){
+            const desc=document.createElement("p");
+            desc.className="product-description";
+            desc.textContent=item.description;card.appendChild(desc);
+        }
 
-});
-
-
-sectionTitle.textContent =
-selectedCategory === "all"
-? "Food Menu"
-: categories[selectedCategory]?.name || "Food Menu";
-
-
-if(items.length === 0){
-
-productsContainer.textContent =
-"No available food items found.";
-
-return;
-
+        const button=document.createElement("button");
+        button.className="add-btn";button.textContent="Add To Cart";
+        button.onclick=()=>addToCart("food_"+id,item.name||"Food Item",price,"food");
+        card.appendChild(button);
+        $("products").appendChild(card);
+    });
 }
 
+function showCart(){
+    cart=loadCart();
+    $("cartItems").innerHTML="";
+    let total=0;
 
-items.forEach(([id, item]) => {
+    if(!cart.length)$("cartItems").innerHTML='<p style="padding:20px 0;color:#555">Your tray is empty.</p>';
 
-const card = document.createElement("div");
+    cart.forEach(item=>{
+        const subtotal=item.price*item.quantity;
+        total+=subtotal;
 
-card.className = "product-card";
+        const box=document.createElement("div");
+        box.className="cart-item";
 
-const price = document.createElement("div");
+        const details=document.createElement("div");
+        details.className="cart-item-details";
 
-price.className = "price";
+        const name=document.createElement("strong");
+        name.textContent=(item.type==="drink"?"🥤 ":"🍽 ")+item.name;
 
-price.textContent =
-"₦" + Number(item.price || 0).toLocaleString("en-NG");
+        const price=document.createElement("p");
+        price.textContent="₦"+money(item.price)+" each";
 
-card.appendChild(price);
+        const sub=document.createElement("p");
+        sub.textContent="Subtotal: ₦"+money(subtotal);
+        sub.style.fontWeight="bold";
 
+        const controls=document.createElement("div");
+        controls.className="quantity-controls";
 
-// DISPLAY THE INDIVIDUAL FOOD PICTURE
+        const minus=document.createElement("button");
+        minus.textContent="−";minus.setAttribute("aria-label","Reduce quantity");
+        minus.onclick=()=>changeQuantity(item.id,-1);
 
-if(item.imageUrl){
+        const qty=document.createElement("span");
+        qty.textContent=item.quantity;
 
-const image = document.createElement("img");
+        const plus=document.createElement("button");
+        plus.textContent="+";plus.setAttribute("aria-label","Increase quantity");
+        plus.onclick=()=>changeQuantity(item.id,1);
 
-image.src = item.imageUrl;
+        controls.append(minus,qty,plus);
 
-image.alt = item.name || "Food item";
+        const remove=document.createElement("button");
+        remove.className="remove-btn";remove.textContent="Remove";
+        remove.onclick=()=>removeItem(item.id);
 
-image.onerror = () => {
+        details.append(name,price,sub,controls,remove);
+        box.appendChild(details);
+        $("cartItems").appendChild(box);
+    });
 
-image.style.display = "none";
+    $("cartTotal").textContent=money(total);
+    const lines=cart.map(x=>
+        (x.type==="drink"?"Drink: ":"Food: ")+x.name+
+        "\nQuantity: "+x.quantity+
+        "\nPrice each: ₦"+money(x.price)+
+        "\nSubtotal: ₦"+money(x.price*x.quantity)
+    );
 
+    const count=cart.reduce((s,x)=>s+x.quantity,0);
+    const message="Hello, I want to place an order:\n\n"+
+        (lines.join("\n\n")||"My tray is empty.")+
+        "\n\nTotal items: "+count+"\nTotal: ₦"+money(total);
+
+    $("whatsappOrder").href="https://wa.me/2347078574532?text="+encodeURIComponent(message);
+    $("cartModal").style.display="flex";
+}
+
+function changeQuantity(id,amount){
+    const item=cart.find(x=>x.id===id);
+    if(!item)return;
+    item.quantity+=amount;
+    if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+    saveCart();showCart();
+}
+
+function removeItem(id){
+    cart=cart.filter(x=>x.id!==id);
+    saveCart();showCart();
+}
+
+onValue(ref(database,"categories/food"),snap=>{
+    categories=snap.val()||{};
+    categoriesLoaded=true;renderCategories();renderProducts();
+    $("databaseStatus").textContent="Food menu connected successfully.";
+},err=>{
+    $("databaseStatus").textContent="Could not load food categories: "+err.message;
+});
+
+onValue(ref(database,"menu/food"),snap=>{
+    foodItems=snap.val()||{};
+    foodLoaded=true;renderCategories();renderProducts();
+},err=>{
+    $("databaseStatus").textContent="Could not load food menu: "+err.message;
+    $("products").innerHTML='<p class="empty-message">Unable to load food items.</p>';
+});
+
+$("searchInput").addEventListener("input",renderProducts);
+$("cartButton").onclick=showCart;
+$("closeCartButton").onclick=()=>$("cartModal").style.display="none";
+$("themeToggle").onchange=e=>document.body.classList.toggle("light-mode",e.target.checked);
+$("darkButton").onclick=()=>{document.body.classList.remove("light-mode");$("themeToggle").checked=false;};
+
+$("floatingMenuButton").onclick=e=>{
+    e.stopPropagation();
+    $("menuPo").style.display=$("menuPo").style.display==="block"?"none":"block";
 };
-
-card.appendChild(image);
-
-}
-
-
-const categoryId =
-item.categoryId || item.category;
-
-const categoryTag = document.createElement("div");
-
-categoryTag.className = "tags";
-
-const tag = document.createElement("span");
-
-tag.textContent =
-categories[categoryId]?.name || item.categoryName || "";
-
-categoryTag.appendChild(tag);
-
-card.appendChild(categoryTag);
-
-
-const name = document.createElement("h3");
-
-name.textContent = item.name || "";
-
-card.appendChild(name);
-
-
-if(item.description){
-
-const description = document.createElement("p");
-
-description.className = "product-description";
-
-description.textContent = item.description;
-
-card.appendChild(description);
-
-}
-
-
-const button = document.createElement("button");
-
-button.className = "add-btn";
-
-button.textContent = "Add To Cart";
-
-button.onclick = () => {
-
-addToCart(
-id,
-item.name,
-Number(item.price || 0)
-);
-
-};
-
-card.appendChild(button);
-
-productsContainer.appendChild(card);
-
+document.addEventListener("click",e=>{
+    if(!$("menuPo").contains(e.target)&&!$("floatingMenuButton").contains(e.target))$("menuPo").style.display="none";
 });
 
-}
+$("reviewBtn").onclick=()=>$("reviewModal").style.display="flex";
+$("closeReview").onclick=()=>$("reviewModal").style.display="none";
 
-
-// SEARCH
-
-searchInput.addEventListener("input", renderProducts);
-
-
-// ===================================
-// CART
-// ===================================
-
-function addToCart(id, name, price){
-
-cart.push({
-id,
-name,
-price
+window.addEventListener("storage",e=>{
+    if(e.key===CART_KEY){
+        cart=loadCart();updateBadge();
+        if($("cartModal").style.display==="flex")showCart();
+    }
 });
 
-document.getElementById("cartCount").textContent =
-cart.length;
-
-alert(name + " added to cart");
-
-}
-
-
-window.showCart = function(){
-
-const cartItems =
-document.getElementById("cartItems");
-
-cartItems.innerHTML = "";
-
-let total = 0;
-
-cart.forEach(item => {
-
-total += item.price;
-
-const box = document.createElement("div");
-
-box.className = "cart-item";
-
-const name = document.createElement("strong");
-
-name.textContent = item.name;
-
-const price = document.createElement("p");
-
-price.textContent =
-"₦" + item.price.toLocaleString("en-NG");
-
-box.append(name, price);
-
-cartItems.appendChild(box);
-
-});
-
-
-document.getElementById("cartTotal").textContent =
-total.toLocaleString("en-NG");
-
-
-const orderText =
-cart.map(item =>
-item.name + " - ₦" + item.price.toLocaleString("en-NG")
-).join("\n") +
-"\n\nTotal: ₦" + total.toLocaleString("en-NG");
-
-
-document.getElementById("whatsappOrder").href =
-"https://wa.me/2347078574532?text=" +
-encodeURIComponent("Hello, I want to place an order:\n\n" + orderText);
-
-
-document.getElementById("cartModal").style.display =
-"flex";
-
-};
-
-
-window.closeCart = function(){
-
-document.getElementById("cartModal").style.display =
-"none";
-
-};
-
-
-// LIGHT MODE
-
-document.getElementById("themeToggle")
-.addEventListener("change", event => {
-
-document.body.classList.toggle(
-"light-mode",
-event.target.checked
-);
-
-});
-
-
-document.getElementById("darkButton")
-.addEventListener("click", () => {
-
-document.body.classList.remove("light-mode");
-
-document.getElementById("themeToggle").checked = false;
-
-});
-
-
-// FLOATING MENU
-
-window.toggleMenu = function(){
-
-const menu = document.getElementById("menuPo");
-
-menu.style.display =
-menu.style.display === "block"
-? "none"
-: "block";
-
-};
-
-
-document.addEventListener("click", event => {
-
-const menu = document.getElementById("menuPo");
-
-const button = document.querySelector(".floating-me");
-
-if(
-!menu.contains(event.target) &&
-!button.contains(event.target)
-){
-
-menu.style.display = "none";
-
-}
-
-});
-
-
-// CUSTOMER REVIEWS
-
-document.getElementById("reviewBtn")
-.addEventListener("click", () => {
-
-document.getElementById("reviewModal")
-.style.display = "flex";
-
-});
-
-
-document.getElementById("closeReview")
-.addEventListener("click", () => {
-
-document.getElementById("reviewModal")
-.style.display = "none";
-
-});
-
-</script></body>
+updateBadge();
+</script>
+</body>
 </html>

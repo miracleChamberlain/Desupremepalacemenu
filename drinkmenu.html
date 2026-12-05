@@ -3,521 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>De Supreme Palace Drinks</title>
-
+<title>Mr. ChowTeen Restaurant Drinks</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #15171f;
-    color: white;
-    padding-bottom: 120px;
-    transition: .3s;
-}
-
-.container {
-    padding: 20px;
-}
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.header h2 {
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.toggle-card {
-    background: #0d0f17;
-    border-radius: 25px;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.toggle-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.toggle-info i {
-    font-size: 50px;
-    color: #FFC107;
-}
-
-.toggle-info p {
-    color: #4d8eff;
-    font-size: 14px;
-}
-
-.toggle-info h3 {
-    font-size: 30px;
-}
-
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 65px;
-    height: 35px;
-}
-
-.switch input {
-    display: none;
-}
-
-.slider {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #8BC34A;
-    border-radius: 50px;
-    cursor: pointer;
-}
-
-.slider:before {
-    content: "";
-    position: absolute;
-    height: 27px;
-    width: 27px;
-    left: 4px;
-    bottom: 4px;
-    background: white;
-    border-radius: 50%;
-    transition: .3s;
-}
-
-input:checked + .slider:before {
-    transform: translateX(30px);
-}
-
-.categories {
-    display: flex;
-    overflow-x: auto;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.categories::-webkit-scrollbar {
-    display: none;
-}
-
-.category {
-    background: #0d0f17;
-    padding: 12px;
-    border-radius: 20px;
-    min-width: 120px;
-    text-align: center;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.category img {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 10px;
-}
-
-.category span {
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.category.active {
-    border: 2px solid #FFC107;
-}
-
-.search-box {
-    background: #0d0f17;
-    padding: 18px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 25px;
-}
-
-.search-box input {
-    background: none;
-    border: none;
-    outline: none;
-    width: 100%;
-    font-size: 16px;
-    color: white;
-}
-
-.section-title {
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-}
-
-.product-card {
-    background: #0d0f17;
-    padding: 15px;
-    border-radius: 20px;
-    position: relative;
-    overflow: hidden;
-}
-
-.product-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-.price {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: white;
-    color: black;
-    padding: 8px 12px;
-    border-radius: 15px;
-    font-weight: bold;
-    z-index: 1;
-}
-
-.tags {
-    display: flex;
-    gap: 5px;
-    margin-top: 10px;
-}
-
-.tags span {
-    background: black;
-    padding: 4px 8px;
-    border-radius: 8px;
-    font-size: 12px;
-}
-
-.product-card h3 {
-    margin: 15px 0;
-    font-size: 20px;
-}
-
-.product-card p {
-    line-height: 1.5;
-}
-
-.add-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 12px;
-    background: #28a745;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.cart-btn {
-    background: black;
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: -25px;
-    position: relative;
-    cursor: pointer;
-}
-
-.badge {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: red;
-    color: white;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    font-size: 12px;
-}
-
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #111;
-    display: flex;
-    justify-content: space-around;
-    padding: 12px 0;
-    z-index: 999;
-}
-
-.nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.nav-item i {
-    font-size: 22px;
-    margin-bottom: 5px;
-}
-
-.floating-phone,
-.floating-me {
-    position: fixed;
-    right: 20px;
-    bottom: 70px;
-    width: 75px;
-    height: 75px;
-    background: white;
-    color: black;
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.3);
-    z-index: 1000;
-    cursor: pointer;
-}
-
-.floating-phone {
-    bottom: 160px;
-}
-
-.menu-po {
-    position: fixed;
-    right: 110px;
-    bottom: 70px;
-    width: 220px;
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    display: none;
-    box-shadow: 0 5px 20px rgba(0,0,0,.3);
-    z-index: 1001;
-}
-
-.menu-po a {
-    display: block;
-    padding: 15px;
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    border-bottom: 1px solid #eee;
-}
-
-.menu-po a:hover {
-    background: #f5f5f5;
-}
-
-.cart-modal,
-.review-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,.8);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-}
-
-.cart-content,
-.review-box {
-    background: white;
-    color: black;
-    width: 90%;
-    max-width: 500px;
-    max-height: 80vh;
-    overflow-y: auto;
-    padding: 25px;
-    border-radius: 20px;
-}
-
-.cart-item {
-    padding: 10px 0;
-    border-bottom: 1px solid #ddd;
-}
-
-.total {
-    font-size: 22px;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-.close-btn,
-.close-review-btn {
-    width: 100%;
-    padding: 15px;
-    margin-top: 15px;
-    border: none;
-    background: black;
-    color: white;
-    border-radius: 12px;
-    cursor: pointer;
-}
-
-.whatsapp-btn,
-.call-btn {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    margin-top: 15px;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 16px;
-}
-
-.whatsapp-btn {
-    background: #25D366;
-}
-
-.call-btn {
-    background: #007bff;
-}
-
-.review-box h2 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.review-item {
-    padding: 15px;
-    margin-bottom: 12px;
-    background: #f8f8f8;
-    border-radius: 12px;
-    border-left: 5px solid #ffc107;
-}
-
-.stars {
-    font-size: 18px;
-    margin-bottom: 5px;
-}
-
-.review-item p {
-    margin: 8px 0;
-    line-height: 1.5;
-}
-
-.review-item small {
-    color: #666;
-    font-weight: bold;
-}
-
-.light-mode {
-    background: #ffffff;
-    color: #000000;
-}
-
-.light-mode .product-card,
-.light-mode .category,
-.light-mode .search-box,
-.light-mode .toggle-card {
-    background: #f5f5f5;
-    color: #000;
-}
-
-.light-mode .search-box input {
-    color: black;
-}
-
-.light-mode .bottom-nav {
-    background: white;
-    color: black;
-    border-top: 1px solid #ddd;
-}
-
-.loading-message {
-    padding: 15px;
-    font-size: 15px;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#15171f;color:white;padding-bottom:120px;transition:.3s}
+.container{padding:20px}
+.header{margin-bottom:20px}
+.header h2{font-size:26px}
+.toggle-card{background:#0d0f17;border-radius:25px;padding:20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.toggle-info{display:flex;align-items:center;gap:15px}
+.toggle-info i{font-size:45px;color:#FFC107}
+.toggle-info p{color:#4d8eff;font-size:14px}
+.toggle-info h3{font-size:25px}
+.switch{position:relative;display:inline-block;width:65px;height:35px}
+.switch input{display:none}
+.slider{position:absolute;inset:0;background:#8BC34A;border-radius:50px;cursor:pointer}
+.slider:before{content:"";position:absolute;height:27px;width:27px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.3s}
+.switch input:checked+.slider:before{transform:translateX(30px)}
+.categories{display:flex;overflow-x:auto;gap:14px;margin-bottom:25px;padding:5px 2px 12px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.category{background:#0d0f17;padding:12px 10px;border-radius:18px;min-width:112px;width:112px;text-align:center;cursor:pointer;border:2px solid transparent;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:9px}
+.category.active{border-color:#FFC107}
+.category img{width:78px;height:78px;border-radius:50%;object-fit:cover}
+.category span{font-size:13px;font-weight:bold;line-height:1.3;overflow-wrap:anywhere}
+.search-box{background:#0d0f17;padding:18px;border-radius:18px;display:flex;align-items:center;gap:10px;margin-bottom:25px}
+.search-box input{background:none;border:none;outline:none;width:100%;font-size:16px;color:white}
+.section-title{font-size:32px;margin-bottom:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.product-card{background:#0d0f17;padding:15px;border-radius:20px;position:relative;overflow:hidden}
+.product-card img{width:100%;height:180px;object-fit:cover;border-radius:15px}
+.price{position:absolute;top:15px;left:15px;background:white;color:black;padding:8px 12px;border-radius:15px;font-weight:bold;z-index:2}
+.tags{display:flex;gap:5px;margin-top:10px}
+.tags span{background:black;padding:5px 8px;border-radius:8px;font-size:12px}
+.product-card h3{margin:15px 0;font-size:20px}
+.product-description{color:#bbb;font-size:14px;line-height:1.5;margin:10px 0 15px}
+.add-btn{width:100%;padding:15px;border:none;border-radius:12px;background:#28a745;color:white;font-size:16px;cursor:pointer}
+.empty-message{color:#bbb;padding:20px 0;line-height:1.6}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#111;display:flex;justify-content:space-around;align-items:center;padding:12px 0;z-index:999}
+.nav-item{display:flex;flex-direction:column;align-items:center;font-size:13px;cursor:pointer}
+.nav-item i{font-size:22px;margin-bottom:5px}
+.cart-btn{background:black;width:70px;height:70px;border-radius:50%;display:flex;justify-content:center;align-items:center;margin-top:-25px;position:relative;cursor:pointer}
+.badge{position:absolute;top:0;right:0;background:red;color:white;width:25px;height:25px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-weight:bold;font-size:12px}
+.floating-phone,.floating-me{position:fixed;right:20px;bottom:160px;width:65px;height:65px;background:white;color:black;border-radius:20px;display:flex;justify-content:center;align-items:center;font-size:30px;z-index:999;text-decoration:none}
+.floating-me{bottom:70px;cursor:pointer}
+.menu-po{position:fixed;right:95px;bottom:70px;width:220px;background:white;border-radius:15px;overflow:hidden;display:none;z-index:1001}
+.menu-po a{display:block;padding:15px;text-decoration:none;color:black;font-weight:bold;border-bottom:1px solid #eee}
+.cart-modal,.review-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);justify-content:center;align-items:center;z-index:9999;padding:15px}
+.cart-content,.review-box{background:white;color:black;width:90%;max-width:500px;padding:20px;border-radius:20px;max-height:80vh;overflow:auto}
+.cart-item{padding:14px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px}
+.cart-item-details{flex:1;min-width:0}
+.cart-item-details strong{display:block;overflow-wrap:anywhere}
+.cart-item-details p{margin-top:5px;color:#444}
+.quantity-controls{display:flex;align-items:center;gap:9px;margin-top:10px}
+.quantity-controls button{width:34px;height:34px;border:0;border-radius:8px;background:#111;color:white;font-size:20px;cursor:pointer}
+.quantity-controls span{font-weight:bold;min-width:18px;text-align:center}
+.remove-btn{border:0;background:#dc3545;color:white;padding:6px 9px;border-radius:7px;margin-top:7px;cursor:pointer}
+.total{font-size:22px;font-weight:bold;margin-top:15px}
+.close-btn,.close-review-btn{margin-top:15px;width:100%;padding:12px;border:0;background:black;color:white;border-radius:10px;cursor:pointer}
+.whatsapp-btn,.call-btn{display:block;width:100%;padding:15px;margin-top:15px;color:white;text-decoration:none;text-align:center;border-radius:12px;font-weight:bold}
+.whatsapp-btn{background:#25D366}
+.call-btn{background:#007bff}
+.review-box h2{text-align:center;margin-bottom:20px}
+.review-item{padding:15px;margin-bottom:12px;background:#f8f8f8;border-radius:12px;border-left:5px solid #ffc107}
+.review-item p{margin:8px 0;line-height:1.5}
+.review-item small{color:#666;font-weight:bold}
+#databaseStatus{font-size:12px;color:#aaa;margin-bottom:15px}
+#addToast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);background:#fff;color:#111;padding:15px 22px;border-radius:12px;box-shadow:0 5px 25px #0005;z-index:20000;opacity:0;pointer-events:none;transition:.25s;text-align:center;width:max-content;max-width:90%}
+#addToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.light-mode{background:#fff;color:#000}
+.light-mode .toggle-card,.light-mode .search-box,.light-mode .category,.light-mode .product-card{background:#f5f5f5;color:#000}
+.light-mode .search-box input{color:#000}
+.light-mode .product-description{color:#555}
+.light-mode .bottom-nav{background:white;color:black;border-top:1px solid #ddd}
+@media(max-width:600px){.header h2{font-size:21px}.section-title{font-size:29px}.products{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-
 <div class="container">
-
-    <div class="header">
-        <h2>De Supreme Palace Drinks</h2>
-    </div>
+    <div class="header"><h2>Mr. ChowTeen Restaurant Drinks</h2></div>
 
     <div class="toggle-card">
         <div class="toggle-info">
             <i class="fa-solid fa-sun"></i>
-            <div>
-                <p>Tap to Enable</p>
-                <h3>Light Mode</h3>
-            </div>
+            <div><p>Tap to Enable</p><h3>Light Mode</h3></div>
         </div>
-
         <label class="switch">
             <input type="checkbox" id="themeToggle">
             <span class="slider"></span>
         </label>
     </div>
 
-    <div class="categories" id="drinkCategories">
-        <p class="loading-message">Loading drink categories...</p>
-    </div>
+    <p id="databaseStatus">Connecting to drink menu...</p>
+    <div class="categories" id="drinkCategories">Loading drink categories...</div>
 
     <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="drinkSearch" placeholder="Search drinks...">
+        <input id="drinkSearch" placeholder="Search drinks...">
     </div>
 
-    <h1 class="section-title" id="drinkSectionTitle">
-        All Drinks
-    </h1>
-
+    <h1 class="section-title" id="drinkSectionTitle">All Drinks</h1>
     <div class="products" id="drinkProducts">
-        <p class="loading-message">Loading drinks...</p>
+        <p class="empty-message">Loading drinks...</p>
     </div>
-
 </div>
 
-<!-- WhatsApp -->
-<a href="https://wa.me/2347078574532" target="_blank" class="floating-phone">
+<a href="https://wa.me/2347078574532" target="_blank" rel="noopener" class="floating-phone">
     <i class="fa-brands fa-whatsapp"></i>
 </a>
 
-<!-- Floating Menu -->
-<div class="floating-me" id="menuButton">
-    <i class="fa-solid fa-bars"></i>
-</div>
+<div class="floating-me" id="menuButton"><i class="fa-solid fa-bars"></i></div>
 
 <div class="menu-po" id="menuPo">
     <a href="foodmenu.html">🍽 Food Menu</a>
@@ -525,625 +122,307 @@ input:checked + .slider:before {
     <a href="feedback.html">⭐ Customer Feedback</a>
 </div>
 
-<!-- Bottom Navigation -->
 <div class="bottom-nav">
-
-    <div class="nav-item" id="darkModeButton">
-        <i class="fa-solid fa-moon"></i>
-        <span>Dark</span>
-    </div>
-
-    <div class="cart-btn" onclick="showCart()">
+    <div class="nav-item" id="darkModeButton"><i class="fa-solid fa-moon"></i><span>Dark</span></div>
+    <div class="cart-btn" id="cartButton">
         <i class="fa-solid fa-basket-shopping"></i>
         <div class="badge" id="cartCount">0</div>
     </div>
-
-    <div class="nav-item" id="reviewBtn">
-        <i class="fa-solid fa-comment"></i>
-        <span>Review</span>
-    </div>
-
+    <div class="nav-item" id="reviewBtn"><i class="fa-solid fa-comment"></i><span>Review</span></div>
 </div>
 
-<!-- Reviews -->
 <div id="reviewModal" class="review-modal">
-
     <div class="review-box">
-
         <h2>⭐ Customer Reviews</h2>
-
-        <div class="review-item">
-            <div class="stars">⭐⭐⭐⭐⭐</div>
-            <p>Amazing food and excellent customer service.</p>
-            <small>- John D.</small>
-        </div>
-
-        <div class="review-item">
-            <div class="stars">⭐⭐⭐⭐⭐</div>
-            <p>The seafood platter was absolutely delicious.</p>
-            <small>- Grace M.</small>
-        </div>
-
-        <div class="review-item">
-            <div class="stars">⭐⭐⭐⭐⭐</div>
-            <p>Beautiful environment and quick delivery.</p>
-            <small>- Michael A.</small>
-        </div>
-
-        <div class="review-item">
-            <div class="stars">⭐⭐⭐⭐</div>
-            <p>Great taste and affordable prices.</p>
-            <small>- Sarah K.</small>
-        </div>
-
-        <div class="review-item">
-            <div class="stars">⭐⭐⭐⭐⭐</div>
-            <p>One of the best restaurants I've visited.</p>
-            <small>- David O.</small>
-        </div>
-
-        <button id="closeReview" class="close-review-btn">
-            ✖ Close Reviews
-        </button>
-
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>Amazing food and excellent customer service.</p><small>- John D.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>The seafood platter was absolutely delicious.</p><small>- Grace M.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>Beautiful environment and quick delivery.</p><small>- Michael A.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐</div><p>Great taste and affordable prices.</p><small>- Sarah K.</small></div>
+        <div class="review-item"><div>⭐⭐⭐⭐⭐</div><p>One of the best restaurants I've visited.</p><small>- David O.</small></div>
+        <button id="closeReview" class="close-review-btn">✖ Close Reviews</button>
     </div>
 </div>
 
-<!-- Cart -->
 <div class="cart-modal" id="cartModal">
-
     <div class="cart-content">
-
         <h2>My Tray</h2>
-
         <div id="cartItems"></div>
-
-        <div class="total">
-            Total: ₦<span id="cartTotal">0</span>
-        </div>
-
-        <a href="https://wa.me/2347078574532" target="_blank" class="whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i>
-            Book Via WhatsApp
+        <div class="total">Total: ₦<span id="cartTotal">0</span></div>
+        <a class="whatsapp-btn" id="whatsappOrder" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Book Via WhatsApp
         </a>
-
-        <a href="tel:+2348025083945" class="call-btn">
-            <i class="fa-solid fa-phone"></i>
-            Call Now
-        </a>
-
-        <button class="close-btn" onclick="closeCart()">
-            Close
-        </button>
-
+        <a href="tel:+2348025083945" class="call-btn"><i class="fa-solid fa-phone"></i> Call Now</a>
+        <button class="close-btn" id="closeCartButton">Close</button>
     </div>
 </div>
 
-<!-- Normal JavaScript -->
-<script>
+<div id="addToast" role="status" aria-live="polite">Item added to your tray!</div>
 
-let cart = [];
-
-function addToCart(name, price) {
-
-    cart.push({
-        name: name,
-        price: price
-    });
-
-    document.getElementById("cartCount").innerText = cart.length;
-
-    alert(name + " added to cart");
-}
-
-function showCart() {
-
-    const cartItems = document.getElementById("cartItems");
-
-    cartItems.innerHTML = "";
-
-    let total = 0;
-
-    cart.forEach(item => {
-
-        total += item.price;
-
-        cartItems.innerHTML += `
-            <div class="cart-item">
-                <strong>${item.name}</strong><br>
-                ₦${item.price.toLocaleString()}
-            </div>
-        `;
-
-    });
-
-    document.getElementById("cartTotal").innerText =
-        total.toLocaleString();
-
-    document.getElementById("cartModal").style.display = "flex";
-}
-
-function closeCart() {
-    document.getElementById("cartModal").style.display = "none";
-}
-
-
-// Light and Dark Mode
-
-const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("change", function() {
-
-    document.body.classList.toggle("light-mode", this.checked);
-
-});
-
-document.getElementById("darkModeButton").addEventListener("click", function() {
-
-    themeToggle.checked = false;
-
-    document.body.classList.remove("light-mode");
-
-});
-
-
-// Floating Menu
-
-const menuPo = document.getElementById("menuPo");
-
-const menuButton = document.getElementById("menuButton");
-
-menuButton.addEventListener("click", function(event) {
-
-    event.stopPropagation();
-
-    menuPo.style.display =
-        menuPo.style.display === "block" ? "none" : "block";
-
-});
-
-document.addEventListener("click", function(event) {
-
-    if (!menuPo.contains(event.target) &&
-        !menuButton.contains(event.target)) {
-
-        menuPo.style.display = "none";
-
-    }
-
-});
-
-
-// Reviews
-
-document.getElementById("reviewBtn").addEventListener("click", function() {
-
-    document.getElementById("reviewModal").style.display = "flex";
-
-});
-
-document.getElementById("closeReview").addEventListener("click", function() {
-
-    document.getElementById("reviewModal").style.display = "none";
-
-});
-
-
-// Search
-
-document.getElementById("drinkSearch").addEventListener("input", function() {
-
-    window.drinkSearchTerm = this.value.toLowerCase();
-
-    if (window.renderDrinkProducts) {
-        window.renderDrinkProducts();
-    }
-
-});
-
-</script>
-
-
-<!-- Firebase JavaScript -->
 <script type="module">
-
-import {
-    initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-    getDatabase,
-    ref,
-    onValue
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-
-    apiKey: "AIzaSyCZs9GHI-ri6rEiCWn5kqpEY7_TISMA1K",
-    authDomain: "mircha-c8977.firebaseapp.com",
-    databaseURL: "https://mircha-c8977-default-rtdb.firebaseio.com",
-    projectId: "mircha-c8977",
-    storageBucket: "mircha-c8977.firebasestorage.app",
-    messagingSenderId: "893252868427",
-    appId: "1:893252868427:web:10f400f45da7b936a0f0ce",
-    measurementId: "G-LX5M9364S7"
-
+    apiKey:"AIzaSyCZgS9G9S9HGI-ri6rEiCWn5kqpEY7_TISMA1",
+    authDomain:"mircha-c8977.firebaseapp.com",
+    databaseURL:"https://mircha-c8977-default-rtdb.firebaseio.com",
+    projectId:"mircha-c8977",
+    storageBucket:"mircha-c8977.firebasestorage.app",
+    messagingSenderId:"893252868427",
+    appId:"1:893252868427:web:10f400f45da7b936a0f0ce",
+    measurementId:"G-LX5M9364S7"
 };
 
+const database=getDatabase(initializeApp(firebaseConfig));
+const CART_KEY="mrChowTeenSharedCart";
 
-const app = initializeApp(firebaseConfig);
+let drinkCategories={},drinkItems={},selectedCategory="all";
+let categoriesLoaded=false,drinksLoaded=false;
+let drinkByCategory={},allDrinks=[];
+let cart=loadCart();
 
-const database = getDatabase(app);
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString("en-NG");
 
-
-let drinkCategories = {};
-
-let drinkItems = {};
-
-let selectedCategory = "all";
-
-
-const categoriesContainer =
-    document.getElementById("drinkCategories");
-
-const productsContainer =
-    document.getElementById("drinkProducts");
-
-const sectionTitle =
-    document.getElementById("drinkSectionTitle");
-
-
-// ==========================================
-// DISPLAY DRINK CATEGORIES
-// Each category uses ONLY its own imageUrl.
-// It never takes an image from a drink item.
-// ==========================================
-
-function displayCategories() {
-
-    categoriesContainer.innerHTML = "";
-
-
-    // ALL DRINKS CATEGORY
-
-    const allCard = document.createElement("div");
-
-    allCard.className = "category" +
-        (selectedCategory === "all" ? " active" : "");
-
-    allCard.innerHTML = `
-        <div style="font-size:40px;margin:10px;">🥤</div>
-        <span>All Drinks</span>
-    `;
-
-    allCard.onclick = function() {
-
-        selectedCategory = "all";
-
-        displayCategories();
-
-        displayDrinks();
-
-    };
-
-    categoriesContainer.appendChild(allCard);
-
-
-    // FIREBASE CATEGORIES
-
-    Object.entries(drinkCategories).forEach(([id, category]) => {
-
-        if (category.status === "inactive") return;
-
-
-        const card = document.createElement("div");
-
-        card.className = "category" +
-            (selectedCategory === id ? " active" : "");
-
-
-        // IMPORTANT:
-        // Only read the category's own image.
-        // Never use the first drink's image here.
-
-        const categoryImage =
-            category.imageUrl ||
-            "https://placehold.co/200x200?text=Drinks";
-
-
-        const img = document.createElement("img");
-
-        img.src = categoryImage;
-
-        img.alt = category.name || "Drink category";
-
-        img.onerror = function() {
-
-            this.src = "https://placehold.co/200x200?text=Drinks";
-
-        };
-
-
-        const name = document.createElement("span");
-
-        name.textContent = category.name || "Category";
-
-
-        card.appendChild(img);
-
-        card.appendChild(name);
-
-
-        card.onclick = function() {
-
-            selectedCategory = id;
-
-            displayCategories();
-
-            displayDrinks();
-
-        };
-
-
-        categoriesContainer.appendChild(card);
-
-    });
-
+function loadCart(){
+    try{
+        const saved=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+        return Array.isArray(saved)?saved.filter(x=>x&&x.id&&x.name).map(x=>({
+            id:String(x.id),name:String(x.name),
+            price:Math.max(0,Number(x.price)||0),
+            quantity:Math.max(1,Math.floor(Number(x.quantity)||1)),
+            type:x.type==="drink"?"drink":"food"
+        })):[];
+    }catch(e){return []}
 }
 
+function saveCart(){
+    localStorage.setItem(CART_KEY,JSON.stringify(cart));
+    updateBadge();
+}
 
-// ==========================================
-// DISPLAY DRINK ITEMS
-// Each drink uses ONLY its own imageUrl.
-// ==========================================
+function updateBadge(){
+    $("cartCount").textContent=cart.reduce((s,x)=>s+x.quantity,0);
+}
 
-function displayDrinks() {
+function notifyAdded(name){
+    const toast=$("addToast");
+    toast.textContent=name+" added to your tray!";
+    toast.classList.add("show");
+    clearTimeout(window.toastTimer);
+    window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
 
-    productsContainer.innerHTML = "";
+function addToCart(id,name,price){
+    const key="drink_"+id;
+    const existing=cart.find(x=>x.id===key);
+    if(existing){existing.quantity++;existing.price=price;}
+    else cart.push({id:key,name,price,quantity:1,type:"drink"});
+    saveCart();
+    notifyAdded(name);
+}
 
+function getCategory(item){
+    const key=item.categoryId||item.category||"";
+    if(drinkCategories[key])return {id:key,data:drinkCategories[key]};
+    const found=Object.entries(drinkCategories).find(([id,c])=>
+        String(c.name||"").toLowerCase()===String(item.categoryName||key).toLowerCase());
+    return found?{id:found[0],data:found[1]}:null;
+}
 
-    let items = Object.entries(drinkItems);
+function buildCache(){
+    drinkByCategory={};allDrinks=[];
+    Object.entries(drinkItems).forEach(([id,item])=>{
+        if(!item||item.status==="unavailable"||item.status==="inactive")return;
+        const cat=getCategory(item);
+        if(!cat||cat.data.status==="inactive")return;
+        const record={id,item,categoryId:cat.id,categoryName:cat.data.name||item.categoryName||""};
+        allDrinks.push(record);
+        (drinkByCategory[cat.id]??=[]).push(record);
+    });
+}
 
+function ready(){
+    if(!categoriesLoaded||!drinksLoaded)return;
+    buildCache();displayCategories();displayDrinks();
+    $("databaseStatus").textContent="Drink menu connected successfully.";
+}
 
-    // FILTER BY SELECTED CATEGORY
+onValue(ref(database,"categories/drinks"),snap=>{
+    drinkCategories=snap.val()||{};categoriesLoaded=true;ready();
+},err=>{
+    $("databaseStatus").textContent="Could not load drink categories: "+err.message;
+});
 
-    if (selectedCategory !== "all") {
+onValue(ref(database,"menu/drinks"),snap=>{
+    drinkItems=snap.val()||{};drinksLoaded=true;ready();
+},err=>{
+    $("databaseStatus").textContent="Could not load drinks: "+err.message;
+    $("drinkProducts").innerHTML='<p class="empty-message">Unable to load drinks.</p>';
+});
 
-        items = items.filter(([id, item]) => {
+function displayCategories(){
+    $("drinkCategories").innerHTML="";
+    const all=document.createElement("div");
+    all.className="category"+(selectedCategory==="all"?" active":"");
+    all.innerHTML='<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500" alt="All drinks"><span>All Drinks</span>';
+    all.onclick=()=>selectCategory("all");
+    $("drinkCategories").appendChild(all);
 
-            const itemCategoryId =
-                item.categoryId || item.category;
+    Object.entries(drinkCategories).forEach(([id,c])=>{
+        if(!c||c.status==="inactive")return;
+        const card=document.createElement("div");
+        card.className="category"+(selectedCategory===id?" active":"");
+        const img=document.createElement("img");
+        img.src=c.imageUrl||"https://placehold.co/200x200?text=Drinks";
+        img.alt=c.name||"Drink category";img.loading="lazy";
+        img.onerror=()=>{img.onerror=null;img.src="https://placehold.co/200x200?text=Drinks";};
+        const name=document.createElement("span");
+        name.textContent=c.name||"Category";
+        card.append(img,name);
+        card.onclick=()=>selectCategory(id);
+        $("drinkCategories").appendChild(card);
+    });
+}
 
-            return itemCategoryId === selectedCategory;
+function selectCategory(id){
+    selectedCategory=id;displayCategories();displayDrinks();
+}
 
-        });
+function displayDrinks(){
+    $("drinkProducts").innerHTML="";
+    if(!categoriesLoaded||!drinksLoaded)return;
+    let items=selectedCategory==="all"?allDrinks:(drinkByCategory[selectedCategory]||[]);
+    const search=$("drinkSearch").value.trim().toLowerCase();
 
+    if(search)items=items.filter(r=>
+        [r.item.name,r.item.description,r.categoryName].join(" ").toLowerCase().includes(search));
 
-        sectionTitle.textContent =
-            drinkCategories[selectedCategory]?.name || "Drinks";
+    $("drinkSectionTitle").textContent=selectedCategory==="all"?"All Drinks":drinkCategories[selectedCategory]?.name||"Drinks";
 
-    } else {
-
-        sectionTitle.textContent = "All Drinks";
-
+    if(!items.length){
+        $("drinkProducts").innerHTML='<p class="empty-message">No drinks available here yet.</p>';
+        return;
     }
 
+    items.forEach(record=>{
+        const item=record.item,price=Math.max(0,Number(item.price)||0);
+        const card=document.createElement("div");card.className="product-card";
 
-    // HIDE UNAVAILABLE DRINKS
+        const priceTag=document.createElement("div");
+        priceTag.className="price";priceTag.textContent="₦"+money(price);
 
-    items = items.filter(([id, item]) =>
-        item.status !== "unavailable"
+        const img=document.createElement("img");
+        img.src=item.imageUrl||"https://placehold.co/600x400?text=Drink";
+        img.alt=item.name||"Drink";img.loading="lazy";
+        img.onerror=()=>{img.onerror=null;img.src="https://placehold.co/600x400?text=Drink";};
+
+        const tags=document.createElement("div");tags.className="tags";
+        const tag=document.createElement("span");tag.textContent=record.categoryName;tags.appendChild(tag);
+
+        const title=document.createElement("h3");title.textContent=item.name||"Unnamed Drink";
+
+        card.append(priceTag,img,tags,title);
+
+        if(item.description){
+            const desc=document.createElement("p");
+            desc.className="product-description";desc.textContent=item.description;
+            card.appendChild(desc);
+        }
+
+        const button=document.createElement("button");
+        button.className="add-btn";button.textContent="Add To Cart";
+        button.onclick=()=>addToCart(record.id,item.name||"Unnamed Drink",price);
+        card.appendChild(button);
+        $("drinkProducts").appendChild(card);
+    });
+}
+
+function showCart(){
+    cart=loadCart();$("cartItems").innerHTML="";
+    let total=0;
+
+    if(!cart.length)$("cartItems").innerHTML='<p style="padding:20px 0;color:#555">Your tray is empty.</p>';
+
+    cart.forEach(item=>{
+        const subtotal=item.price*item.quantity;total+=subtotal;
+        const box=document.createElement("div");box.className="cart-item";
+        const details=document.createElement("div");details.className="cart-item-details";
+
+        const name=document.createElement("strong");
+        name.textContent=(item.type==="drink"?"🥤 ":"🍽 ")+item.name;
+
+        const price=document.createElement("p");price.textContent="₦"+money(item.price)+" each";
+        const sub=document.createElement("p");sub.textContent="Subtotal: ₦"+money(subtotal);sub.style.fontWeight="bold";
+
+        const controls=document.createElement("div");controls.className="quantity-controls";
+        const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>changeQuantity(item.id,-1);
+        const qty=document.createElement("span");qty.textContent=item.quantity;
+        const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>changeQuantity(item.id,1);
+        controls.append(minus,qty,plus);
+
+        const remove=document.createElement("button");
+        remove.className="remove-btn";remove.textContent="Remove";
+        remove.onclick=()=>removeItem(item.id);
+
+        details.append(name,price,sub,controls,remove);
+        box.appendChild(details);$("cartItems").appendChild(box);
+    });
+
+    $("cartTotal").textContent=money(total);
+
+    const lines=cart.map(x=>
+        (x.type==="drink"?"Drink: ":"Food: ")+x.name+
+        "\nQuantity: "+x.quantity+
+        "\nPrice each: ₦"+money(x.price)+
+        "\nSubtotal: ₦"+money(x.price*x.quantity)
     );
 
-
-    // SEARCH
-
-    const searchTerm = window.drinkSearchTerm || "";
-
-    if (searchTerm) {
-
-        items = items.filter(([id, item]) => {
-
-            return (
-
-                (item.name || "").toLowerCase().includes(searchTerm) ||
-
-                (item.description || "").toLowerCase().includes(searchTerm) ||
-
-                (item.categoryName || "").toLowerCase().includes(searchTerm)
-
-            );
-
-        });
-
-    }
-
-
-    if (items.length === 0) {
-
-        productsContainer.innerHTML =
-            "<p class='loading-message'>No drinks available here yet.</p>";
-
-        return;
-
-    }
-
-
-    // DISPLAY EACH DRINK
-
-    items.forEach(([id, item]) => {
-
-        const card = document.createElement("div");
-
-        card.className = "product-card";
-
-
-        const price = Number(item.price) || 0;
-
-        const name = item.name || "Unnamed Drink";
-
-
-        // IMPORTANT:
-        // Only use this drink's own imageUrl.
-
-        const image = item.imageUrl ||
-            "https://placehold.co/600x400?text=Drink";
-
-
-        const priceTag = document.createElement("div");
-
-        priceTag.className = "price";
-
-        priceTag.textContent =
-            "₦" + price.toLocaleString();
-
-
-        const productImage = document.createElement("img");
-
-        productImage.src = image;
-
-        productImage.alt = name;
-
-        productImage.onerror = function() {
-
-            this.src = "https://placehold.co/600x400?text=Drink";
-
-        };
-
-
-        const tags = document.createElement("div");
-
-        tags.className = "tags";
-
-
-        if (item.categoryName) {
-
-            const tag = document.createElement("span");
-
-            tag.textContent = item.categoryName;
-
-            tags.appendChild(tag);
-
-        }
-
-
-        const title = document.createElement("h3");
-
-        title.textContent = name;
-
-
-        const description = document.createElement("p");
-
-        description.textContent = item.description || "";
-
-        description.style.margin = "10px 0";
-
-        description.style.fontSize = "14px";
-
-
-        const button = document.createElement("button");
-
-        button.className = "add-btn";
-
-        button.textContent = "Add To Cart";
-
-
-        button.onclick = function() {
-
-            addToCart(name, price);
-
-        };
-
-
-        card.appendChild(priceTag);
-
-        card.appendChild(productImage);
-
-        card.appendChild(tags);
-
-        card.appendChild(title);
-
-
-        if (item.description) {
-
-            card.appendChild(description);
-
-        }
-
-
-        card.appendChild(button);
-
-        productsContainer.appendChild(card);
-
-    });
-
+    const count=cart.reduce((s,x)=>s+x.quantity,0);
+    const message="Hello, I want to place an order:\n\n"+
+        (lines.join("\n\n")||"My tray is empty.")+
+        "\n\nTotal items: "+count+"\nTotal: ₦"+money(total);
+
+    $("whatsappOrder").href="https://wa.me/2347078574532?text="+encodeURIComponent(message);
+    $("cartModal").style.display="flex";
 }
 
+function changeQuantity(id,amount){
+    const item=cart.find(x=>x.id===id);if(!item)return;
+    item.quantity+=amount;
+    if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+    saveCart();showCart();
+}
 
-window.renderDrinkProducts = displayDrinks;
+function removeItem(id){
+    cart=cart.filter(x=>x.id!==id);saveCart();showCart();
+}
 
+$("drinkSearch").addEventListener("input",displayDrinks);
+$("cartButton").onclick=showCart;
+$("closeCartButton").onclick=()=>$("cartModal").style.display="none";
+$("themeToggle").onchange=e=>document.body.classList.toggle("light-mode",e.target.checked);
+$("darkModeButton").onclick=()=>{document.body.classList.remove("light-mode");$("themeToggle").checked=false;};
 
-// ==========================================
-// LISTEN FOR CATEGORY CHANGES
-// ==========================================
+$("menuButton").onclick=e=>{
+    e.stopPropagation();
+    $("menuPo").style.display=$("menuPo").style.display==="block"?"none":"block";
+};
+document.addEventListener("click",e=>{
+    if(!$("menuPo").contains(e.target)&&!$("menuButton").contains(e.target))$("menuPo").style.display="none";
+});
 
-onValue(
+$("reviewBtn").onclick=()=>$("reviewModal").style.display="flex";
+$("closeReview").onclick=()=>$("reviewModal").style.display="none";
 
-    ref(database, "categories/drinks"),
-
-    snapshot => {
-
-        drinkCategories = snapshot.val() || {};
-
-        displayCategories();
-
-        displayDrinks();
-
-    },
-
-    error => {
-
-        console.error("Drink categories error:", error);
-
-        categoriesContainer.innerHTML =
-            "<p>Unable to load drink categories. Check your internet connection.</p>";
-
+window.addEventListener("storage",e=>{
+    if(e.key===CART_KEY){
+        cart=loadCart();updateBadge();
+        if($("cartModal").style.display==="flex")showCart();
     }
+});
 
-);
-
-
-// ==========================================
-// LISTEN FOR DRINK ITEM CHANGES
-// ==========================================
-
-onValue(
-
-    ref(database, "menu/drinks"),
-
-    snapshot => {
-
-        drinkItems = snapshot.val() || {};
-
-        displayCategories();
-
-        displayDrinks();
-
-    },
-
-    error => {
-
-        console.error("Drink items error:", error);
-
-        productsContainer.innerHTML =
-            "<p>Unable to load drinks. Check your internet connection.</p>";
-
-    }
-
-);
-
+updateBadge();
 </script>
-
 </body>
 </html>
